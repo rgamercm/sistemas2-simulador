@@ -1,221 +1,199 @@
-# Guía Relámpago y Cuestionario Maestro — Sistemas II (Unidades II y III)
+# Guía Relámpago, Diccionario de Acrónimos y Ejercicios Progresivos — Sistemas II (Unidades II y III)
 
 > [!TIP]
-> **Estrategia de Estudio Rápido (90 minutos para dominar todo):**
-> 1. **Minutos 0–20 (Unidad II — Teoría fácil):** Lee los 4 bloques de Unidad II abajo. Memoriza las diferencias clave (*Límites vs. Restricciones*, *4 "P"*, *Democrática Centralizada vs. Jerárquica*, *Hito = 0 días vs. Tarea = atómica*).
-> 2. **Minutos 20–55 (Unidad III — Fórmulas y Cálculos):** Estudia el **Formulario Maestro** y practica 10 conversiones `LOC ↔ KLOC` y cálculos de `LOC/PM`, `Costo/KLOC`, `Errores/KLOC` y `FP → PM`.
-> 3. **Minutos 55–90 (Simulacro real):** Resuelve el cuestionario de 5 formatos aquí abajo o usa el [Simulador Interactivo HTML](file:///C:/Users/rgerj/.gemini/antigravity/brain/5c9b401c-95c4-45f1-80f7-2c6bafcb4d77/simulador_examen_u2_u3.html) (con *Drag & Drop*, *Matching*, *V/F*, *Selección Múltiple* y *Simulacro de 20 preguntas*).
+> **Modo de Estudio Ultra-Rápido:**
+> - **Web / Celular:** Abre tu simulador interactivo con **100 retos + 36 flashcards + generador infinito** en `https://rgamercm.github.io/sistemas2-simulador/` (o localmente en [simulador_examen_u2_u3.html](file:///C:/Users/rgerj/Documents/8VO%20SEMESTRE%20INGENIERIA%20DE%20SISTEMAS/SISTEMAS%20II%202026-2%20G/Segundo%20corte%20UNIDAD%20II.%20Planificaci%C3%B3n%20de%20Proyecto%20del%20Software/estudiar%20exmaen%202do%20corte%2020%25/simulador_examen_u2_u3.html)).
+> - **Para copiar tu hoja de chuleta:** Revisa el PDF compacto tipo tarjeta [chuleta_flashcards_examen_u2_u3.pdf](file:///C:/Users/rgerj/Documents/8VO%20SEMESTRE%20INGENIERIA%20DE%20SISTEMAS/SISTEMAS%20II%202026-2%20G/Segundo%20corte%20UNIDAD%20II.%20Planificaci%C3%B3n%20de%20Proyecto%20del%20Software/estudiar%20exmaen%202do%20corte%2020%25/chuleta_flashcards_examen_u2_u3.pdf).
 
 ---
 
-## 1. Mapa Express de Unidad II: Planificación de Proyecto del Software (4 Clases)
+## 1. Diccionario Corto con Ejemplos (Todo lo que preguntaste, al grano)
 
-| Clase | Tema Central | Conceptos Clave a Memorizar | Trampa Típica de Examen |
-| :--- | :--- | :--- | :--- |
-| **Clase 1** (03/11) | **Planificación y Alcance** | • **Planificación:** Definir alcance, recursos y tiempo para dar un marco de estimaciones razonables y medibles (recursos, costos, agenda).<br>• **Límites (Boundaries):** Qué **SÍ hará** y qué **NO hará** el sistema (previene *Scope Creep*).<br>• **Restricciones (Constraints):** Factores externos limitantes (presupuesto, tiempo tope, leyes como *Ley Contra Delitos Informáticos* / SENIAT, infraestructura legada). | Confundir **Límites** (fronteras funcionales del producto) con **Restricciones** (imposiciones externas del entorno, ley o presupuesto). |
-| **Clase 2** (05/11) | **Gestión de Recursos (Las 4 "P")** | • **Personal:** Recurso más valioso y complejo; se mide por **habilidades, competencias y roles**, no solo cantidad.<br>• **Producto:** Entregable final tangible.<br>• **Proceso:** Marco metodológico del ciclo de vida (Scrum, Cascada, Espiral, Híbrido, RUP).<br>• **Plataforma:** Hardware, servidores/nube, estaciones, IDEs, herramientas **CASE** y licencias. *(Nota: en lectura clásica la 4ta P aparece como "Proyecto")*. | Pensar que la **P** más valiosa es el tiempo o la plataforma: es el **Personal**. |
-| **Clase 3** (10/11) | **Estructuras de Equipos y Organización** | • Primero se define el **modelo organizacional**, luego se distribuyen los roles.<br>• **3 Equipos:** **Representantes Funcionales** (expertos del negocio: contador, médico), **Equipo Técnico** (analistas, arquitectos, devs), **Soporte/QA** (redes, pruebas, mantenimiento **preventivo > reactivo**).<br>• **Democrática Centralizada:** Todos opinan + **líder técnico decide** (proyectos creativos/innovación).<br>• **Jerárquica:** Mando vertical rígido (misión crítica: banca, medicina, aeroespacial). | Creer que al delegar una tarea se transfiere la responsabilidad (**la responsabilidad es intransferible**), o que en la democrática centralizada no hay líder. |
-| **Clase 4** (12/11) | **Agendas: Hitos vs. Tareas** | • Responde: **¿Qué se entrega?** y **¿Cuándo se entrega?**<br>• **Hitos (Milestones):** Checkpoints estratégicos; **duración = 0 días** (no consumen tiempo ni h-h), asociados a **entregable tangible verificable**.<br>• **Tareas (Tasks):** Unidades **atómicas** (responsable único, inicio/fin, **sí consumen tiempo y h-h**).<br>• **Herramientas (lecturas):** **PERT** (red de tareas y ruta crítica) y **Gantt** (barras horizontales). | Decir que un Hito dura varios días o consume horas-hombre (**falso, dura 0 días**). |
+### A. Modelos de Ciclo de Vida y Gestión (Unidad II)
 
----
-
-## 2. Mapa Express de Unidad III: Estimación de Costo de Software (4 Clases + Lecturas)
-
-### A. Núcleo Teórico por Clase
-- **Clase 1 (Factores del Costo):** El costo del software radica en el **esfuerzo intelectual y la ingeniería aplicada** (no en materia prima). Tecnología = inversión.
-  - **5 Factores Clave:** (1) Capacidad/experiencia del equipo, (2) Complejidad del producto (Aplicación < Apoyo < Sistemas/Tiempo Real), (3) Tiempo disponible (comprimir cronogramas dispara exponencialmente costo y bugs — **Ley de Brooks**), (4) Confiabilidad requerida (**SLA** y **Regla de los 5 Nueves = 99.999%** $\approx 5.26\text{ min/año}$), (5) Entorno tecnológico (**CASE**: *Computer-Aided Software Engineering*).
-- **Clase 2 (Métricas de Tamaño LOC / KLOC):** *"Nadie puede administrar ni presupuestar bien lo que no sabe medir"*. Sirven para **estimar, controlar y evaluar productividad/calidad**.
-  - **LOC:** Líneas de código fuente entregadas (**excluye líneas en blanco y comentarios**).
-  - **KLOC:** Miles de líneas ($\text{LOC} \div 1{,}000$).
-  - **3 Limitaciones:** (1) **Dependencia del lenguaje** (C/Ensamblador generan más líneas que Python/4GL), (2) **Sesgo contra la reutilización** (usar librerías da menos líneas y aparenta "menor producción"), (3) **Difícil estimar en etapas tempranas**.
-- **Clase 3 (Puntos de Función - FP y Productividad):** Medida indirecta de lo que el sistema hace para el usuario, **independiente del lenguaje** y **aplicable desde análisis y diseño**.
-  - **5 Componentes:** **EE/EI** (Entradas externas), **SE/EO** (Salidas/reportes), **CE/EQ** (Consultas simples), **ALI/ILF** (Tablas maestras internas), **AIE/EIF** (Interfaces/datos de sistemas externos).
-  - **5 Frentes de Productividad:** Entorno de trabajo (ergonomía), Calidad de herramientas (CASE/IDE), Complejidad del dominio, Estabilidad de requerimientos (sin Scope Creep) y Motivación del equipo.
-- **Clase 4 (Descomposición EDT/WBS y Esfuerzo):**
-  - **EDT / WBS** (*Work Breakdown Structure*): Desglose jerárquico por entregables (Nivel 1 Proyecto → Nivel 2 Módulos → Nivel 3 Paquetes de trabajo).
-  - **Top-Down** (Todo $\to$ Partes, rápido por analogía pero riesgoso) vs. **Bottom-Up** (Partes $\to$ Todo sobre la EDT, más preciso y defendible; no olvidar tareas transversales como QA y red).
-  - **Curva de Esfuerzo:** Crece en diseño, alcanza su pico en **Construcción y Pruebas/QA**, y baja en entrega.
-- **Lecturas Complementarias (U-III):**
-  - **Técnica DELFI:** Consenso anónimo de expertos por rondas escritas (evita presión de autoridad).
-  - **COCOMO:** Orgánico ($\le 50\text{ KDSI}$, estable), Semilibre ($\le 300\text{ KDSI}$, mixto), Rígido (restricciones estrictas HW/SW/normativas). Modelos Básico, Intermedio (15 conductores de costo) y Detallado.
-  - **Ecuación de Jones:** $\text{TDEV} = (\#\text{PF})^n$. **PCU (Puntos de Casos de Uso):** $\text{PCU} = (\text{PASA} + \text{PTSA}) \times \text{FCT} \times \text{FA}$. **SLIM:** Curva de Rayleigh.
-
-### B. Formulario Maestro (Unidad III)
-
-| Indicador / Conversión | Fórmula Exacta | Regla Rápida / Ejemplo |
+| Concepto | ¿Qué es? (Corto y claro) | Ejemplo práctico rápido |
 | :--- | :--- | :--- |
-| **LOC a KLOC** | $\text{KLOC} = \dfrac{\text{LOC}}{1{,}000}$ | $25{,}000\text{ LOC} \div 1{,}000 = 25\text{ KLOC}$ ($450\text{ LOC} = 0.45\text{ KLOC}$) |
-| **KLOC a LOC** | $\text{LOC} = \text{KLOC} \times 1{,}000$ | $3.4\text{ KLOC} \times 1{,}000 = 3{,}400\text{ LOC}$ |
-| **Productividad (LOC)** | $\text{Prod} = \dfrac{\text{LOC}}{\text{PM}}$ | $12{,}000\text{ LOC} \div 4\text{ PM} = 3{,}000\text{ LOC/PM}$ |
-| **Costo por LOC / KLOC** | $\text{Costo/LOC} = \dfrac{\text{Costo}}{\text{LOC}}$ · $\text{Costo/KLOC} = \dfrac{\text{Costo}}{\text{KLOC}}$ | $\$24{,}000 \div 12\text{ KLOC} = \$2{,}000/\text{KLOC} = \$2/\text{LOC}$ |
-| **Densidad de Defectos** | $\text{Errores/KLOC} = \dfrac{\text{Errores}}{\text{KLOC}}$ | $36\text{ errores} \div 12\text{ KLOC} = 3\text{ err/KLOC}$ |
-| **Esfuerzo desde FP** | $\text{Esfuerzo (PM)} = \dfrac{\text{FP}}{\text{Productividad (FP/PM)}}$ | $150\text{ FP} \div 5\text{ FP/PM} = 30\text{ PM}$ |
-| **Duración Calendario** | $\text{Meses} = \dfrac{\text{Esfuerzo (PM)}}{\text{N° Personas}}$ | $30\text{ PM} \div 6\text{ personas} = 5\text{ meses calendario}$ |
-| **Conversión PM ↔ h-h** | $1\text{ PM} \approx 160\text{ h-h}$ · $\text{Costo} = \text{h-h} \times \text{Tarifa}$ | $100\text{ h-h} \times \$48/\text{h-h} = \$4{,}800\text{ USD}$ |
-| **Canales (Ley de Brooks)** | $C = \dfrac{n(n - 1)}{2}$ | $n = 6 \implies \dfrac{6 \times 5}{2} = 15\text{ canales}$ |
-| **Disponibilidad (SLA)** | $A = \dfrac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}$ | $\text{MTTF}=720\text{h}, \text{MTTR}=15\text{m}=0.25\text{h} \implies 99.96\%$ |
-| **Puntos de Función (FP)** | $\text{PFNA} = \sum (\text{Cant} \times \text{Peso})$, $\text{VAF}=0.65+0.01\sum F_i$, $\text{PFA}=\text{PFNA}\times\text{VAF}$ | Pesos B/M/A: EE(3/4/6), SE(4/5/7), CE(3/4/6), ALI(7/10/15), AIE(5/7/10) |
-| **COCOMO Básico** | $\text{PM} = a \cdot (\text{KDSI})^b$, $\text{TDEV} = 2.5 \cdot (\text{PM})^d$ | Orgánico ($2.4, 1.05; 0.38$), Semilibre ($3.0, 1.12; 0.35$), Rígido ($3.6, 1.20; 0.32$) |
+| **Modelo en Cascada (Clásico)** | Enfoque **lineal y secuencial estricto**: no pasas a la fase siguiente hasta cerrar y documentar la anterior (*Requisitos → Planificación → Diseño → Código → Pruebas → Soporte*). | Sistema de nómina gubernamental donde todas las leyes y reglas están 100% fijas desde el día 1. |
+| **Modelo de Prototipos** | Se arma rápido una versión visual/funcional desechable o evolutiva para aclarar requisitos cuando el cliente no sabe exactamente qué quiere. | Crear 4 pantallas clicables de una app médica para que el doctor confirme el flujo antes de programar la BD. |
+| **Modelo en Espiral (Barry Boehm, 1986)** | Combina ciclos evolutivos (prototipos) + control sistemático (cascada), guiado por **análisis continuo de riesgos** en cada vuelta de la espiral. | App bancaria de biometría: en cada ciclo se evalúa primero el riesgo de fraude y seguridad antes de avanzar. |
+| **Modelo Incremental** | Entrega el software por **partes operacionales funcionales** (*Incremento 1, Incremento 2...*) siguiendo miniciclos lineales. | Entregar primero Ventas/Caja funcional; al mes siguiente agregar Inventario; al tercer mes Contabilidad. |
+| **RAD** (*Rapid Application Development*) | Modelo incremental de **ciclos muy cortos** (60–90 días) que combina prototipos centrados en el usuario, componentes reutilizables y herramientas **CASE**. | Lanzar un portal de reservas usando componentes UI listos y generadores de código para salir rápido al mercado. |
+| **RUP** (*Rational Unified Process*) | Marco de trabajo **bidimensional**: eje horizontal dinámico (**fases**, iteraciones e **hitos** over time) + eje vertical estático (**disciplinas**, roles y artefactos). | Proyecto empresarial grande dividido en fases (*Inicio, Elaboración, Construcción, Transición*) con disciplinas paralelas. |
+| **Límites (*Boundaries*)** | Frontera funcional del producto: **qué SÍ hará** y **qué NO hará** el software para frenar el *Scope Creep*. | *"El sistema SÍ factura en bolívares/divisas; NO incluye contabilidad internacional ni criptomonedas en v1.0."* |
+| **Restricciones (*Constraints*)** | **Imposiciones externas** que limitan tu diseño y no puedes cambiar (leyes, presupuesto tope, fecha fija, servidores legados). | Cumplir providencia del SENIAT, Ley Contra Delitos Informáticos, tope de `$5,000` y fecha fija de entrega. |
+| **Scope Creep** | Expansión descontrolada del alcance (el cliente pide *"solo un botoncito más"* cada semana) sin aumentar tiempo ni presupuesto. | Se evita poniendo "qué NO hará", Línea Base y un **CCB** (*Change Control Board*). |
 
 ---
 
-## 3. Cuestionario Completo (39 Ítems en los 5 Formatos de Examen)
+### B. Organización, Leyes, Técnicas y Confiabilidad (Unidades II y III)
 
-### Parte A: Selección Múltiple (Única y Múltiple Respuesta)
-
-1. **Al redactar la Declaración de Alcance de un sistema, el ingeniero incluye explícitamente "Lo que NO hará el sistema". ¿Qué propósito técnico cumple esto?**
-   - A) Aumentar el presupuesto con módulos futuros.
-   - B) Prevenir el fenómeno de expansión descontrolada del alcance (*Scope Creep*).
-   - C) Reemplazar las pruebas de calidad.
-   - D) Reducir las líneas de código compiladas.
-
-2. *(Selecciona TODAS las que apliquen)* **¿Cuáles elementos corresponden a RESTRICCIONES (*Constraints*) externas del proyecto?**
-   - A) Cumplir obligatoriamente con la Ley Contra Delitos Informáticos y normativa SENIAT.
-   - B) Operar sobre los servidores legados existentes del cliente.
-   - C) El presupuesto tope aprobado y la fecha límite contractual.
-   - D) Excluir explícitamente el módulo de contabilidad internacional en la v1.0.
-
-3. **En el modelo de las 4 "P" de Clase 2, ¿cuál es el recurso más valioso y complejo de gestionar, medido por habilidades y roles?**
-   - A) Plataforma · B) Proceso · C) Personal · D) Producto
-
-4. *(Selecciona TODAS las que apliquen)* **Respecto a las estructuras de equipos y mantenimiento en Unidad II:**
-   - A) Los Representantes Funcionales son expertos del dominio real (contadores, médicos) que validan reglas de negocio.
-   - B) Primero se define el modelo organizacional (democrático o jerárquico) y luego se distribuyen los roles.
-   - C) Al delegar una tarea operativa a un analista, también se transfiere completamente la responsabilidad gerencial.
-   - D) Soporte y QA deben migrar de un modelo reactivo ("apagafuegos") a mantenimiento preventivo programado.
-
-5. **Un banco moderniza su Core Bancario de alta criticidad y riesgo regulatorio. ¿Qué modelo de organización humana exige?**
-   - A) Democrática Centralizada sin líder.
-   - B) Estructura Jerárquica, por su mando vertical formal y estricta cadena de responsabilidades.
-   - C) Organización artesanal ágil sin control de cambios.
-   - D) Ninguna de las anteriores.
-
-6. **¿Qué diferencia fundamental existe entre un Hito (*Milestone*) y una Tarea (*Task*)?**
-   - A) El hito consume horas-hombre; la tarea dura cero días.
-   - B) El hito es un punto de control estratégico (duración = 0 días) asociado a un entregable tangible verificable; la tarea es una unidad atómica operativa que consume tiempo y recursos.
-   - C) La tarea no tiene responsable único.
-   - D) Ambos son sinónimos en un diagrama Gantt.
-
-7. *(Selecciona TODAS las que apliquen)* **Sobre los factores determinantes del costo del software (Unidad III):**
-   - A) El costo real radica en el esfuerzo intelectual y la ingeniería aplicada, no en materia prima.
-   - B) Comprimir el cronograma a la mitad dispara exponencialmente costos y defectos (Ley de Brooks).
-   - C) La "Regla de los 5 Nueves" (99.999%) permite hasta 5 horas de caída semanales.
-   - D) Las herramientas CASE apoyan análisis, diseño, código y pruebas para mejorar productividad.
-
-8. **El Equipo A escribe 1,500 LOC en C; el Equipo B logra lo mismo en 300 LOC con un framework reutilizable. ¿Qué limitación de LOC evidencia?**
-   - A) Que el Equipo A fue cinco veces más productivo.
-   - B) La dependencia del lenguaje de programación y el sesgo contra la reutilización de código.
-   - C) Que hay que sumar comentarios para igualar métricas.
-   - D) Que LOC debe aplicarse antes del levantamiento de requisitos.
-
-9. *(Selecciona TODAS las que apliquen)* **¿Por qué los Puntos de Función (FP) superan a las LOC en fases tempranas?**
-   - A) Son independientes del lenguaje de programación.
-   - B) Pueden calcularse desde análisis y diseño antes de escribir código.
-   - C) Miden el valor lógico entregado al usuario mediante 5 componentes (EE, SE, CE, ALI, AIE).
-   - D) Requieren que el código esté compilado en producción.
-
-10. **¿Qué problema de las reuniones grupales resuelve específicamente la Técnica DELFI (*Delphi*)?**
-    - A) Sustituye al desarrollador por software automático.
-    - B) Evita el sesgo por presión de autoridad o personalidades dominantes mediante rondas anónimas coordinadas.
-    - C) Elimina la documentación del sistema.
-    - D) Obliga a estimar sin leer los requisitos.
+| Concepto / Sigla | ¿Qué es? (Corto y claro) | Ejemplo práctico rápido |
+| :--- | :--- | :--- |
+| **Ley de Brooks** | *"Añadir más personas a un proyecto retrasado lo retrasa aún más"*, porque los nuevos necesitan inducción y explotan los canales de comunicación: $C = \dfrac{n(n-1)}{2}$. | Con 3 devs hay $\frac{3\times 2}{2} = \mathbf{3}$ canales; subes a 6 devs y saltan a $\frac{6\times 5}{2} = \mathbf{15}$ canales (5× más ruido). |
+| **Top-Down** | Estimar **del TODO a las partes**: das un precio/tiempo global por analogía con otro proyecto pasado y luego lo repartes hacia abajo. | *"La app pasada de farmacia costó $8,000, así que esta de clínica costará ~$9,000"* (rápido pero riesgoso). |
+| **Bottom-Up** | Estimar **de las PARTES al todo** sobre la **EDT/WBS**: calculas horas-hombre (`h-h`) de cada paquete pequeño y las sumas para obtener el total exacto. | Sumar: Login `12 h-h` + Ventas `40 h-h` + Fiscal `30 h-h` + QA `18 h-h` = **`100 h-h` totales** (mucho más preciso). |
+| **EDT / WBS** | *Estructura de Desglose del Trabajo* (*Work Breakdown Structure*): árbol jerárquico por entregables (Proyecto → Módulos → Paquetes de trabajo). | Nivel 1: GastroControl → Nivel 2: Caja, Inventario → Nivel 3: Pantalla cobro, Cierre Z. |
+| **Técnica DELFI (Delphi)** | Consenso de expertos mediante **rondas anónimas por escrito** coordinadas por un moderador, evitando que el jefe o quien habla más fuerte presione al resto. | 4 arquitectos envían en secreto su estimación en días; el moderador promedia sin decir nombres y repiten hasta converger. |
+| **SLA** (*Service Level Agreement*) | Acuerdo contractual de disponibilidad/servicio exigido al sistema. La **Regla de los 5 Nueves** exige **99.999%** anual ($\approx 5.26\text{ min}$ máx. de caída/año). | Pasarela bancaria con SLA 99.999% cuesta mucho más que un blog interno con SLA 99%. |
+| **MTTF** | *Mean Time To Failure* (**Tiempo Medio Hasta Fallar**): cuánto tiempo funciona bien el sistema antes de caerse. | El servidor trabaja **480 horas** seguidas antes de fallar. |
+| **MTTR** | *Mean Time To Repair* (**Tiempo Medio Para Reparar**): cuánto tardas en levantarlo cuando falla. ¡Ojo! Pasarlo a las **mismas unidades** que MTTF. | Se tarda **30 minutos (`0.5 h`)** en reiniciar y restaurar el servidor. |
+| **Disponibilidad ($A$)** | Porcentaje del tiempo en línea: $A = \dfrac{\text{MTTF}}{\text{MTTF} + \text{MTTR}} \times 100$. | $A = \dfrac{480}{480 + 0.5} = 0.99896 \implies \mathbf{99.90\%}$. |
+| **CASE** | *Computer-Aided Software Engineering*: herramientas de software que automatizan análisis, diagramas, código, control de versiones o pruebas. | StarUML/Lucidchart (diagramas), Git/GitHub (versiones), VS Code, Jest/Cypress (pruebas). |
 
 ---
 
-### Parte B: Verdadero o Falso (V / F)
+### C. Métricas de Tamaño, FP, COCOMO, PCU y SLIM (TODOS los acrónimos con ejemplo)
 
-11. `[ ]` En la definición del alcance, especificar lo que NO hará el sistema es opcional porque se sobreentiende.
-12. `[ ]` Un Hito (*Milestone*) consume horas-hombre propias y tiene duración mínima de una semana en la gráfica Gantt.
-13. `[ ]` Un coordinador puede delegar funciones operativas (como verificar respaldos), pero la responsabilidad sigue siendo intransferible.
-14. `[ ]` En el conteo estándar de LOC, las líneas en blanco y los comentarios NO se contabilizan en el total.
-15. `[ ]` Escribir más líneas de código (LOC) para una misma función demuestra automáticamente mejor calidad y mayor productividad real.
-16. `[ ]` Un esfuerzo estimado de 30 Personas-Mes (PM) significa obligatoriamente que el proyecto tardará 30 meses calendario.
-17. `[ ]` En un proyecto típico de software, la curva de distribución de esfuerzo es completamente plana del día 1 al cierre.
-18. `[ ]` En COCOMO, el Modo Rígido aplica a sistemas sujetos a restricciones estrictas de hardware, software, normativas y procedimientos.
-
----
-
-### Parte C: Matching / Emparejamiento
-
-**Bloque C1 — Unidad II (Conceptos y 4 "P"):** Empareja la columna izquierda con la derecha:
-1. `Límites (Boundaries)` — **|** — A) Factor externo (ley, presupuesto tope, servidor legado) que condiciona el diseño.
-2. `Restricciones (Constraints)` — **|** — B) Punto de control estratégico con duración 0 días asociado a un entregable verificable.
-3. `Plataforma (4 "P")` — **|** — C) Definen qué SÍ hará y qué NO hará el software para frenar el *Scope Creep*.
-4. `Hito (Milestone)` — **|** — D) Mando vertical rígido ideal para banca, medicina o sistemas críticos.
-5. `Estructura Jerárquica` — **|** — E) Hardware, servidores/nube, IDEs, herramientas CASE y licencias.
-
-**Bloque C2 — Unidad III (Acrónimos y Puntos de Función):**
-1. `LOC / KLOC` — **|** — A) Tablas maestras o grupos de datos mantenidos DENTRO del sistema.
-2. `EE / EI` — **|** — B) Datos/archivos externos leídos de otro sistema (ej. API BCV o impresora fiscal).
-3. `SE / EO` — **|** — C) Líneas de código ejecutable (sin comentarios/blancos) y su múltiplo en miles ($\div 1{,}000$).
-4. `ALI / ILF` — **|** — D) Pantallas o formularios por donde el usuario ingresa o modifica datos.
-5. `AIE / EIF` — **|** — E) Reportes, gráficos o comprobantes procesados con cálculos para el usuario.
+| Sigla | Significado exacto | ¿Para qué sirve y cómo se usa? | Mini ejemplo |
+| :--- | :--- | :--- | :--- |
+| **LOC / LDC** | *Lines of Code* / Líneas de Código | Cuenta líneas ejecutables del código fuente **SIN contar comentarios ni líneas en blanco**. | 2,500 líneas ejecutables + 400 comentarios + 100 blancas = **2,500 LOC** válidos. |
+| **KLOC / KDSI** | Miles de Líneas (*Kilo LOC / Kilo Delivered Source Instructions*) | Simplifica números grandes: $\text{KLOC} = \text{LOC} \div 1{,}000$. (**KDSI** es el término usado en COCOMO). | $18{,}500\text{ LOC} \div 1{,}000 = \mathbf{18.5\text{ KLOC}}$. |
+| **PM / MM** | *Person-Month* / Mes-Persona | Unidad de **ESFUERZO humano** (no de calendario): trabajo que hace 1 persona en 1 mes ($1\text{ PM} \approx 160\text{ h-h}$). | 30 PM entre 6 personas = **5 meses calendario** ($30 \div 6$). |
+| **h-h** | Hombre-Hora (Persona-Hora) | Trabajo de 1 persona durante 1 hora; base para multiplicar por tarifa (`$/h-h`). | `120 h-h × $40/h-h = $4,800`. |
+| **FP / PF** | *Function Points* / Puntos de Función | Mide **tamaño funcional entregado al usuario**, independiente del lenguaje y calculable **desde análisis/diseño** antes de programar. | Un sistema POS pequeño equivale a `150 FP` sin importar si se hace en Python o Java. |
+| **`FP/PM`** *(¿para qué es?)* | **Productividad en Puntos de Función por Mes-Persona** | Indica cuántos FP entrega 1 persona en 1 mes según historial del equipo. **Usos:** 1) Hallar esfuerzo: $\text{PM} = \dfrac{\text{FP}}{\text{FP/PM}}$; 2) Calcular capacidad: $\text{FP} = \text{PM} \times (\text{FP/PM})$. | Si el sistema mide `150 FP` y el equipo rinde `5 FP/PM` $\implies$ necesita $150 \div 5 = \mathbf{30\text{ PM}}$. Si tienes `8 PM` disponibles $\implies$ haces $8 \times 5 = \mathbf{40\text{ FP}}$. |
+| **EE / EI** | **Entradas Externas** (*External Inputs*) | Pantallas o formularios donde el usuario **ingresa o actualiza** datos en el sistema. Pesos B/M/A: **`3 / 4 / 6`**. | Formulario "Registrar Venta" o "Crear Producto". |
+| **SE / EO** | **Salidas Externas** (*External Outputs*) | Reportes, comprobantes o gráficos generados hacia afuera **con cálculos o datos procesados**. Pesos B/M/A: **`4 / 5 / 7`**. | Reporte Z de cierre fiscal con totales de IVA e ingresos. |
+| **CE / EQ** | **Consultas Externas** (*External Inquiries*) | Búsqueda o filtro rápido entrada→respuesta **sin modificar BD ni cálculos complejos**. Pesos B/M/A: **`3 / 4 / 6`**. | Consultar precio/stock de un producto por código de barras. |
+| **ALI / ILF** | **Archivos Lógicos Internos** (*Internal Logical Files*) | Tablas o entidades maestras guardadas y **mantenidas DENTRO de nuestra base de datos**. Pesos B/M/A: **`7 / 10 / 15`**. | Tabla `clientes`, `productos`, `facturas` en tu PostgreSQL. |
+| **AIE / EIF** | **Archivos de Interfaz Externos** (*External Interface Files*) *(si ves **AIF** es esta misma sigla mezclando español/inglés)* | Grupos de datos o APIs mantenidos por **OTRO sistema externo** que nuestra app solo lee/consulta. Pesos B/M/A: **`5 / 7 / 10`**. | API del BCV (tasa del día), Biopago BDV o impresora fiscal externa. |
+| **PFNA** | **Puntos de Función Sin Ajustar** | Suma bruta: $\sum (\text{Cantidad} \times \text{Peso B/M/A})$ de EE, SE, CE, ALI y AIE. | `4 EE Med(×4) + 2 ALI Med(×10) = 16 + 20 = 36 FP`. |
+| **VAF** | **Factor de Ajuste de Valor** (*Value Adjustment Factor*) | Ajuste técnico por 14 factores de complejidad ($\sum F_i$): $\text{VAF} = 0.65 + (0.01 \times \sum F_i)$. | Si $\sum F_i = 45 \implies \text{VAF} = 0.65 + 0.45 = \mathbf{1.10}$. |
+| **PFA** | **Puntos de Función Ajustados** | Tamaño funcional final ajustado: $\text{PFA} = \text{PFNA} \times \text{VAF}$. | Si $\text{PFNA}=100$ y $\text{VAF}=1.10 \implies \text{PFA} = \mathbf{110\text{ FP}}$. |
+| **COCOMO** | *COnstructive COst MOdel* | Modelo empírico que estima esfuerzo (`PM`) y tiempo (`TDEV`) según **KDSI** en 3 modos (**Orgánico**, **Semilibre**, **Rígido**) y 3 niveles (Básico, Intermedio con **15 conductores FM**, Detallado). | Orgánico ($10\text{ KDSI}$): $\text{PM}=2.4(10)^{1.05}\approx\mathbf{26.93\text{ PM}}$. |
+| **PASA** | **Peso de Actores Sin Ajustar** (en **PCU**) | Suma de actores por complejidad: **Simple×1** (API), **Promedio×2** (protocolo TCP/IP), **Complejo×3** (persona vía GUI/Web). | `2 GUI(×3) + 1 API(×1) = 6 + 1 =` **7 PASA**. |
+| **PTSA** | **Peso de Transacciones/Casos de Uso Sin Ajustar** | Suma de Casos de Uso según transacciones: **Simple×5** ($\le 3$ pasos), **Promedio×10** ($4\text{–}7$ pasos), **Complejo×15** ($>7$ pasos). | `3 Simples(×5) + 2 Promedio(×10) = 15 + 20 =` **35 PTSA**. |
+| **PCUSA** | **Puntos de Casos de Uso Sin Ajustar** | Suma de actores y casos de uso antes de ajustar: $\text{PCUSA} = \text{PASA} + \text{PTSA}$. | `7 PASA + 35 PTSA =` **42 PCUSA**. |
+| **FCT** | **Factor de Complejidad Técnica** (en PCU) | Pondera 13 atributos técnicos ($T_1\dots T_{13}$): $\text{FCT} = 0.6 + (0.01 \times \text{FactorT})$. | Si $\text{FactorT} = 30 \implies \text{FCT} = 0.6 + 0.30 = \mathbf{0.90}$. |
+| **FA** | **Factor Ambiental** (en PCU) | Pondera 8 atributos del equipo ($F_1\dots F_8$): $\text{FA} = 1.4 + (-0.03 \times \text{FactorA})$. | Si $\text{FactorA} = 10 \implies \text{FA} = 1.4 - 0.30 = \mathbf{1.10}$. |
+| **PCU** | **Puntos de Casos de Uso Ajustados** | Métrica final sobre casos de uso: $\text{PCU} = \text{PCUSA} \times \text{FCT} \times \text{FA}$. | $100 \times 0.90 \times 1.10 = \mathbf{99\text{ PCU}}$. |
+| **SLIM / Rayleigh** | Modelo Multivariable Dinámico de Putnam | Relaciona tamaño $T$ (LOC), entorno $C$, esfuerzo $K$ (personas-año) y plazo $t_d$ (años): $T = C \cdot K^{1/3} \cdot t_d^{4/3}$. | $C=8{,}000, K=8, t_d=1 \implies T = 8{,}000 \times 2 \times 1 = \mathbf{16{,}000\text{ LOC}}$. |
 
 ---
 
-### Parte D: Completación de Oraciones por Arrastre (Estilo Moodle)
+## 2. Mapa Express de Unidad II y Unidad III (4 Clases c/u)
 
-*Selecciona la palabra correcta del banco para cada espacio en blanco (hay distractores trampa).*
+### Unidad II: Planificación de Proyecto del Software
+1. **Clase 1 (Planificación y Alcance):** Planificar = marco de estimaciones medibles de recursos, costos y tiempo. Alcance = **Límites** (qué SÍ / qué NO hará $\to$ frena *Scope Creep*) + **Restricciones** (leyes, presupuesto, servidores). *Control de calidad* (técnico) $\neq$ *Verificación del alcance* (aceptación del cliente).
+2. **Clase 2 (Las 4 "P"):** **Personal** (más valioso; por habilidades y roles, no cantidad), **Producto**, **Proceso** (Cascada, Prototipos, Espiral, Incremental, RAD, RUP, Scrum), **Plataforma** (hardware, servidores, IDEs, **CASE**, licencias).
+3. **Clase 3 (Equipos y Gobierno):** Primero **modelo organizacional**, luego **roles**. 3 grupos: **Representantes Funcionales** (reglas de negocio), **Equipo Técnico** (construcción), **Soporte/QA** (preventivo $>$ reactivo). **Democrática Centralizada** (creativos + líder decide) vs. **Jerárquica** (mando vertical en banca/medicina). **Responsabilidad = intransferible**.
+4. **Clase 4 (Cronograma):** Responde *¿Qué?* y *¿Cuándo?*. **Hito (*Milestone*)** = **0 días**, 0 `h-h`, entregable tangible verificable. **Tarea** = unidad atómica con inicio/fin, responsable único y consume `h-h`. Herramientas: **PERT** (red/ruta crítica) y **Gantt** (barras).
 
-1. **Planificación y Alcance:** *(Banco: `restricciones`, `alcance`, `hitos`, `scope creep`, `límites`, `comentarios`)*
-   > La planificación establece el `___(1)___`, los recursos y el tiempo del proyecto. Los `___(2)___` definen qué hará y qué NO hará el sistema para evitar el `___(3)___`, mientras que las `___(4)___` son factores externos como leyes o presupuesto tope.
-
-2. **Las 4 "P" y Equipos:** *(Banco: `personal`, `representantes funcionales`, `producto`, `plataforma`, `jerárquica`, `democrática`)*
-   > En las 4 "P", el `___(1)___` es el recurso más valioso y se mide por habilidades; la `___(2)___` incluye servidores, IDEs y herramientas CASE. Al organizar el equipo, los `___(3)___` aportan reglas del negocio, mientras la estructura `___(4)___` aplica mando vertical estricto en sistemas bancarios o médicos.
-
-3. **Hitos vs. Tareas:** *(Banco: `tareas`, `cero`, `diez`, `hito`, `atómicas`, `restricciones`)*
-   > Un `___(1)___` es un punto de control estratégico con duración de `___(2)___` días asociado a un entregable verificable. En cambio, las `___(3)___` son unidades `___(4)___` con inicio, fin y consumo de horas-hombre.
-
-4. **Métricas LOC/KLOC y CASE:** *(Banco: `comentarios`, `LOC`, `lenguaje`, `esfuerzo`, `KLOC`, `CASE`)*
-   > La métrica `___(1)___` cuenta líneas de código fuente excluyendo líneas en blanco y `___(2)___`. Al dividirla entre mil se obtiene `___(3)___`, aunque presenta dependencia del `___(4)___` de programación. Para apoyar análisis, diseño y pruebas se usan herramientas `___(5)___`.
-
-5. **Puntos de Función y EDT:** *(Banco: `Bottom-Up`, `Top-Down`, `Puntos de Función`, `EDT`, `Hombre-Hora`, `Scope Creep`)*
-   > Los `___(1)___` miden funcionalidad al usuario desde etapas tempranas y sin depender del lenguaje. Para estimar proyectos grandes se usa la `___(2)___` (WBS) con enfoque `___(3)___`, sumando cada paquete desde las partes al todo en unidades de `___(4)___` o Persona-Mes (PM).
+### Unidad III: Estimación de Costo de Software
+1. **Clase 1 (Factores del Costo):** Costo = esfuerzo intelectual e ingeniería (no materia prima). **5 Factores:** Capacidad equipo, Complejidad (*Aplicación < Apoyo < Sistemas*), Tiempo disponible (**Ley de Brooks**), Confiabilidad (**SLA 5 Nueves = 99.999%**), Entorno (**CASE**).
+2. **Clase 2 (LOC y KLOC):** Medir sirve para *estimar, controlar y evaluar*. `KLOC = LOC ÷ 1,000` (excluye comentarios y blancos). 3 limitaciones: depende del lenguaje, sesga contra reutilización, difícil al inicio. Indicadores: `LOC/PM`, `Costo/LOC`, `Costo/KLOC`, `Errores/KLOC`.
+3. **Clase 3 (Puntos de Función - FP):** 5 componentes (`EE, SE, CE, ALI, AIE`), independiente del lenguaje y temprano. `PM = FP ÷ (FP/PM)`, `Meses = PM ÷ Personas`. 5 frentes de productividad (ergonomía, CASE, complejidad, estabilidad de requisitos, motivación).
+4. **Clase 4 + Lecturas (EDT, COCOMO, PCU, SLIM):** **EDT/WBS**, **Top-Down** vs. **Bottom-Up**, curva de esfuerzo (pico en **Construcción y QA**, no plana), **Delphi** (rondas anónimas), **COCOMO**, **Jones** ($\text{TDEV}=\#\text{PF}^n$), **PCU** y **SLIM**.
 
 ---
 
-### Parte E: Ejercicios Prácticos de Cálculos, Fórmulas y Conversión LOC ↔ KLOC
+## 3. Series de Ejercicios Progresivos (30 Ejercicios de Nivel 1 Muy Fácil a Nivel 4 Examen)
 
-1. **Conversión LOC → KLOC:** Un sistema tiene `18,500 LOC` ejecutables, `2,500` líneas de comentarios y `1,000` líneas en blanco. ¿Cuántos `KLOC` válidos tiene?
-2. **Conversión KLOC → LOC:** Un microservicio mide `3.4 KLOC` y un script adicional mide `450 LOC`. ¿Cuántas `LOC` suman en total (y cuántos `KLOC`)?
-3. **Productividad y Costo por KLOC:** Un equipo entrega `30,000 LOC` con esfuerzo de `6 PM` y costo total de `$45,000 USD`. Calcula: (a) `KLOC`, (b) Productividad (`LOC/PM`), (c) Costo por LOC (`$/LOC`) y (d) Costo por KLOC (`$/KLOC`).
-4. **Densidad de Defectos:** Se detectaron `45 errores` en un software de `15,000 LOC`. Calcula `Errores / KLOC`.
-5. **Cálculo Inverso:** Productividad histórica = `1,500 LOC/PM`, esfuerzo = `8 PM`, tarifa = `$1.20/LOC`. Halla `LOC`, `KLOC` y Costo Total.
-6. **Puntos de Función (PFNA y PFA):** Calcula `PFNA` para: 4 EE Medias (`×4`), 3 SE Altas (`×7`), 5 CE Bajas (`×3`), 2 ALI Medios (`×10`), 1 AIE Alta (`×10`). Si $\sum F_i = 45$, calcula `VAF` y `PFA`.
-7. **Esfuerzo y Duración Calendario:** Sistema de `240 FP`, productividad `6 FP/PM`, equipo de `5 desarrolladores` en paralelo. Halla esfuerzo (`PM`) y duración calendario (`meses`).
-8. **EDT Bottom-Up y Presupuesto:** Módulos: Gestión `25 h-h`, Operativo `45 h-h`, Fiscal `30 h-h`, QA/Red `20 h-h`, tarifa `$40/h-h`. Halla total de `h-h`, presupuesto total y `%` de peso del Módulo Operativo.
-9. **Disponibilidad (SLA) y Ley de Brooks:** (a) $\text{MTTF}=480\text{ h}$, $\text{MTTR}=30\text{ min}$: halla Disponibilidad $A$. (b) Si el equipo pasa de `3` a `6` personas, ¿cuántos canales de comunicación tiene antes y después?
-10. **COCOMO Básico (Modo Orgánico):** Proyecto de `10,000 DSI` (`10 KDSI`) con $\text{PM} = 2.4 \cdot (\text{KDSI})^{1.05}$ y $\text{TDEV} = 2.5 \cdot (\text{PM})^{0.38}$ (dato: $10^{1.05} \approx 11.22$). Calcula `PM` y `TDEV`.
+### Serie 1: Conversión `LOC ↔ KLOC` (6 niveles)
+1. *(Nivel 1 — Muy fácil)* Tienes `4,000 LOC`. ¿Cuántos `KLOC` son?
+   - **Solución:** $4{,}000 \div 1{,}000 = \mathbf{4\text{ KLOC}}$.
+2. *(Nivel 1 — Muy fácil)* Un script mide `2.5 KLOC`. ¿Cuántas `LOC` representa?
+   - **Solución:** $2.5 \times 1{,}000 = \mathbf{2{,}500\text{ LOC}}$.
+3. *(Nivel 2 — Decimal menor a 1)* Un archivo tiene `650 LOC`. Pásalo a `KLOC`.
+   - **Solución:** $650 \div 1{,}000 = \mathbf{0.65\text{ KLOC}}$.
+4. *(Nivel 2 — Decimal corto)* Un módulo pesa `0.35 KLOC`. ¿Cuántas `LOC` son?
+   - **Solución:** $0.35 \times 1{,}000 = \mathbf{350\text{ LOC}}$.
+5. *(Nivel 3 — Suma mixta)* Un backend mide `3.4 KLOC` y un helper mide `450 LOC`. ¿Total en `LOC` y `KLOC`?
+   - **Solución:** $3{,}400 + 450 = \mathbf{3{,}850\text{ LOC}}$ = $\mathbf{3.85\text{ KLOC}}$.
+6. *(Nivel 4 — Trampa de examen)* Archivo con `18,500 LOC` ejecutables, `2,500` líneas de comentarios y `1,000` en blanco. ¿Cuántos `KLOC` válidos son?
+   - **Solución:** Comentarios y blancos se ignoran $\implies 18{,}500 \div 1{,}000 = \mathbf{18.5\text{ KLOC}}$.
+
+### Serie 2: Productividad (`LOC/PM`), Costos (`$/LOC`, `$/KLOC`) y Defectos (`Errores/KLOC`)
+7. *(Nivel 1 — Muy fácil)* Un dev escribe `2,000 LOC` en `1 PM`. ¿Productividad?
+   - **Solución:** $2{,}000 \div 1 = \mathbf{2{,}000\text{ LOC/PM}}$.
+8. *(Nivel 1 — Muy fácil)* Un sistema de `5 KLOC` tuvo `10 errores`. ¿Cuántos `Errores/KLOC`?
+   - **Solución:** $10 \div 5 = \mathbf{2\text{ errores/KLOC}}$.
+9. *(Nivel 2 — Paso previo)* Se entregan `12,000 LOC` con esfuerzo de `4 PM`. Halla `LOC/PM`.
+   - **Solución:** $12{,}000 \div 4 = \mathbf{3{,}000\text{ LOC/PM}}$.
+10. *(Nivel 2 — Costo)* Un módulo de `10,000 LOC` costó `$15,000`. Halla `Costo/LOC` y `Costo/KLOC`.
+    - **Solución:** `$/LOC` = $\$15{,}000 \div 10{,}000 = \mathbf{\$1.50/\text{LOC}}$ · `10,000 LOC = 10 KLOC` $\implies$ `$/KLOC` = $\$15{,}000 \div 10 = \mathbf{\$1{,}500/\text{KLOC}}$.
+11. *(Nivel 3 — Conversión + densidad)* En `15,000 LOC` hubo `45 errores`. Halla `Errores/KLOC`.
+    - **Solución:** `15,000 LOC = 15 KLOC` $\implies 45 \div 15 = \mathbf{3.0\text{ errores/KLOC}}$. *(No dividir por 15,000)*.
+12. *(Nivel 4 — Inverso examen)* Equipo rinde `1,500 LOC/PM`, trabaja `8 PM` y cobra `$1.20/LOC`. Halla `LOC`, `KLOC` y Costo Total.
+    - **Solución:** $\text{LOC} = 1{,}500 \times 8 = \mathbf{12{,}000\text{ LOC}}$ ($\mathbf{12\text{ KLOC}}$) $\implies$ Costo = $12{,}000 \times 1.20 = \mathbf{\$14{,}400}$.
+
+### Serie 3: Puntos de Función (`PFNA`, `VAF`, `PFA`) y `FP/PM`
+13. *(Nivel 1 — Muy fácil)* Un módulo solo tiene `3 EE Bajas` (peso `×3` c/u). ¿`PFNA`?
+    - **Solución:** $3 \times 3 = \mathbf{9\text{ FP}}$.
+14. *(Nivel 1 — Muy fácil)* Sistema de `40 FP` y productividad `4 FP/PM`. ¿Cuántos `PM` requiere?
+    - **Solución:** $\text{PM} = 40 \div 4 = \mathbf{10\text{ PM}}$.
+15. *(Nivel 2 — Uso inverso de `FP/PM`)* Un equipo tiene `6 PM` de presupuesto y rinde `5 FP/PM`. ¿Cuántos `FP` puede construir?
+    - **Solución:** $\text{FP} = 6 \times 5 = \mathbf{30\text{ FP}}$.
+16. *(Nivel 2 — PM a Calendario)* Proyecto de `150 FP`, equipo rinde `5 FP/PM` y hay `6 personas`. ¿Esfuerzo (`PM`) y `Meses`?
+    - **Solución:** $\text{PM} = 150 \div 5 = \mathbf{30\text{ PM}}$ $\implies$ $\text{Meses} = 30 \div 6 = \mathbf{5\text{ meses}}$.
+17. *(Nivel 3 — PFNA completo)* Calcula `PFNA`: `4 EE Medias (×4)`, `3 SE Altas (×7)`, `5 CE Bajas (×3)`, `2 ALI Medios (×10)`, `1 AIE Alta (×10)`.
+    - **Solución:** $(4\times4)+(3\times7)+(5\times3)+(2\times10)+(1\times10) = 16+21+15+20+10 = \mathbf{82\text{ FP}}$.
+18. *(Nivel 4 — Ajuste VAF + PFA)* Si $\text{PFNA} = 100$ y $\sum F_i = 45$, calcula `VAF` y `PFA`.
+    - **Solución:** $\text{VAF} = 0.65 + (0.01 \times 45) = \mathbf{1.10} \implies \text{PFA} = 100 \times 1.10 = \mathbf{110\text{ FP}}$.
+
+### Serie 4: Ley de Brooks (`C`) y Disponibilidad (`MTTF / MTTR / SLA`)
+19. *(Nivel 1 — Muy fácil)* Un equipo de `3` personas. ¿Cuántos canales de comunicación hay con $C = \frac{n(n-1)}{2}$?
+    - **Solución:** $C = \frac{3 \times 2}{2} = \mathbf{3\text{ canales}}$.
+20. *(Nivel 2 — Equipo mediano)* Sube a `5` personas. ¿Cuántos canales hay?
+    - **Solución:** $C = \frac{5 \times 4}{2} = \mathbf{10\text{ canales}}$.
+21. *(Nivel 3 — Brooks en examen)* Un equipo de `7` integrantes. ¿Cuántos canales existen?
+    - **Solución:** $C = \frac{7 \times 6}{2} = \mathbf{21\text{ canales}}$. *(Trampa clásica: olvidar dividir entre 2 y poner 42)*.
+22. *(Nivel 1 — Muy fácil Disponibilidad)* Servidor con `MTTF = 99 h` y `MTTR = 1 h`. ¿Disponibilidad $A$?
+    - **Solución:** $A = \frac{99}{99 + 1} = \frac{99}{100} = \mathbf{99\%}$.
+23. *(Nivel 2 — Disponibilidad en horas)* `MTTF = 198 h`, `MTTR = 2 h`. ¿Disponibilidad $A$?
+    - **Solución:** $A = \frac{198}{198 + 2} = \frac{198}{200} = \mathbf{99\%}$.
+24. *(Nivel 4 — Trampa minutos → horas)* `MTTF = 480 h`, `MTTR = 30 min`. Halla $A$.
+    - **Solución:** Primero convierte: $30\text{ min} = \mathbf{0.5\text{ h}}$. Luego $A = \frac{480}{480 + 0.5} = \mathbf{99.90\%}$.
+
+### Serie 5: `PCU` (`PASA + PTSA`), `EDT / h-h`, `COCOMO` y `SLIM`
+25. *(Nivel 1 — Muy fácil PCUSA)* `1 Actor Complejo GUI (×3)` y `2 Casos de Uso Simples (×5)`. ¿`PCUSA`?
+    - **Solución:** $\text{PASA}=3$, $\text{PTSA}=2\times5=10 \implies \text{PCUSA} = 3+10 = \mathbf{13}$.
+26. *(Nivel 2 — PCUSA mixto)* `2 Actores Complejos GUI (×3)`, `1 Actor Simple API (×1)`, `3 CU Simples (×5)` y `2 CU Promedio (×10)`. Halla `PASA`, `PTSA` y `PCUSA`.
+    - **Solución:** $\text{PASA}=2(3)+1(1)=\mathbf{7}$; $\text{PTSA}=3(5)+2(10)=\mathbf{35}$; $\text{PCUSA}=7+35=\mathbf{42}$.
+27. *(Nivel 3 — PCU completo)* Con $\text{PCUSA} = 100$, $\text{FactorT} = 30$ ($\text{FCT}=0.6+0.01\times 30$) y $\text{FactorA} = 10$ ($\text{FA}=1.4-0.03\times 10$). Halla `PCU`.
+    - **Solución:** $\text{FCT}=0.90$, $\text{FA}=1.10 \implies \text{PCU} = 100 \times 0.90 \times 1.10 = \mathbf{99\text{ PCU}}$.
+28. *(Nivel 2 — EDT Bottom-Up y `h-h`)* Paquetes: Gestión `25 h-h`, Operativo `45 h-h`, Fiscal `30 h-h`, QA `20 h-h` a `$40/h-h`. ¿Presupuesto total?
+    - **Solución:** Total = $25+45+30+20 = \mathbf{120\text{ h-h}}$ $\implies 120 \times \$40 = \mathbf{\$4{,}800}$.
+29. *(Nivel 3 — COCOMO Básico Orgánico)* Sistema Orgánico de `10,000 DSI` (`10 KDSI`) con $\text{PM}=2.4(\text{KDSI})^{1.05}$ (dato $10^{1.05}\approx 11.22$). ¿Esfuerzo `PM`?
+    - **Solución:** $\text{PM} = 2.4 \times 11.22 = \mathbf{26.93\text{ PM}}$.
+30. *(Nivel 4 — Modelo Dinámico SLIM)* Con $T = C \cdot K^{1/3} \cdot t_d^{4/3}$, si entorno es bueno ($C=8{,}000$), esfuerzo $K=8$ personas-año ($8^{1/3}=2$) y plazo $t_d=1$ año: halla $T$ en `LOC` y `KLOC`.
+    - **Solución:** $T = 8{,}000 \times 2 \times 1 = \mathbf{16{,}000\text{ LOC}}$ ($\mathbf{16\text{ KLOC}}$).
 
 ---
 
-## 4. Clave de Respuestas y Soluciones Paso a Paso
+## 4. Cuestionario Escrito de Práctica Rápida (39 Ítems Base + Clave)
 
-### Parte A (Selección Múltiple)
-1. **B** · 2. **A, B, C** *(D es un límite funcional)* · 3. **C** · 4. **A, B, D** *(C es falsa: la responsabilidad es intransferible)* · 5. **B** · 6. **B** · 7. **A, B, D** *(C es falsa: 99.999% $\approx 5.26\text{ min/año}$)* · 8. **B** · 9. **A, B, C** · 10. **B**
+*(Nota: en el simulador web tienes **100 retos interactivos** con estos mismos temas más retos adicionales de Drag & Drop, Matching y Selección Múltiple).*
 
-### Parte B (Verdadero / Falso)
-11. **Falso** *(debe quedar explícito en blanco y negro)* · 12. **Falso** *(dura 0 días)* · 13. **Verdadero** · 14. **Verdadero** · 15. **Falso** *(sesgo contra reutilización)* · 16. **Falso** *(PM es esfuerzo, no calendario)* · 17. **Falso** *(pico en construcción y pruebas)* · 18. **Verdadero**
+### Parte A: Selección Múltiple
+1. **Propósito de escribir "Lo que NO hará el sistema" en el Alcance:** A) Subir precio · **B) Prevenir *Scope Creep*** · C) Quitar pruebas · D) Bajar RAM
+2. *(Varias)* **¿Cuáles son RESTRICCIONES externas?** **A) Leyes (Delitos Informáticos/SENIAT)** · **B) Servidores legados** · **C) Presupuesto/fecha tope** · D) Excluir un módulo en v1.0
+3. **Recurso más valioso de las 4 "P" (Clase 2):** A) Plataforma · B) Proceso · **C) Personal** · D) Producto
+4. *(Varias)* **Equipos en Unidad II:** **A) Funcionales validan reglas de negocio** · **B) Primero modelo organizacional, luego roles** · C) Delegar transfiere responsabilidad · **D) Soporte/QA debe ser preventivo**
+5. **Core Bancario crítico exige estructura:** A) Democrática sin líder · **B) Jerárquica** · C) Artesanal · D) Ninguna
+6. **Diferencia Hito vs. Tarea:** A) Hito dura 1 sem · **B) Hito = duración 0 y entregable verificable; Tarea = atómica con `h-h`** · C) Tarea sin dueño · D) Iguales
+7. *(Varias)* **Costos en Unidad III:** **A) Costo = esfuerzo intelectual** · **B) Comprimir cronograma dispara costo/bugs (Brooks)** · C) 5 Nueves = 5h/sem · **D) Herramientas CASE automatizan el ciclo**
+8. **1,500 LOC en C vs 300 LOC con librería refleja:** A) Equipo C mejor · **B) Dependencia del lenguaje y sesgo contra reutilización** · C) Faltan comentarios · D) Error
+9. *(Varias)* **Ventajas de FP sobre LOC:** **A) Independiente del lenguaje** · **B) Aplicable desde diseño** · **C) Mide valor al usuario (EE, SE, CE, ALI, AIE)** · D) Exige código compilado
+10. **Qué resuelve la Técnica DELFI:** A) Compila sola · **B) Evita presión de autoridad mediante rondas anónimas** · C) Quita requisitos · D) Ignora tiempo
 
-### Parte C (Matching)
-- **C1:** `1-C` · `2-A` · `3-E` · `4-B` · `5-D`
-- **C2:** `1-C` · `2-D` · `3-E` · `4-A` · `5-B`
+### Parte B: Verdadero o Falso
+11. Especificar lo que NO hará el sistema es opcional. (**Falso**)
+12. Un Hito consume `h-h` y dura al menos 1 semana. (**Falso**, dura `0` días)
+13. Al delegar funciones operativas, la responsabilidad es intransferible. (**Verdadero**)
+14. En el conteo LOC se excluyen líneas en blanco y comentarios. (**Verdadero**)
+15. Más LOC siempre significa mejor calidad y productividad. (**Falso**)
+16. `30 PM` significa obligatoriamente `30 meses calendario`. (**Falso**)
+17. La curva de esfuerzo es completamente plana de inicio a fin. (**Falso**, pico en construcción y QA)
+18. Modo Rígido COCOMO aplica a restricciones estrictas de HW/SW/normativas. (**Verdadero**)
 
-### Parte D (Arrastre)
-1. `(1) alcance`, `(2) límites`, `(3) scope creep`, `(4) restricciones`
-2. `(1) personal`, `(2) plataforma`, `(3) representantes funcionales`, `(4) jerárquica`
-3. `(1) hito`, `(2) cero`, `(3) tareas`, `(4) atómicas`
-4. `(1) LOC`, `(2) comentarios`, `(3) KLOC`, `(4) lenguaje`, `(5) CASE`
-5. `(1) Puntos de Función`, `(2) EDT`, `(3) Bottom-Up`, `(4) Hombre-Hora`
+### Parte C: Matching Rápido
+- **U2:** `1. Límites → Qué SÍ/NO hará` · `2. Restricciones → Ley/presupuesto` · `3. Plataforma → HW/IDE/CASE` · `4. Hito → 0 días` · `5. Jerárquica → Banca/médico`
+- **U3:** `1. LOC/KLOC → Código÷1,000` · `2. EE → Formularios ingreso` · `3. SE → Reportes procesados` · `4. ALI → Tablas internas` · `5. AIE → API/impresora externa`
 
-### Parte E (Cálculos Resueltos)
-1. Comentarios y líneas en blanco se ignoran → $18{,}500 \div 1{,}000 = \mathbf{18.5\text{ KLOC}}$.
-2. $3.4\text{ KLOC} \times 1{,}000 = 3{,}400\text{ LOC} \implies 3{,}400 + 450 = \mathbf{3{,}850\text{ LOC}}$ ($\mathbf{3.85\text{ KLOC}}$).
-3. (a) $30\text{ KLOC}$ · (b) $30{,}000 \div 6 = \mathbf{5{,}000\text{ LOC/PM}}$ · (c) $\$45{,}000 \div 30{,}000 = \mathbf{\$1.50/\text{LOC}}$ · (d) $\$45{,}000 \div 30 = \mathbf{\$1{,}500/\text{KLOC}}$.
-4. $15{,}000\text{ LOC} = 15\text{ KLOC} \implies 45 \div 15 = \mathbf{3.0\text{ errores/KLOC}}$. *(¡Ojo! $0.003$ sería errores/LOC)*.
-5. $\text{LOC} = 1{,}500 \times 8 = \mathbf{12{,}000\text{ LOC}}$ ($\mathbf{12\text{ KLOC}}$) $\implies \text{Costo} = 12{,}000 \times \$1.20 = \mathbf{\$14{,}400\text{ USD}}$.
-6. $\text{PFNA} = (4\times 4) + (3\times 7) + (5\times 3) + (2\times 10) + (1\times 10) = 16 + 21 + 15 + 20 + 10 = \mathbf{82\text{ FP}}$. Con $\sum F_i=45$: $\text{VAF} = 0.65 + 0.45 = \mathbf{1.10} \implies \text{PFA} = 82 \times 1.10 = \mathbf{90.2\text{ FP}}$.
-7. $\text{Esfuerzo} = 240 \div 6 = \mathbf{40\text{ PM}}$ $\implies \text{Duración} = 40 \div 5 = \mathbf{8\text{ meses calendario}}$.
-8. $\text{Total} = 25 + 45 + 30 + 20 = \mathbf{120\text{ h-h}}$ · $\text{Presupuesto} = 120 \times \$40 = \mathbf{\$4{,}800\text{ USD}}$ · Peso Operativo $= (45 \div 120)\times 100 = \mathbf{37.5\%}$.
-9. (a) $30\text{ min} = 0.5\text{ h} \implies A = \dfrac{480}{480 + 0.5} = \mathbf{99.90\%}$. *(Trampa si no conviertes min a h: $94.12\%$)*. (b) $n=3 \implies 3$ canales; $n=6 \implies \dfrac{6\times 5}{2} = \mathbf{15\text{ canales}}$ (5× más comunicación).
-10. $\text{KDSI} = 10$ $\implies \text{PM} = 2.4 \times 10^{1.05} \approx 2.4 \times 11.22 = \mathbf{26.93\text{ PM}}$ $\implies \text{TDEV} = 2.5 \times (26.93)^{0.38} \approx \mathbf{8.74\text{ meses}}$.
+### Parte D: Completación por Arrastre
+1. Planificación establece **`alcance`**, los **`límites`** frenan **`scope creep`** y las **`restricciones`** son externas.
+2. En 4 "P", **`personal`** es más valioso; **`plataforma`** incluye IDEs/CASE; **`representantes funcionales`** validan negocio; banca usa **`jerárquica`**.
+3. Un **`hito`** dura **`cero`** días; las **`tareas`** son **`atómicas`**.
+4. **`LOC`** excluye **`comentarios`**, se divide entre mil para **`KLOC`**, depende del **`lenguaje`**, y apoya herramientas **`CASE`**.
+5. **`Puntos de Función`** miden al usuario sin lenguaje; con **`EDT`** y enfoque **`Bottom-Up`** se suma cada paquete en **`Hombre-Hora`**.

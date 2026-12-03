@@ -128,7 +128,7 @@
         <div class="space-y-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
             <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">Sistemas II · Unidades II y III</span>
-            <span>85 Retos + Generador Infinito</span>
+            <span>100 Retos + Serie Progresiva + Glosario</span>
           </div>
           <h1 class="text-lg sm:text-xl font-bold tracking-tight">Trivia &amp; Simulador Interactivo de Examen</h1>
         </div>
@@ -157,22 +157,22 @@
       <!-- Navigation Tabs (Trivia is FIRST and ACTIVE!) -->
       <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 pb-1" role="tablist">
         <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="trivia" aria-selected="true">
-          🎮 Modo Trivia / Juego (85)
+          🎮 Modo Trivia / Juego (100)
         </button>
         <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="simulacro" aria-selected="false">
           🎯 Simulacro Examen (20)
         </button>
         <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="cuestionario" aria-selected="false">
-          📝 Lista Completa (85)
+          📝 Lista Completa (100)
         </button>
         <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="formulas" aria-selected="false">
           🧮 Entrenador LOC↔KLOC
         </button>
         <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="flashcards" aria-selected="false">
-          🃏 Flashcards (26)
+          🃏 Flashcards (36)
         </button>
         <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="resumen" aria-selected="false">
-          ⚡ Chuleta 80/20
+          ⚡ Chuleta y Glosario
         </button>
       </nav>
     </header>
@@ -186,20 +186,21 @@
             <p class="text-xs text-[var(--muted-foreground)]">Elige qué quieres practicar y responde una pregunta a la vez como un juego.</p>
           </div>
           <div class="flex items-center gap-2 text-xs">
-            <span id="trivia-progress-text" class="font-mono px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">Reto 1 / 85</span>
+            <span id="trivia-progress-text" class="font-mono px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">Reto 1 / 100</span>
             <button id="trivia-restart-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] font-semibold">🔀 Mezclar</button>
           </div>
         </div>
 
         <!-- Quick Game Mode Pills -->
         <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
-          <button class="trivia-mode-btn pill-active text-xs px-3 py-1.5 rounded-full border border-[var(--border)] font-semibold" data-mode="all">🎲 Todo Mezclado (85)</button>
-          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="U2">📘 Solo Unidad II (27)</button>
-          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="U3">🧮 Solo Unidad III (58)</button>
-          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="tf">⚡ Blitz Verdadero/Falso (20)</button>
-          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="match">🧲 Juego Matching (8)</button>
-          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="drag">🧩 Juego Arrastrar (11)</button>
-          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="calc">🔢 Cálculos y LOC↔KLOC (23)</button>
+          <button class="trivia-mode-btn pill-active text-xs px-3 py-1.5 rounded-full border border-[var(--border)] font-semibold" data-mode="all">🎲 Todo Mezclado (100)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="easy">🐣 Serie Fácil → Progresiva (14)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="U2">📘 Solo Unidad II (29)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="U3">🧮 Solo Unidad III (71)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="tf">⚡ Blitz Verdadero/Falso (22)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="match">🧲 Juego Matching (10)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="drag">🧩 Juego Arrastrar (13)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="calc">🔢 Cálculos y LOC↔KLOC (30)</button>
         </div>
 
         <!-- Progress bar -->
@@ -261,7 +262,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold">Banco Completo — 85 Preguntas y Retos</h2>
+            <h2 class="text-base font-bold">Banco Completo — 100 Preguntas y Retos</h2>
             <p class="text-xs text-[var(--muted-foreground)]">Filtra por unidad o formato y verifica cada respuesta individualmente.</p>
           </div>
           <button id="reset-quiz-btn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] font-semibold">
@@ -271,19 +272,19 @@
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
           <span class="text-xs text-[var(--muted-foreground)] font-medium">Unidad:</span>
-          <button class="filter-unit-btn pill-active text-xs px-2.5 py-1 rounded-full border border-[var(--border)]" data-unit="all">Todas (85)</button>
-          <button class="filter-unit-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-unit="U2">Unidad II (27)</button>
-          <button class="filter-unit-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-unit="U3">Unidad III (58)</button>
+          <button class="filter-unit-btn pill-active text-xs px-2.5 py-1 rounded-full border border-[var(--border)]" data-unit="all">Todas (100)</button>
+          <button class="filter-unit-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-unit="U2">Unidad II (29)</button>
+          <button class="filter-unit-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-unit="U3">Unidad III (71)</button>
         </div>
 
         <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
           <span class="text-xs text-[var(--muted-foreground)] font-medium">Tipo:</span>
           <button class="filter-type-btn pill-active text-xs px-2.5 py-1 rounded-full border border-[var(--border)]" data-type="all">Todos</button>
-          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="mcq">Selección Múltiple (23)</button>
-          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="tf">Verdadero / Falso (20)</button>
-          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="match">Matching Visual (8)</button>
-          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="drag">Arrastrar Palabras (11)</button>
-          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="calc">Cálculos LOC↔KLOC (23)</button>
+          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="mcq">Selección Múltiple (25)</button>
+          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="tf">Verdadero / Falso (22)</button>
+          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="match">Matching Visual (10)</button>
+          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="drag">Arrastrar Palabras (13)</button>
+          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="calc">Cálculos LOC↔KLOC (30)</button>
         </div>
       </div>
 
@@ -301,9 +302,10 @@
           <div class="flex flex-wrap items-center gap-2">
             <select id="drill-type" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
               <option value="all">Todos los cálculos</option>
+              <option value="easy_lvl1">Nivel 1: Muy fácil (pasos directos)</option>
               <option value="loc_kloc">Solo LOC ↔ KLOC</option>
               <option value="indicadores">Productividad / Costo / Errores</option>
-              <option value="fp_pm">Puntos de Función, PM y Brooks</option>
+              <option value="fp_pm">FP, FP/PM, Brooks, PCU y SLA</option>
             </select>
             <button id="new-drill-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
               🎲 Nuevo Ejercicio
@@ -389,12 +391,12 @@
           </div>
           <div class="flex items-center gap-2 text-xs">
             <select id="fc-filter" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-              <option value="all">Todas (26)</option>
+              <option value="all">Todas (36)</option>
               <option value="U2">Solo Unidad II</option>
               <option value="U3">Solo Unidad III</option>
               <option value="pending">Solo pendientes</option>
             </select>
-            <span id="fc-counter" class="font-mono px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">1 / 26</span>
+            <span id="fc-counter" class="font-mono px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">1 / 36</span>
           </div>
         </div>
 
@@ -574,19 +576,34 @@
     ];
 
     const acronymsData = [
-      ["LOC / LDC", "Lines of Code / Líneas de Código", "Excluye comentarios y líneas en blanco."],
-      ["KLOC / KDSI", "Thousand Lines of Code", "Miles de líneas de código (LOC ÷ 1,000)."],
-      ["PM / MM", "Person-Month / Mes-Persona", "Unidad de ESFUERZO humano (1 PM ≈ 160 h-h)."],
-      ["h-h", "Hombre-Hora / Persona-Hora", "Trabajo equivalente a 1 persona por 1 hora."],
-      ["FP / PF", "Function Points / Puntos de Función", "Métrica independiente del lenguaje y temprana."],
-      ["EE / EI", "Entradas Externas", "Formularios/pantallas de ingreso de datos (3/4/6)."],
-      ["SE / EO", "Salidas Externas", "Reportes/gráficos con datos procesados (4/5/7)."],
-      ["CE / EQ", "Consultas Externas", "Búsquedas simples sin cálculos complejos (3/4/6)."],
-      ["ALI / ILF", "Archivos Lógicos Internos", "Tablas maestras mantenidas DENTRO del sistema (7/10/15)."],
-      ["AIE / EIF", "Archivos de Interfaz Externos", "Datos/APIs leídos de OTRO sistema externo (5/7/10)."],
-      ["EDT / WBS", "Estructura de Desglose del Trabajo", "Work Breakdown Structure (desglose por entregables)."],
-      ["CASE", "Computer-Aided Software Engineering", "Herramientas automatizadas para el ciclo de vida."],
-      ["SLA", "Service Level Agreement", "Acuerdo de nivel de servicio (5 nueves = 99.999%)."],
+      ["Cascada", "Modelo secuencial clásico", "Fases fijas en orden estricto (ej. nómina estatal con reglas fijas)."],
+      ["Espiral (Boehm)", "Modelo evolutivo guiado por riesgos", "Iteraciones + análisis de riesgo (ej. app biométrica bancaria)."],
+      ["RAD", "Rapid Application Development", "Ciclos cortos (60-90d) con prototipos, componentes y CASE."],
+      ["RUP", "Rational Unified Process", "2 ejes: Fases/hitos en el tiempo + disciplinas/roles verticales."],
+      ["Restricciones", "Constraints (imposiciones externas)", "Leyes (SENIAT), presupuesto tope, fecha fija o servidores legados."],
+      ["Ley de Brooks", "Canales: C = n(n−1) ÷ 2", "Agregar devs tarde atrasa más por inducción y comunicación."],
+      ["Top-Down", "Estimación Todo → Partes", "Precio global por analogía (rápido pero riesgoso si falta detalle)."],
+      ["Bottom-Up", "Estimación Partes → Todo (EDT)", "Suma paquetes de trabajo en h-h o PM (preciso y defendible)."],
+      ["Técnica DELFI", "Consenso anónimo de expertos", "Rondas escritas con moderador para evitar presión del jefe."],
+      ["LOC / LDC", "Lines of Code / Líneas de Código", "Excluye comentarios y líneas en blanco (ej. 18,500 LOC válidos)."],
+      ["KLOC / KDSI", "Miles de líneas de código", "KLOC = LOC ÷ 1,000. KDSI = miles de instrucciones en COCOMO."],
+      ["PM / MM", "Person-Month / Mes-Persona", "Unidad de ESFUERZO humano (1 PM ≈ 160 h-h; NO es meses calendario)."],
+      ["h-h", "Hombre-Hora / Persona-Hora", "1 persona × 1 hora. Presupuesto = total h-h × tarifa ($/h-h)."],
+      ["FP / PF", "Function Points / Puntos de Función", "Mide funcionalidad al usuario; independiente del lenguaje y temprano."],
+      ["X FP/PM", "Productividad funcional del equipo", "Para qué sirve: hallar PM = FP ÷ (FP/PM) o capacidad FP = PM × (FP/PM)."],
+      ["EE / EI", "Entradas Externas (pesos 3/4/6)", "Formularios/pantallas de ingreso (ej. Registrar Venta)."],
+      ["SE / EO", "Salidas Externas (pesos 4/5/7)", "Reportes o comprobantes procesados (ej. Reporte Z fiscal)."],
+      ["CE / EQ", "Consultas Externas (pesos 3/4/6)", "Búsquedas rápidas entrada→respuesta sin cambios (ej. consultar precio)."],
+      ["ALI / ILF", "Archivos Lógicos Internos (7/10/15)", "Tablas maestras dentro de nuestra BD (ej. tabla clientes/productos)."],
+      ["AIE / EIF (o AIF)", "Archivos de Interfaz Externos (5/7/10)", "APIs/datos externos leídos de otro sistema (ej. API BCV, imp. fiscal)."],
+      ["PFNA / VAF / PFA", "FP Sin Ajustar / Ajuste / Ajustados", "PFNA = ∑(Cant×Peso); VAF = 0.65+0.01∑Fi; PFA = PFNA × VAF."],
+      ["PASA / PTSA", "Peso Actores (1/2/3) / Casos Uso (5/10/15)", "Actores API(1)/TCP(2)/GUI(3) + Casos Uso ≤3p(5)/4-7p(10)/>7p(15)."],
+      ["PCUSA / FCT / FA / PCU", "Puntos de Casos de Uso y sus ajustes", "PCUSA = PASA+PTSA; FCT=0.6+0.01·T; FA=1.4-0.03·A; PCU = PCUSA×FCT×FA."],
+      ["COCOMO", "COnstructive COst MOdel", "Estima PM y TDEV por KDSI: Orgánico, Semilibre y Rígido (3 niveles)."],
+      ["MTTF / MTTR", "Tiempo Hasta Fallar / Tiempo a Reparar", "MTTF=480h bien; MTTR=30m(0.5h) reparar. ¡Usar mismas unidades!"],
+      ["SLA / Disponibilidad", "Service Level Agreement (A)", "A = MTTF ÷ (MTTF+MTTR). 5 Nueves = 99.999% (~5.26 min caída/año)."],
+      ["EDT / WBS", "Estructura de Desglose del Trabajo", "Árbol jerárquico por entregables (Proyecto → Módulos → Paquetes)."],
+      ["CASE", "Computer-Aided Software Engineering", "Herramientas que automatizan análisis, diseño, código o QA (Git, UML)."],
       ["CCB", "Change Control Board", "Comité de Control de Cambios contra Scope Creep."]
     ];
 
@@ -596,11 +613,13 @@
       ["Productividad (Tamaño)", "<code>Prod = LOC ÷ PM</code>", "12,000 ÷ 4 = 3,000 LOC/PM", "Dividir al revés o usar meses calendario."],
       ["Costo por LOC / KLOC", "<code>$/LOC = Costo ÷ LOC</code> · <code>$/KLOC = Costo ÷ KLOC</code>", "$24,000 ÷ 12 KLOC = $2,000/KLOC", "Mezclar LOC con KLOC."],
       ["Densidad de Defectos", "<code>Err/KLOC = Errores ÷ KLOC</code>", "36 ÷ 12 KLOC = 3 err/KLOC", "Dividir entre LOC (da 0.003)."],
-      ["Esfuerzo desde FP", "<code>Esfuerzo (PM) = FP ÷ (FP/PM)</code>", "150 ÷ 5 = 30 PM", "Multiplicar en vez de dividir."],
+      ["Esfuerzo y Uso de FP/PM", "<code>PM = FP ÷ (FP/PM)</code> · <code>FP = PM × (FP/PM)</code>", "150 ÷ 5 = 30 PM · 6 × 5 = 30 FP", "No saber cuándo dividir o multiplicar FP/PM."],
+      ["PFNA, VAF y PFA", "<code>VAF = 0.65 + 0.01·∑Fi</code> · <code>PFA = PFNA × VAF</code>", "100 × 1.10 = 110 FP", "Sumar ∑Fi directo sin multiplicar por 0.01."],
       ["Duración Calendario", "<code>Meses = PM ÷ Personas</code>", "30 PM ÷ 6 pers. = 5 meses", "Confundir PM con meses calendario."],
       ["Esfuerzo y Costo h-h", "<code>h-h = ∑ Paquetes</code> · <code>Costo = h-h × Tarifa</code>", "100 h-h × $48 = $4,800", "Olvidar paquetes de QA o Red en Bottom-Up."],
       ["Canales (Ley de Brooks)", "<code>C = n × (n − 1) ÷ 2</code>", "n=7 → 7×6÷2 = 21 canales", "Olvidar dividir entre 2."],
-      ["Disponibilidad (SLA)", "<code>A = MTTF ÷ (MTTF + MTTR)</code>", "480 ÷ (480 + 0.5) = 99.90%", "No pasar MTTR de minutos a horas."]
+      ["Disponibilidad (SLA)", "<code>A = MTTF ÷ (MTTF + MTTR)</code>", "480 ÷ (480 + 0.5) = 99.90%", "No pasar MTTR de minutos a horas."],
+      ["PCU Completo", "<code>PCUSA=PASA+PTSA</code> · <code>PCU=PCUSA×FCT×FA</code>", "100 × 0.90 × 1.10 = 99 PCU", "Olvidar FCT=0.6+0.01T o FA=1.4-0.03A."]
     ];
 
     // ==========================
@@ -838,6 +857,26 @@
         ], correct: [0],
         explanation: "Modelos como COCOMO Básico dependen estáticamente del tamaño (KDSI); Putnam/SLIM usa la curva de Rayleigh con esfuerzo y tiempo t_d acoplados dinámicamente." },
 
+      { id: "mcq-24", unit: "U3", type: "mcq", multi: false, title: "U3·C3 — ¿Para qué sirve 'X FP/PM'?",
+        prompt: "Si en un enunciado dicen que el equipo tiene una productividad de '6 FP/PM', ¿para qué sirve exactamente ese valor?",
+        options: [
+          "A) Para saber que el software medirá exactamente 6 líneas de código.",
+          "B) Indica cuántos Puntos de Función construye una persona en un mes; permite calcular el Esfuerzo: PM = FP ÷ (FP/PM), o capacidad: FP = PM × (FP/PM).",
+          "C) Para medir el número de comentarios por archivo.",
+          "D) Para calcular únicamente la tarifa eléctrica del servidor."
+        ], correct: [1],
+        explanation: "FP/PM es la tasa de productividad funcional: con ella transformas tamaño funcional (FP) en esfuerzo humano (PM = FP ÷ (FP/PM))." },
+
+      { id: "mcq-25", unit: "U3", type: "mcq", multi: true, title: "U3·C3 — Ejemplos de EE, SE, CE, ALI y AIE/EIF (Selecciona TODAS)",
+        prompt: "Sobre los 5 acrónimos de Puntos de Función (FP), ¿cuáles parejas sigla ↔ ejemplo son CORRECTAS?",
+        options: [
+          "A) ALI (Archivo Lógico Interno): tablas 'clientes' y 'ventas' guardadas en nuestra propia base de datos.",
+          "B) AIE / EIF (Archivo de Interfaz Externo): consumir la tasa del día desde la API externa del BCV.",
+          "C) CE (Consulta Externa): búsqueda rápida de precio por código de barras sin modificar la BD ni cálculos complejos.",
+          "D) EE (Entrada Externa): el reporte Z fiscal en PDF con totales y gráficos."
+        ], correct: [0, 1, 2],
+        explanation: "A, B y C son correctas. D es falsa: un reporte con totales calculados es SE (Salida Externa), no EE." },
+
       // === VERDADERO O FALSO (18) ===
       { id: "tf-1", unit: "U2", type: "tf", title: "U2·C1 — Alcance: Lo que NO hará",
         prompt: "En la definición del alcance, detallar lo que NO hará el sistema es opcional porque se sobreentiende.",
@@ -919,6 +958,14 @@
         prompt: "El modelo COCOMO Intermedio ajusta la estimación del tamaño mediante 15 conductores de costo (RELY, ACAP, PCAP, TOOL, SCED, etc.) y usa a=3.2 en modo Orgánico.",
         answer: true, explanation: "VERDADERO. En COCOMO Intermedio: Orgánico 3.2·(KDSI)^1.05·FM, Semilibre 3.0 y Rígido 2.8, ajustado por 15 atributos." },
 
+      { id: "tf-21", unit: "U2", type: "tf", title: "U2·Lectura — RAD y RUP",
+        prompt: "RAD logra ciclos cortos combinando prototipos y herramientas CASE con componentes, mientras RUP estructura el proceso en dos dimensiones (fases/hitos en el tiempo y disciplinas verticales).",
+        answer: true, explanation: "VERDADERO. RAD busca rapidez en ciclos cortos y RUP combina eje dinámico horizontal y eje estático vertical." },
+
+      { id: "tf-22", unit: "U3", type: "tf", title: "U3·C1 — Unidades de MTTF y MTTR",
+        prompt: "En la fórmula de Disponibilidad A = MTTF ÷ (MTTF + MTTR), puedes sumar MTTF en horas y MTTR en minutos directamente sin convertir unidades.",
+        answer: false, explanation: "FALSO. Ambos deben estar en la MISMA unidad (ej. pasar 30 minutos a 0.5 horas antes de sumar)." },
+
       // === MATCHING / EMPAREJAMIENTO VISUAL (7 tableros × 5 = 35 pares) ===
       { id: "match-1", unit: "U2", type: "match", title: "U2 · Matching 1: Alcance y Fronteras",
         prompt: "Conecta cada concepto de planificación (izquierda) con su definición exacta (derecha):",
@@ -999,6 +1046,26 @@
           { left: "RAD", right: "Ciclos muy cortos con componentes reutilizables y herramientas CASE." },
           { left: "RUP (Proceso Unificado)", right: "Marco en dos dimensiones: fases/hitos en el tiempo y disciplinas verticales." }
         ], explanation: "Síntesis directa de la guía 'Modelos y Ciclos de Vida' de Unidad II." },
+
+      { id: "match-9", unit: "U3", type: "match", title: "U3 · Matching 9: Acrónimos PCU y Disponibilidad",
+        prompt: "Conecta cada acrónimo de Casos de Uso y Confiabilidad con su significado exacto:",
+        pairs: [
+          { left: "PASA (en PCU)", right: "Peso de Actores Sin Ajustar (Simple×1, Promedio×2, Complejo×3)." },
+          { left: "PTSA (en PCU)", right: "Peso de Transacciones / Casos de Uso Sin Ajustar (5 / 10 / 15)." },
+          { left: "PCUSA", right: "Suma bruta antes de ajustar: PASA + PTSA." },
+          { left: "FCT / FA", right: "Factor de Complejidad Técnica (T1..T13) y Factor Ambiental (F1..F8)." },
+          { left: "MTTF / MTTR / SLA", right: "Tiempo hasta fallar, tiempo para reparar y acuerdo de nivel de servicio." }
+        ], explanation: "Domina estos 5 bloques para responder cualquier pregunta de PCU o SLA." },
+
+      { id: "match-10", unit: "U3", type: "match", title: "U3 · Matching 10: Siglas FP y Productividad",
+        prompt: "Une cada sigla de Puntos de Función con su fórmula o definición:",
+        pairs: [
+          { left: "PFNA", right: "Puntos de Función Sin Ajustar: suma de EE, SE, CE, ALI y AIE por sus pesos." },
+          { left: "VAF", right: "Factor de Ajuste de Valor: 0.65 + (0.01 × ∑Fi)." },
+          { left: "PFA", right: "Puntos de Función Ajustados: PFNA × VAF." },
+          { left: "X FP/PM", right: "Productividad funcional: sirve para hallar PM = FP ÷ (FP/PM)." },
+          { left: "AIE / EIF (o AIF)", right: "Datos o APIs externos que tu sistema solo lee de otro sistema." }
+        ], explanation: "Si dominas estas 5 siglas resuelves toda la Clase 3 de Unidad III." },
 
       // === ARRASTRAR PALABRAS / DRAG & DROP (10) ===
       { id: "drag-1", unit: "U2", type: "drag", title: "U2·C1 · Arrastre 1: Planificación y Alcance",
@@ -1114,8 +1181,29 @@
         answers: ["estático", "SLIM", "Rayleigh", "PCUSA", "FA"], distractors: ["Gantt", "Cascada"],
         explanation: "COCOMO Básico = estático; SLIM = multivariable dinámico (Rayleigh); PCU = PCUSA × FCT × FA." },
 
-      // === CALCULOS, FORMULAS Y CONVERSION LOC <-> KLOC (20) ===
-      { id: "calc-1", unit: "U3", type: "calc", title: "Cálculo 1 · LOC → KLOC (con trampa de comentarios)",
+      { id: "drag-12", unit: "U2", type: "drag", title: "U2·Lecturas · Arrastre 12: Cascada, Espiral, RAD y RUP",
+        prompt: "Completa el resumen rápido de los 4 modelos de ciclo de vida:",
+        segments: [
+          "El modelo en ", { slot: 0 }, " sigue fases lineales estrictas; el ", { slot: 1 },
+          " de Barry Boehm se guía por análisis continuo de riesgos; ", { slot: 2 },
+          " logra ciclos muy cortos con prototipos y CASE; y ", { slot: 3 },
+          " combina fases horizontales con disciplinas verticales."
+        ],
+        answers: ["Cascada", "Espiral", "RAD", "RUP"], distractors: ["Delphi", "KLOC"],
+        explanation: "Cascada = lineal; Espiral = riesgos (Boehm); RAD = rápido con CASE; RUP = bidimensional." },
+
+      { id: "drag-13", unit: "U3", type: "drag", title: "U3·C1-3 · Arrastre 13: MTTF, MTTR, SLA y FP/PM",
+        prompt: "Arrastra cada sigla para completar las definiciones clave de examen:",
+        segments: [
+          "El tiempo medio trabajando antes de fallar se llama ", { slot: 0 }, ", y el tiempo de reparación es ", { slot: 1 },
+          ". Un acuerdo de disponibilidad del 99.999% es un ", { slot: 2 }, " de 5 nueves. Finalmente, la tasa ", { slot: 3 },
+          " convierte el tamaño funcional FP en esfuerzo humano (PM)."
+        ],
+        answers: ["MTTF", "MTTR", "SLA", "FP/PM"], distractors: ["Scope Creep", "Gantt"],
+        explanation: "MTTF = hasta fallar; MTTR = para reparar; SLA = nivel de servicio; FP/PM = productividad funcional." },
+
+      // === CALCULOS, FORMULAS Y CONVERSION LOC <-> KLOC (30) ===
+      { id: "calc-1", unit: "U3", type: "calc", easy: 10, title: "Cálculo 1 · LOC → KLOC (con trampa de comentarios)",
         prompt: "Un sistema tiene 18,500 LOC ejecutables, 2,500 líneas de comentarios y 1,000 líneas en blanco. ¿Cuál es su tamaño válido en KLOC?",
         inputLabel: "KLOC", unitLabel: "KLOC", expected: 18.5, tolerance: 0.01,
         choices: ["18.5 KLOC", "22.0 KLOC", "185 KLOC", "1.85 KLOC"],
@@ -1181,19 +1269,19 @@
         choices: ["8 PM", "80 PM", "12.5 PM", "5 PM"],
         steps: ["Esfuerzo = 20,000 LOC ÷ 2,500 LOC/PM = 8 PM."] },
 
-      { id: "calc-12", unit: "U3", type: "calc", title: "Cálculo 12 · Puntos de Función Sin Ajustar (PFNA)",
+      { id: "calc-12", unit: "U3", type: "calc", easy: 11, title: "Cálculo 12 · Puntos de Función Sin Ajustar (PFNA)",
         prompt: "Calcula PFNA para: 4 EE Medias (×4), 3 SE Altas (×7), 5 CE Bajas (×3), 2 ALI Medios (×10) y 1 AIE Alta (×10).",
         inputLabel: "PFNA", unitLabel: "FP", expected: 82, tolerance: 0.5,
         choices: ["82 FP", "74 FP", "90.2 FP", "67 FP"],
         steps: ["(4×4)+(3×7)+(5×3)+(2×10)+(1×10) = 16+21+15+20+10 = 82 FP."] },
 
-      { id: "calc-13", unit: "U3", type: "calc", title: "Cálculo 13 · Ajuste VAF y PFA",
+      { id: "calc-13", unit: "U3", type: "calc", easy: 12, title: "Cálculo 13 · Ajuste VAF y PFA",
         prompt: "Un sistema dio PFNA = 100 FP sin ajustar y la suma de factores de influencia es ∑Fi = 45. Sabiendo que VAF = 0.65 + (0.01 × ∑Fi), calcula los Puntos de Función Ajustados (PFA).",
         inputLabel: "PFA", unitLabel: "FP", expected: 110, tolerance: 0.5,
         choices: ["110 FP (VAF = 1.10)", "145 FP (VAF = 1.45)", "65 FP (VAF = 0.65)", "105 FP (VAF = 1.05)"],
         steps: ["1) VAF = 0.65 + (0.01 × 45) = 0.65 + 0.45 = 1.10.", "2) PFA = 100 × 1.10 = 110 FP."] },
 
-      { id: "calc-14", unit: "U3", type: "calc", title: "Cálculo 14 · Esfuerzo FP → Duración Calendario",
+      { id: "calc-14", unit: "U3", type: "calc", easy: 13, title: "Cálculo 14 · Esfuerzo FP → Duración Calendario",
         prompt: "Un sistema tiene 240 FP y la productividad del equipo es 6 FP/PM. Si trabajan 5 personas en paralelo, ¿cuántos MESES CALENDARIO durará?",
         inputLabel: "Duración (meses)", unitLabel: "meses", expected: 8, tolerance: 0.1,
         choices: ["8 meses", "40 meses", "48 meses", "5 meses"],
@@ -1223,7 +1311,7 @@
         choices: ["21 canales", "42 canales", "14 canales", "49 canales"],
         steps: ["C = 7 × (7 − 1) ÷ 2 = 42 ÷ 2 = 21 canales. (42 es la trampa de olvidar dividir entre 2)."] },
 
-      { id: "calc-19", unit: "U3", type: "calc", title: "Cálculo 19 · Disponibilidad A (Conversión min → h)",
+      { id: "calc-19", unit: "U3", type: "calc", easy: 14, title: "Cálculo 19 · Disponibilidad A (Conversión min → h)",
         prompt: "Un servidor tiene MTTF = 480 horas y MTTR = 30 minutos (0.5 horas). Calcula la Disponibilidad porcentual A = MTTF/(MTTF+MTTR).",
         inputLabel: "Disponibilidad (%)", unitLabel: "%", expected: 99.9, tolerance: 0.05,
         choices: ["99.90%", "94.12%", "99.50%", "98.96%"],
@@ -1235,13 +1323,13 @@
         choices: ["26.93 PM", "24.00 PM", "33.66 PM", "2.69 PM"],
         steps: ["PM = 2.4 × 11.2202 ≈ 26.93 PM (y TDEV = 2.5 × 26.93^0.38 ≈ 8.74 meses)."] },
 
-      { id: "calc-21", unit: "U3", type: "calc", title: "Cálculo 21 · PCU Sin Ajustar (PASA + PTSA)",
+      { id: "calc-21", unit: "U3", type: "calc", easy: 8, title: "Cálculo 21 · PCU Sin Ajustar (PASA + PTSA)",
         prompt: "Calcula PCUSA = PASA + PTSA para un sistema con: 2 Actores Complejos GUI (×3), 1 Actor Simple API (×1), 3 Casos de Uso Simples (×5) y 2 Casos de Uso Promedio (×10).",
         inputLabel: "PCUSA", unitLabel: "PCUSA", expected: 42, tolerance: 0.5,
         choices: ["42 PCUSA", "35 PCUSA", "52 PCUSA", "28 PCUSA"],
         steps: ["1) PASA (actores) = (2×3) + (1×1) = 7.", "2) PTSA (casos de uso) = (3×5) + (2×10) = 35.", "3) PCUSA = 7 + 35 = 42."] },
 
-      { id: "calc-22", unit: "U3", type: "calc", title: "Cálculo 22 · Puntos de Casos de Uso Ajustados (PCU)",
+      { id: "calc-22", unit: "U3", type: "calc", easy: 9, title: "Cálculo 22 · Puntos de Casos de Uso Ajustados (PCU)",
         prompt: "Un proyecto arrojó PCUSA = 100, Factor de Complejidad Técnica FCT = 0.90 y Factor Ambiental FA = 1.10. Aplicando PCU = PCUSA × FCT × FA, ¿cuál es el resultado?",
         inputLabel: "PCU", unitLabel: "PCU", expected: 99, tolerance: 0.5,
         choices: ["99 PCU", "110 PCU", "90 PCU", "121 PCU"],
@@ -1251,11 +1339,53 @@
         prompt: "En SLIM se usa T = C · K^(1/3) · t_d^(4/3). Para un entorno bueno (C = 8,000), esfuerzo K = 8 personas-año (8^(1/3) = 2) y plazo t_d = 1 año, ¿cuál es el tamaño estimado T en LOC?",
         inputLabel: "Tamaño T (LOC)", unitLabel: "LOC", expected: 16000, tolerance: 10,
         choices: ["16,000 LOC (16 KLOC)", "8,000 LOC (8 KLOC)", "64,000 LOC (64 KLOC)", "4,000 LOC (4 KLOC)"],
-        steps: ["1) K^(1/3) = 8^(1/3) = 2.", "2) t_d^(4/3) = 1^(4/3) = 1.", "3) T = 8,000 × 2 × 1 = 16,000 LOC (16 KLOC)."] }
+        steps: ["1) K^(1/3) = 8^(1/3) = 2.", "2) t_d^(4/3) = 1^(4/3) = 1.", "3) T = 8,000 × 2 × 1 = 16,000 LOC (16 KLOC)."] },
+
+      { id: "calc-24", unit: "U3", type: "calc", easy: 1, title: "Nivel 1 (Muy Fácil) · Conversión básica LOC → KLOC",
+        prompt: "Un programa sencillo tiene exactamente 4,000 LOC ejecutables. ¿Cuántos KLOC representa?",
+        inputLabel: "KLOC", unitLabel: "KLOC", expected: 4, tolerance: 0.01,
+        choices: ["4 KLOC", "40 KLOC", "0.4 KLOC", "400 KLOC"],
+        steps: ["KLOC = 4,000 ÷ 1,000 = 4 KLOC."] },
+
+      { id: "calc-25", unit: "U3", type: "calc", easy: 2, title: "Nivel 1 (Muy Fácil) · ¿Para qué sirve FP/PM? (Esfuerzo)",
+        prompt: "Un módulo mide 40 FP y el equipo produce 4 FP/PM. Usando Esfuerzo = FP ÷ (FP/PM), ¿cuántos PM necesita?",
+        inputLabel: "Esfuerzo (PM)", unitLabel: "PM", expected: 10, tolerance: 0.1,
+        choices: ["10 PM", "160 PM", "0.1 PM", "36 PM"],
+        steps: ["PM = 40 FP ÷ 4 FP/PM = 10 PM."] },
+
+      { id: "calc-26", unit: "U3", type: "calc", easy: 3, title: "Nivel 1 (Muy Fácil) · Uso inverso de FP/PM (Capacidad)",
+        prompt: "Si dispones de 6 PM de esfuerzo y tu equipo rinde 5 FP/PM, ¿cuántos FP (Puntos de Función) logran construir en total?",
+        inputLabel: "Capacidad (FP)", unitLabel: "FP", expected: 30, tolerance: 0.5,
+        choices: ["30 FP", "1.2 FP", "11 FP", "60 FP"],
+        steps: ["FP construibles = 6 PM × 5 FP/PM = 30 FP."] },
+
+      { id: "calc-27", unit: "U3", type: "calc", easy: 4, title: "Nivel 1 (Muy Fácil) · Ley de Brooks con 5 personas",
+        prompt: "En un equipo de n = 5 personas, aplica C = n(n-1) ÷ 2. ¿Cuántos canales de comunicación hay?",
+        inputLabel: "Canales", unitLabel: "canales", expected: 10, tolerance: 0.1,
+        choices: ["10 canales", "20 canales", "25 canales", "5 canales"],
+        steps: ["C = 5 × (5 − 1) ÷ 2 = 20 ÷ 2 = 10 canales."] },
+
+      { id: "calc-28", unit: "U3", type: "calc", easy: 5, title: "Nivel 1 (Muy Fácil) · Disponibilidad MTTF y MTTR directo",
+        prompt: "Un sistema trabaja MTTF = 99 horas antes de fallar y tarda MTTR = 1 hora en repararse. ¿Cuál es su Disponibilidad (%) = MTTF ÷ (MTTF + MTTR)?",
+        inputLabel: "Disponibilidad (%)", unitLabel: "%", expected: 99, tolerance: 0.1,
+        choices: ["99%", "98%", "100%", "90%"],
+        steps: ["A = 99 ÷ (99 + 1) = 99 ÷ 100 = 0.99 = 99%."] },
+
+      { id: "calc-29", unit: "U3", type: "calc", easy: 6, title: "Nivel 2 · Calcular FCT en PCU",
+        prompt: "En Puntos de Casos de Uso, la suma ponderada técnica fue FactorT = 30. Aplicando FCT = 0.6 + (0.01 × FactorT), ¿cuánto vale FCT?",
+        inputLabel: "FCT", unitLabel: "factor", expected: 0.9, tolerance: 0.01,
+        choices: ["0.90", "0.60", "3.60", "1.30"],
+        steps: ["FCT = 0.6 + (0.01 × 30) = 0.6 + 0.30 = 0.90."] },
+
+      { id: "calc-30", unit: "U3", type: "calc", easy: 7, title: "Nivel 2 · Calcular FA (Factor Ambiental) en PCU",
+        prompt: "La suma de factores ambientales del equipo fue FactorA = 10. Usando FA = 1.4 + (-0.03 × FactorA), ¿cuánto vale FA?",
+        inputLabel: "FA", unitLabel: "factor", expected: 1.1, tolerance: 0.01,
+        choices: ["1.10", "1.70", "0.14", "1.30"],
+        steps: ["FA = 1.4 − (0.03 × 10) = 1.4 − 0.30 = 1.10."] }
     ];
 
     // ==========================
-    // 4. FLASHCARDS (26)
+    // 4. FLASHCARDS (36)
     // ==========================
     const flashcardsData = [
       { unit: "U2", q: "¿Qué establece el Alcance del Software?", a: "La delimitación del sistema mediante LÍMITES (qué SÍ y qué NO hará) y RESTRICCIONES (factores externos)." },
@@ -1283,7 +1413,17 @@
       { unit: "U3", q: "¿Qué caracteriza a la Técnica DELFI?", a: "Rondas anónimas de expertos coordinadas por un moderador para evitar presión de autoridad." },
       { unit: "U3", q: "3 modos de COCOMO Básico:", a: "Orgánico (2.4·KDSI^1.05), Semilibre (3.0·KDSI^1.12), Rígido (3.6·KDSI^1.20)." },
       { unit: "U2", q: "Ciclos de Vida: Cascada vs Espiral vs Prototipos:", a: "Cascada = lineal riguroso; Prototipos = aclarar requisitos; Espiral (Boehm) = iterativo con análisis de riesgo." },
-      { unit: "U3", q: "Fórmula PCU y SLIM (Modelo Dinámico):", a: "PCU = (PASA+PTSA)×FCT×FA (Actores 1/2/3, CU 5/10/15). SLIM (Rayleigh): T = C·K^(1/3)·t_d^(4/3)." }
+      { unit: "U3", q: "Fórmula PCU y SLIM (Modelo Dinámico):", a: "PCU = (PASA+PTSA)×FCT×FA (Actores 1/2/3, CU 5/10/15). SLIM (Rayleigh): T = C·K^(1/3)·t_d^(4/3)." },
+      { unit: "U2", q: "¿Qué es RAD y qué es RUP?", a: "RAD = ciclos cortos con prototipos, componentes y CASE. RUP = marco bidimensional (fases en el tiempo + disciplinas verticales)." },
+      { unit: "U2", q: "¿Qué son Restricciones (Constraints)?", a: "Imposiciones externas que no eliges: leyes (SENIAT), presupuesto tope, fecha fija o servidores legados del cliente." },
+      { unit: "U3", q: "¿Qué significa MTTF, MTTR y SLA?", a: "MTTF = tiempo hasta fallar; MTTR = tiempo en reparar (pasar a mismas unidades); SLA = acuerdo de nivel de servicio (5 nueves = 99.999%)." },
+      { unit: "U3", q: "¿Para qué sirve X FP/PM?", a: "Es la productividad del equipo (FP hechos por 1 persona en 1 mes). Sirve para hallar Esfuerzo: PM = FP ÷ (FP/PM) o capacidad FP = PM × (FP/PM)." },
+      { unit: "U3", q: "EE, SE y CE con ejemplo rápido:", a: "EE = formulario (Registrar Venta, 3/4/6); SE = reporte procesado (Cierre Z, 4/5/7); CE = consulta rápida (buscar precio, 3/4/6)." },
+      { unit: "U3", q: "ALI vs AIE (EIF / AIF) con ejemplo:", a: "ALI (7/10/15) = tabla en TU propia BD (productos). AIE/EIF (5/7/10) = API o datos leídos de OTRO sistema (API BCV, imp. fiscal)." },
+      { unit: "U3", q: "¿Qué es PFNA, VAF y PFA?", a: "PFNA = suma bruta (Cant×Peso); VAF = 0.65 + 0.01·∑Fi; PFA = PFNA × VAF (Puntos de Función Ajustados)." },
+      { unit: "U3", q: "¿Qué es PASA, PTSA y PCUSA?", a: "PASA = peso actores (API×1, TCP×2, GUI×3); PTSA = peso casos de uso (≤3p×5, 4-7p×10, >7p×15); PCUSA = PASA + PTSA." },
+      { unit: "U3", q: "¿Qué es FCT, FA y PCU?", a: "FCT = 0.6 + 0.01·FactorT (complejidad técnica); FA = 1.4 − 0.03·FactorA (ambiente equipo); PCU = PCUSA × FCT × FA." },
+      { unit: "U3", q: "¿Qué es COCOMO y qué mide?", a: "Modelo Constructivo de Costos: estima PM y TDEV desde KDSI en 3 modos (Orgánico, Semilibre, Rígido) y 3 niveles (Básico, Intermedio, Detallado)." }
     ];
 
     // ==========================
@@ -1744,9 +1884,14 @@
     // ==========================
     function buildTriviaDeck(mode) {
       let pool = quizQuestions;
-      if (mode === "U2" || mode === "U3") pool = quizQuestions.filter(q => q.unit === mode);
-      else if (["tf", "match", "drag", "calc", "mcq"].includes(mode)) pool = quizQuestions.filter(q => q.type === mode);
-      state.triviaDeck = shuffleArray(pool).map(q => q.id);
+      if (mode === "easy") {
+        pool = quizQuestions.filter(q => q.easy).sort((a, b) => a.easy - b.easy);
+        state.triviaDeck = pool.map(q => q.id);
+      } else {
+        if (mode === "U2" || mode === "U3") pool = quizQuestions.filter(q => q.unit === mode);
+        else if (["tf", "match", "drag", "calc", "mcq"].includes(mode)) pool = quizQuestions.filter(q => q.type === mode);
+        state.triviaDeck = shuffleArray(pool).map(q => q.id);
+      }
       state.triviaIdx = 0;
       renderTriviaStage();
     }
@@ -1880,6 +2025,36 @@
       const pool = [];
       const randInt = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
 
+      if (kind === "easy_lvl1") {
+        const easyK = randInt(2, 12);
+        const easyFp = randInt(3, 9) * 10, easyRate = [2, 5, 10][randInt(0, 2)];
+        const easyTeam = randInt(3, 6);
+        const easyMttr = [1, 2, 4][randInt(0, 2)], easyMttf = easyMttr * [99, 49, 19][randInt(0, 2)];
+        pool.push({
+          tag: "Nivel 1 · LOC → KLOC redondo",
+          prompt: `Un módulo pequeño tiene <strong>${(easyK * 1000).toLocaleString("es-VE")} LOC</strong>. ¿Cuántos <strong>KLOC</strong> son?`,
+          unit: "KLOC", expected: easyK, tol: 0.01,
+          solution: `KLOC = ${(easyK * 1000).toLocaleString("es-VE")} ÷ 1,000 = <strong>${easyK} KLOC</strong>.`
+        });
+        pool.push({
+          tag: "Nivel 1 · Uso directo de FP/PM",
+          prompt: `Un sistema mide <strong>${easyFp} FP</strong> y tu equipo rinde <strong>${easyRate} FP/PM</strong>. ¿Cuántos <strong>PM</strong> tarda?`,
+          unit: "PM", expected: easyFp / easyRate, tol: 0.05,
+          solution: `PM = ${easyFp} ÷ ${easyRate} = <strong>${easyFp / easyRate} PM</strong>.`
+        });
+        pool.push({
+          tag: "Nivel 1 · Ley de Brooks fácil",
+          prompt: `Un equipo tiene <strong>${easyTeam}</strong> integrantes. Con <code>C = n(n-1)÷2</code>, ¿cuántos canales hay?`,
+          unit: "canales", expected: (easyTeam * (easyTeam - 1)) / 2, tol: 0.1,
+          solution: `C = ${easyTeam} × ${easyTeam - 1} ÷ 2 = <strong>${(easyTeam * (easyTeam - 1)) / 2} canales</strong>.`
+        });
+        pool.push({
+          tag: "Nivel 1 · Disponibilidad directa",
+          prompt: `Servidor con <strong>MTTF = ${easyMttf} h</strong> y <strong>MTTR = ${easyMttr} h</strong>. Calcula <strong>Disponibilidad (%)</strong> = MTTF ÷ (MTTF + MTTR) × 100.`,
+          unit: "%", expected: Number(((easyMttf / (easyMttf + easyMttr)) * 100).toFixed(2)), tol: 0.2,
+          solution: `A = ${easyMttf} ÷ (${easyMttf} + ${easyMttr}) = <strong>${((easyMttf / (easyMttf + easyMttr)) * 100).toFixed(1)}%</strong>.`
+        });
+      }
       if (kind === "all" || kind === "loc_kloc") {
         const locVal = randInt(3, 95) * 250;
         pool.push({
@@ -1940,6 +2115,14 @@
           prompt: `Calcula <strong>PCUSA</strong> para <strong>${actC}</strong> actor(es) complejo(s) GUI (×3), <strong>${actS}</strong> actor(es) simple(s) API (×1), <strong>${cuS}</strong> CU simples (×5) y <strong>${cuM}</strong> CU promedio (×10).`,
           unit: "PCUSA", expected: pasa + ptsa, tol: 0.5,
           solution: `PASA = (${actC}×3)+(${actS}×1) = ${pasa}; PTSA = (${cuS}×5)+(${cuM}×10) = ${ptsa}; <strong>PCUSA = ${pasa + ptsa}</strong>.`
+        });
+        const mins = [15, 30][randInt(0, 1)], mttfH = randInt(4, 9) * 100;
+        const expAvail = Number(((mttfH / (mttfH + mins / 60)) * 100).toFixed(2));
+        pool.push({
+          tag: "Disponibilidad A (MTTF / MTTR con min)",
+          prompt: `Servidor con <strong>MTTF = ${mttfH} h</strong> y <strong>MTTR = ${mins} minutos</strong>. Calcula Disponibilidad (%) = MTTF ÷ (MTTF + MTTR) × 100.`,
+          unit: "%", expected: expAvail, tol: 0.1,
+          solution: `${mins} min = ${(mins / 60).toFixed(2)} h → A = ${mttfH} ÷ (${mttfH} + ${(mins / 60).toFixed(2)}) = <strong>${expAvail}%</strong>.`
         });
       }
       currentDrill = pool[randInt(0, pool.length - 1)];
