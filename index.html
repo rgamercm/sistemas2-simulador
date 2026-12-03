@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trivia y Simulador — Sistemas II: Unidad II y III</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --accent: #dbeafe;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      --background: #0b1120;
+      --foreground: #f1f5f9;
+      --card: #111827;
+      --card-border: #1f2937;
+      --border: #334155;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --accent: #1e3a8a;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      color-scheme: dark;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .is-hidden { display: none !important; }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .status-ok {
+      border-color: var(--success) !important;
+      background-color: color-mix(in srgb, var(--success) 13%, transparent) !important;
+    }
+    .status-err {
+      border-color: var(--error) !important;
+      background-color: color-mix(in srgb, var(--error) 13%, transparent) !important;
+    }
+    .status-warn {
+      border-color: var(--warning) !important;
+      background-color: color-mix(in srgb, var(--warning) 15%, transparent) !important;
+    }
+    .drop-slot {
+      min-width: 115px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 10px;
+      margin: 2px 4px;
+      border-radius: 8px;
+      border: 2px dashed var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+      vertical-align: middle;
+    }
+    .drop-slot.drag-over {
+      background-color: color-mix(in srgb, var(--primary) 26%, transparent);
+      transform: scale(1.04);
+    }
+    .drop-slot.filled {
+      border-style: solid;
+    }
+    .word-chip {
+      user-select: none;
+      cursor: grab;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .word-chip:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+    .word-chip.selected-chip {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .match-tile {
+      transition: all 0.14s ease;
+      cursor: pointer;
+    }
+    .match-tile.tile-active {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 18%, transparent) !important;
+      transform: scale(1.01);
+    }
+    .flashcard-inner {
+      min-height: 220px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 min-w-0">
+
+    <!-- Header HUD -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">Sistemas II · Unidades II y III</span>
+            <span>85 Retos + Generador Infinito</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Trivia &amp; Simulador Interactivo de Examen</h1>
+        </div>
+
+        <!-- Game HUD -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            <span class="text-[var(--muted-foreground)]">Racha:</span>
+            <strong id="hud-streak" class="font-mono text-sm">🔥 0</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            <span class="text-[var(--muted-foreground)]">Puntos:</span>
+            <strong id="hud-xp" class="font-mono text-sm">0 XP</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            <span class="text-[var(--muted-foreground)]">Aciertos:</span>
+            <strong id="hud-accuracy" class="font-mono text-sm">0 / 0</strong>
+          </div>
+          <button id="sound-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold" title="Activar/desactivar sonido">
+            🔊
+          </button>
+          <span id="theme-slot"></span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (Trivia is FIRST and ACTIVE!) -->
+      <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 pb-1" role="tablist">
+        <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="trivia" aria-selected="true">
+          🎮 Modo Trivia / Juego (85)
+        </button>
+        <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="simulacro" aria-selected="false">
+          🎯 Simulacro Examen (20)
+        </button>
+        <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="cuestionario" aria-selected="false">
+          📝 Lista Completa (85)
+        </button>
+        <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="formulas" aria-selected="false">
+          🧮 Entrenador LOC↔KLOC
+        </button>
+        <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="flashcards" aria-selected="false">
+          🃏 Flashcards (26)
+        </button>
+        <button class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]" data-tab="resumen" aria-selected="false">
+          ⚡ Chuleta 80/20
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1 (DEFAULT): MODO TRIVIA / JUEGO -->
+    <section id="tab-trivia" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">Arena de Trivia — ¡Responde paso a paso y sube tu racha!</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Elige qué quieres practicar y responde una pregunta a la vez como un juego.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="trivia-progress-text" class="font-mono px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">Reto 1 / 85</span>
+            <button id="trivia-restart-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] font-semibold">🔀 Mezclar</button>
+          </div>
+        </div>
+
+        <!-- Quick Game Mode Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
+          <button class="trivia-mode-btn pill-active text-xs px-3 py-1.5 rounded-full border border-[var(--border)] font-semibold" data-mode="all">🎲 Todo Mezclado (85)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="U2">📘 Solo Unidad II (27)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="U3">🧮 Solo Unidad III (58)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="tf">⚡ Blitz Verdadero/Falso (20)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="match">🧲 Juego Matching (8)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="drag">🧩 Juego Arrastrar (11)</button>
+          <button class="trivia-mode-btn text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold" data-mode="calc">🔢 Cálculos y LOC↔KLOC (23)</button>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div id="trivia-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Trivia Card Container -->
+      <div id="trivia-stage"></div>
+
+      <!-- Bottom Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button id="trivia-prev-btn" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)]">← Anterior</button>
+        <div class="flex items-center gap-2">
+          <button id="trivia-skip-btn" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)]">Saltar ↷</button>
+          <button id="trivia-next-btn" type="button" class="px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Siguiente Reto →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SIMULACRO EXAMEN 20 PREGUNTAS (PRECARGADO AL ENTRAR) -->
+    <section id="tab-simulacro" class="tab-panel is-hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">Simulacro Tipo Parcial 20% (20 Preguntas Mixtas)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Responde las 20 preguntas de todos los formatos y presiona "Calificar Examen".</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="flex items-center gap-2 text-xs bg-[var(--secondary)] px-3 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">
+              <input type="checkbox" id="penalty-toggle" class="accent-[var(--primary)]" />
+              <span>Penalización -1 por error</span>
+            </label>
+            <button id="start-mock-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              🔄 Nuevo Simulacro
+            </button>
+          </div>
+        </div>
+
+        <div id="mock-status-bar" class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+          <div class="flex items-center gap-4">
+            <span>⏱ Tiempo: <strong id="mock-timer" class="font-mono tabular-nums">35:00</strong></span>
+            <span>Respondidas: <strong id="mock-answered" class="font-mono tabular-nums">0 / 20</strong></span>
+          </div>
+          <button id="finish-mock-btn" type="button" class="px-4 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            ✅ Calificar Examen
+          </button>
+        </div>
+
+        <div id="mock-result-banner" class="is-hidden p-4 rounded-xl border border-[var(--border)] space-y-2"></div>
+      </div>
+
+      <div id="mock-questions-list" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 3: LISTA COMPLETA (75) -->
+    <section id="tab-cuestionario" class="tab-panel is-hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">Banco Completo — 85 Preguntas y Retos</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Filtra por unidad o formato y verifica cada respuesta individualmente.</p>
+          </div>
+          <button id="reset-quiz-btn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] font-semibold">
+            ↺ Reiniciar Todo
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs text-[var(--muted-foreground)] font-medium">Unidad:</span>
+          <button class="filter-unit-btn pill-active text-xs px-2.5 py-1 rounded-full border border-[var(--border)]" data-unit="all">Todas (85)</button>
+          <button class="filter-unit-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-unit="U2">Unidad II (27)</button>
+          <button class="filter-unit-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-unit="U3">Unidad III (58)</button>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
+          <span class="text-xs text-[var(--muted-foreground)] font-medium">Tipo:</span>
+          <button class="filter-type-btn pill-active text-xs px-2.5 py-1 rounded-full border border-[var(--border)]" data-type="all">Todos</button>
+          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="mcq">Selección Múltiple (23)</button>
+          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="tf">Verdadero / Falso (20)</button>
+          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="match">Matching Visual (8)</button>
+          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="drag">Arrastrar Palabras (11)</button>
+          <button class="filter-type-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--secondary)]" data-type="calc">Cálculos LOC↔KLOC (23)</button>
+        </div>
+      </div>
+
+      <div id="quiz-list" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 4: ENTRENADOR INFINITO LOC <-> KLOC Y FORMULAS -->
+    <section id="tab-formulas" class="tab-panel is-hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+          <div>
+            <h2 class="text-base font-bold">Entrenador Infinito: Conversiones LOC ↔ KLOC y Fórmulas</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Genera ejercicios nuevos ilimitados con cálculo automático y explicación.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="drill-type" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="all">Todos los cálculos</option>
+              <option value="loc_kloc">Solo LOC ↔ KLOC</option>
+              <option value="indicadores">Productividad / Costo / Errores</option>
+              <option value="fp_pm">Puntos de Función, PM y Brooks</option>
+            </select>
+            <button id="new-drill-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              🎲 Nuevo Ejercicio
+            </button>
+          </div>
+        </div>
+        <div id="drill-container" class="space-y-3"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-base font-bold">Formulario Maestro de Unidad III</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">Métrica / Modelo</th>
+                <th class="py-2 pr-3">Fórmula Exacta</th>
+                <th class="py-2 pr-3">Ejemplo de Clase</th>
+                <th class="py-2">Trampa Clásica</th>
+              </tr>
+            </thead>
+            <tbody id="formulas-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">Tabla de Pesos — Puntos de Función (FP)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Componente</th>
+                  <th class="py-1.5 px-2">Baja</th>
+                  <th class="py-1.5 px-2">Media</th>
+                  <th class="py-1.5 px-2">Alta</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-1.5 pr-2 font-medium">Entradas Externas (EE / EI)</td><td class="px-2 font-mono">×3</td><td class="px-2 font-mono">×4</td><td class="px-2 font-mono">×6</td></tr>
+                <tr><td class="py-1.5 pr-2 font-medium">Salidas Externas (SE / EO)</td><td class="px-2 font-mono">×4</td><td class="px-2 font-mono">×5</td><td class="px-2 font-mono">×7</td></tr>
+                <tr><td class="py-1.5 pr-2 font-medium">Consultas / Peticiones (CE / EQ)</td><td class="px-2 font-mono">×3</td><td class="px-2 font-mono">×4</td><td class="px-2 font-mono">×6</td></tr>
+                <tr><td class="py-1.5 pr-2 font-medium">Archivos Lógicos Internos (ALI / ILF)</td><td class="px-2 font-mono">×7</td><td class="px-2 font-mono">×10</td><td class="px-2 font-mono">×15</td></tr>
+                <tr><td class="py-1.5 pr-2 font-medium">Interfaces Externas (AIE / EIF)</td><td class="px-2 font-mono">×5</td><td class="px-2 font-mono">×7</td><td class="px-2 font-mono">×10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]"><strong>PFNA</strong> = ∑(Cant.×Peso) · <strong>VAF</strong> = 0.65 + (0.01×∑Fi) · <strong>PFA</strong> = PFNA × VAF.</p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">COCOMO Básico &amp; Ecuación de Jones</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Modo COCOMO</th>
+                  <th class="py-1.5 pr-2">Esfuerzo (PM)</th>
+                  <th class="py-1.5 pr-2">Tiempo (TDEV)</th>
+                  <th class="py-1.5">Uso típico</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-1.5 pr-2 font-medium">Orgánico (≤50 KDSI)</td><td class="pr-2 font-mono">2.4·(KDSI)<sup>1.05</sup></td><td class="pr-2 font-mono">2.5·(PM)<sup>0.38</sup></td><td>Equipo pequeño, entorno estable</td></tr>
+                <tr><td class="py-1.5 pr-2 font-medium">Semilibre (≤300 KDSI)</td><td class="pr-2 font-mono">3.0·(KDSI)<sup>1.12</sup></td><td class="pr-2 font-mono">2.5·(PM)<sup>0.35</sup></td><td>Equipo mixto, exp. media</td></tr>
+                <tr><td class="py-1.5 pr-2 font-medium">Rígido (cualquier tam.)</td><td class="pr-2 font-mono">3.6·(KDSI)<sup>1.20</sup></td><td class="pr-2 font-mono">2.5·(PM)<sup>0.32</sup></td><td>Restricciones HW/SW estrictas</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]"><strong>Jones:</strong> TDEV = (#PF)<sup>n</sup> · <strong>PCU:</strong> (PASA+PTSA)×FCT×FA (Actores 1/2/3; CU 5/10/15) · <strong>SLIM (Rayleigh):</strong> T = C·K<sup>1/3</sup>·t<sub>d</sub><sup>4/3</sup> (C: 2,000 / 8,000 / 11,000).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-panel is-hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">Flashcards de Memorización Ultra-Rápida</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Toca la tarjeta para voltear. Marca "Ya me la sé" para filtrar solo las pendientes.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <select id="fc-filter" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <option value="all">Todas (26)</option>
+              <option value="U2">Solo Unidad II</option>
+              <option value="U3">Solo Unidad III</option>
+              <option value="pending">Solo pendientes</option>
+            </select>
+            <span id="fc-counter" class="font-mono px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">1 / 26</span>
+          </div>
+        </div>
+
+        <div id="flashcard-box" class="flashcard-inner border-2 border-[var(--border)] rounded-xl p-6 bg-[var(--background)] flex flex-col justify-between cursor-pointer select-none">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span id="fc-tag" class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold"></span>
+            <span id="fc-side-label">PREGUNTA (clic para voltear)</span>
+          </div>
+          <div id="fc-content" class="py-6 text-center text-base sm:text-lg font-semibold leading-relaxed"></div>
+          <div class="text-center text-xs text-[var(--muted-foreground)]">Toca la tarjeta para ver la respuesta</div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="fc-prev" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)]">← Anterior</button>
+            <button id="fc-next" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)]">Siguiente →</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="fc-review" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border status-warn">🔁 Repasar luego</button>
+            <button id="fc-mastered" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border status-ok">✓ Ya me la sé</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: CHULETA / RESUMEN 80/20 -->
+    <section id="tab-resumen" class="tab-panel is-hidden space-y-4">
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-[var(--muted-foreground)] px-1">Unidad II · Planificación de Proyecto del Software (Clases 1 a 4)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="u2-summary-grid"></div>
+      </div>
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-[var(--muted-foreground)] px-1">Unidad III · Estimación de Costo de Software (Clases 1 a 4 + Lecturas)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="u3-summary-grid"></div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h3 class="text-base font-bold">Diccionario Relámpago de Acrónimos</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">Sigla</th>
+                <th class="py-2 pr-3">Significado</th>
+                <th class="py-2">Clave de Examen</th>
+              </tr>
+            </thead>
+            <tbody id="acronyms-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ==========================
+    // 1. AUDIO FEEDBACK (WEB AUDIO)
+    // ==========================
+    let soundEnabled = true;
+    let audioCtx = null;
+    function playTone(ok) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = ok ? "triangle" : "sawtooth";
+        osc.frequency.setValueAtTime(ok ? 587 : 220, audioCtx.currentTime);
+        if (ok) osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.23);
+      } catch {}
+    }
+
+    // ==========================
+    // 2. DATA: RESUMEN Y TABLAS
+    // ==========================
+    const u2Summaries = [
+      {
+        title: "Clase 1 · Planificación y Alcance del Software",
+        tag: "Unidad II · Clase 1",
+        core: "Planificar es establecer alcance, recursos y tiempo para dar un marco de estimaciones razonables y medibles.",
+        bullets: [
+          "<strong>Límites (Boundaries):</strong> Qué SÍ hará y (vital) <strong>qué NO hará</strong> el sistema para evitar <em>Scope Creep</em>.",
+          "<strong>Restricciones (Constraints):</strong> Factores externos limitantes: presupuesto, fecha tope, leyes (Delitos Informáticos, SENIAT) e infraestructura.",
+          "<strong>Verificación vs Control de Calidad:</strong> Verificación = aceptación formal del cliente; Control = exactitud técnica."
+        ],
+        trap: "Confundir Límites (exclusiones funcionales del producto) con Restricciones (imposiciones externas)."
+      },
+      {
+        title: "Clase 2 · Gestión de Recursos: Las 4 'P'",
+        tag: "Unidad II · Clase 2",
+        core: "Los recursos críticos se administran en cuatro pilares: Personal, Producto, Proceso y Plataforma.",
+        bullets: [
+          "<strong>Personal:</strong> El recurso MÁS valioso; se mide por habilidades, competencias y roles, no por cantidad.",
+          "<strong>Producto:</strong> Entregable tangible final con RFs, RNFs y complejidad delimitada.",
+          "<strong>Proceso:</strong> Marco metodológico del ciclo de vida (Cascada, Espiral, Scrum, Híbrido, RUP).",
+          "<strong>Plataforma:</strong> Servidores/nube, estaciones, IDEs, herramientas CASE y licencias."
+        ],
+        trap: "En lectura clásica la 4ta P aparece como 'Proyecto'; en Clase 2 el docente enseña Plataforma."
+      },
+      {
+        title: "Clase 3 · Estructuras de Equipos y Organización",
+        tag: "Unidad II · Clase 3",
+        core: "Primero se define el modelo organizacional, luego se distribuyen los roles. La responsabilidad es intransferible.",
+        bullets: [
+          "<strong>Funcionales:</strong> Expertos del negocio (contador, médico) que validan reglas.",
+          "<strong>Técnico:</strong> Analistas, arquitectos, DBA, developers que programan.",
+          "<strong>Soporte/QA:</strong> Redes, servidores, QA y mantenimiento <strong>preventivo</strong> (no reactivo apagafuegos).",
+          "<strong>Democrática Centralizada vs Jerárquica:</strong> Creativos (todos opinan + líder decide) vs Misión Crítica (mando vertical rígido: banca/salud)."
+        ],
+        trap: "Creer que delegar una tarea transfiere la responsabilidad, o que en democrática centralizada no hay líder."
+      },
+      {
+        title: "Clase 4 · Agendas: Hitos vs Tareas",
+        tag: "Unidad II · Clase 4",
+        core: "Todo cronograma responde: ¿Qué se entrega? y ¿Cuándo se entrega?",
+        bullets: [
+          "<strong>Hitos (Milestones):</strong> Puntos de control estratégicos; <strong>duración = 0 días</strong> (no consumen h-h), entregan algo tangible verificable.",
+          "<strong>Tareas:</strong> Unidades <strong>atómicas</strong> (responsable único, inicio/fin, sí consumen h-h y tiempo).",
+          "<strong>Herramientas:</strong> <strong>PERT</strong> (red de tareas y ruta crítica) y <strong>Gantt</strong> (barras horizontales)."
+        ],
+        trap: "Afirmar que un hito consume horas-hombre o dura días: un hito tiene duración 0."
+      }
+    ];
+
+    const u3Summaries = [
+      {
+        title: "Clase 1 · Factores Determinantes del Costo",
+        tag: "Unidad III · Clase 1",
+        core: "El costo del software radica en el esfuerzo intelectual y la ingeniería aplicada, no en materia prima.",
+        bullets: [
+          "<strong>5 Factores:</strong> Capacidad equipo, Complejidad (Aplicación < Apoyo < Sistemas), Tiempo disponible, Confiabilidad (SLA), Entorno/CASE.",
+          "<strong>Compresión:</strong> Acelerar entregas dispara costos y defectos (Ley de Brooks: <code>C = n(n-1)/2</code>).",
+          "<strong>5 Nueves (SLA):</strong> 99.999% = máx. ~5.26 min/año de caída."
+        ],
+        trap: "Meter minutos directos en Disponibilidad sin pasarlos a horas (ej. 30 min = 0.5 h)."
+      },
+      {
+        title: "Clase 2 · Métricas de Tamaño (LOC / KLOC)",
+        tag: "Unidad III · Clase 2",
+        core: "\"Nadie puede administrar ni presupuestar bien lo que no sabe medir\".",
+        bullets: [
+          "<strong>LOC:</strong> Líneas de código fuente <strong>SIN comentarios ni líneas en blanco</strong>.",
+          "<strong>KLOC:</strong> <code>LOC ÷ 1,000</code>.",
+          "<strong>Indicadores:</strong> Productividad (<code>LOC/PM</code>), <code>Costo/LOC</code>, <code>Costo/KLOC</code>, <code>Errores/KLOC</code>.",
+          "<strong>Limitaciones:</strong> Depende del lenguaje, sesgo contra la reutilización, difícil al inicio."
+        ],
+        trap: "Creer que más LOC significa mejor software o mayor productividad."
+      },
+      {
+        title: "Clase 3 · Puntos de Función (FP) y Productividad",
+        tag: "Unidad III · Clase 3",
+        core: "Medida indirecta de funcionalidad al usuario, independiente del lenguaje y aplicable desde el diseño.",
+        bullets: [
+          "<strong>5 Componentes:</strong> EE (Entradas), SE (Salidas), CE (Consultas), ALI (Tablas internas), AIE (Interfaces externas).",
+          "<strong>Esfuerzo:</strong> <code>PM = FP ÷ (FP/PM)</code>. <code>Meses = PM ÷ Personas</code>.",
+          "<strong>5 Frentes Productividad:</strong> Entorno/ergonomía, Herramientas CASE, Complejidad dominio, Estabilidad requisitos, Motivación."
+        ],
+        trap: "Confundir ALI (tablas internas) con AIE (sistemas/APIs externos), o PM con meses calendario."
+      },
+      {
+        title: "Clase 4 + Lecturas · EDT, Bottom-Up y COCOMO",
+        tag: "Unidad III · Clase 4 + Apoyo",
+        core: "Descomponer jerárquicamente (EDT/WBS) para sumar esfuerzo en h-h o PM.",
+        bullets: [
+          "<strong>Top-Down vs Bottom-Up:</strong> Todo → Partes vs Partes → Todo sumando paquetes EDT.",
+          "<strong>Curva de Esfuerzo:</strong> Pico en <strong>Construcción y Pruebas/QA</strong> (40-20-40).",
+          "<strong>Lecturas:</strong> Técnica <strong>Delphi</strong> (rondas anónimas), <strong>COCOMO</strong> (Orgánico, Semilibre, Rígido), <strong>Jones</strong> (TDEV=#PF^n), <strong>SLIM</strong> (Rayleigh)."
+        ],
+        trap: "Invertir las direcciones de Top-Down y Bottom-Up."
+      }
+    ];
+
+    const acronymsData = [
+      ["LOC / LDC", "Lines of Code / Líneas de Código", "Excluye comentarios y líneas en blanco."],
+      ["KLOC / KDSI", "Thousand Lines of Code", "Miles de líneas de código (LOC ÷ 1,000)."],
+      ["PM / MM", "Person-Month / Mes-Persona", "Unidad de ESFUERZO humano (1 PM ≈ 160 h-h)."],
+      ["h-h", "Hombre-Hora / Persona-Hora", "Trabajo equivalente a 1 persona por 1 hora."],
+      ["FP / PF", "Function Points / Puntos de Función", "Métrica independiente del lenguaje y temprana."],
+      ["EE / EI", "Entradas Externas", "Formularios/pantallas de ingreso de datos (3/4/6)."],
+      ["SE / EO", "Salidas Externas", "Reportes/gráficos con datos procesados (4/5/7)."],
+      ["CE / EQ", "Consultas Externas", "Búsquedas simples sin cálculos complejos (3/4/6)."],
+      ["ALI / ILF", "Archivos Lógicos Internos", "Tablas maestras mantenidas DENTRO del sistema (7/10/15)."],
+      ["AIE / EIF", "Archivos de Interfaz Externos", "Datos/APIs leídos de OTRO sistema externo (5/7/10)."],
+      ["EDT / WBS", "Estructura de Desglose del Trabajo", "Work Breakdown Structure (desglose por entregables)."],
+      ["CASE", "Computer-Aided Software Engineering", "Herramientas automatizadas para el ciclo de vida."],
+      ["SLA", "Service Level Agreement", "Acuerdo de nivel de servicio (5 nueves = 99.999%)."],
+      ["CCB", "Change Control Board", "Comité de Control de Cambios contra Scope Creep."]
+    ];
+
+    const formulasData = [
+      ["Conversión LOC → KLOC", "<code>KLOC = LOC ÷ 1,000</code>", "25,000 ÷ 1,000 = 25 KLOC", "Dividir por 100 o contar comentarios."],
+      ["Conversión KLOC → LOC", "<code>LOC = KLOC × 1,000</code>", "3.4 × 1,000 = 3,400 LOC", "Olvidar multiplicar por 1,000."],
+      ["Productividad (Tamaño)", "<code>Prod = LOC ÷ PM</code>", "12,000 ÷ 4 = 3,000 LOC/PM", "Dividir al revés o usar meses calendario."],
+      ["Costo por LOC / KLOC", "<code>$/LOC = Costo ÷ LOC</code> · <code>$/KLOC = Costo ÷ KLOC</code>", "$24,000 ÷ 12 KLOC = $2,000/KLOC", "Mezclar LOC con KLOC."],
+      ["Densidad de Defectos", "<code>Err/KLOC = Errores ÷ KLOC</code>", "36 ÷ 12 KLOC = 3 err/KLOC", "Dividir entre LOC (da 0.003)."],
+      ["Esfuerzo desde FP", "<code>Esfuerzo (PM) = FP ÷ (FP/PM)</code>", "150 ÷ 5 = 30 PM", "Multiplicar en vez de dividir."],
+      ["Duración Calendario", "<code>Meses = PM ÷ Personas</code>", "30 PM ÷ 6 pers. = 5 meses", "Confundir PM con meses calendario."],
+      ["Esfuerzo y Costo h-h", "<code>h-h = ∑ Paquetes</code> · <code>Costo = h-h × Tarifa</code>", "100 h-h × $48 = $4,800", "Olvidar paquetes de QA o Red en Bottom-Up."],
+      ["Canales (Ley de Brooks)", "<code>C = n × (n − 1) ÷ 2</code>", "n=7 → 7×6÷2 = 21 canales", "Olvidar dividir entre 2."],
+      ["Disponibilidad (SLA)", "<code>A = MTTF ÷ (MTTF + MTTR)</code>", "480 ÷ (480 + 0.5) = 99.90%", "No pasar MTTR de minutos a horas."]
+    ];
+
+    // ==========================
+    // 3. BANCO EXPANDIDO DE 75 RETOS
+    // ==========================
+    const quizQuestions = [
+      // === SELECCION MULTIPLE (20) ===
+      { id: "mcq-1", unit: "U2", type: "mcq", multi: false, title: "U2·C1 — Planificación y Objetivo",
+        prompt: "¿Cuál es el objetivo central de la Planificación de un proyecto de software según la Clase 1?",
+        options: [
+          "A) Programar directamente sin diagramas para ahorrar tiempo.",
+          "B) Proporcionar un marco de trabajo que permita hacer estimaciones razonables y medibles de recursos, costos y planificación temporal.",
+          "C) Eliminar las restricciones legales del cliente.",
+          "D) Medir cuántas líneas de comentarios escribió cada programador."
+        ], correct: [1],
+        explanation: "Planificar establece alcance, recursos y tiempo para dar un marco de estimaciones razonables de recursos, costos y agenda." },
+
+      { id: "mcq-2", unit: "U2", type: "mcq", multi: false, title: "U2·C1 — Límites del Alcance",
+        prompt: "Al delimitar el Alcance, incluir una lista explícita de 'Lo que NO hará el sistema' tiene como propósito directo:",
+        options: [
+          "A) Confundir al cliente con tecnicismos.",
+          "B) Prevenir el Scope Creep (corrupción o expansión descontrolada del alcance).",
+          "C) Reemplazar las pruebas unitarias.",
+          "D) Reducir la memoria RAM del servidor."
+        ], correct: [1],
+        explanation: "Dejar claro en blanco y negro qué NO hará el software protege tiempo y presupuesto evitando el Scope Creep." },
+
+      { id: "mcq-3", unit: "U2", type: "mcq", multi: true, title: "U2·C1 — Restricciones (Selecciona TODAS)",
+        prompt: "¿Cuáles de los siguientes elementos son RESTRICCIONES (Constraints) externas del proyecto?",
+        options: [
+          "A) Cumplir obligatoriamente con la Ley Contra Delitos Informáticos y normativa SENIAT.",
+          "B) Correr sobre servidores legados que ya posee la empresa cliente.",
+          "C) Fecha tope de entrega inamovible y presupuesto máximo asignado.",
+          "D) Decidir que la v1.0 no tendrá módulo de criptomonedas."
+        ], correct: [0, 1, 2],
+        explanation: "A, B y C son restricciones externas (ley, hardware existente, tiempo/dinero). D es un límite de exclusión funcional." },
+
+      { id: "mcq-4", unit: "U2", type: "mcq", multi: false, title: "U2·Lectura — Verificación del Alcance vs Calidad",
+        prompt: "Según las guías de gestión del alcance de Unidad II, ¿en qué se diferencia la 'Verificación del Alcance' del 'Control de Calidad'?",
+        options: [
+          "A) No hay diferencia; ambos significan compilar el programa.",
+          "B) Verificación del Alcance formaliza la aceptación de los entregables por el cliente; Control de Calidad corrobora su exactitud técnica y requisitos.",
+          "C) Control de Calidad lo hace el cliente y Verificación el compilador.",
+          "D) Verificación del Alcance solo mide LOC."
+        ], correct: [1],
+        explanation: "Control de Calidad verifica exactitud técnica (suele hacerse antes o en paralelo); Verificación del Alcance formaliza la aceptación del cliente." },
+
+      { id: "mcq-5", unit: "U2", type: "mcq", multi: false, title: "U2·C2 — Las 4 'P' de Gestión",
+        prompt: "En el modelo de las 4 'P' de la Clase 2, ¿cuál recurso es el más valioso y complejo de gestionar?",
+        options: [
+          "A) Plataforma (servidores e IDEs).",
+          "B) Proceso (Scrum o Cascada).",
+          "C) Personal (recurso humano, medido por habilidades y roles).",
+          "D) Producto (entregable final)."
+        ], correct: [2],
+        explanation: "El Personal es el recurso más valioso; un equipo pequeño y capacitado supera a uno grande y desorganizado." },
+
+      { id: "mcq-6", unit: "U2", type: "mcq", multi: true, title: "U2·C3 — Equipos y Responsabilidad (Selecciona TODAS)",
+        prompt: "Sobre los equipos de desarrollo y soporte en Unidad II Clase 3, ¿cuáles afirmaciones son verdaderas?",
+        options: [
+          "A) Los Representantes Funcionales son expertos del negocio (ej. contador, médico) que actúan como puente hacia el equipo técnico.",
+          "B) Primero se define el modelo organizacional y luego se distribuyen los roles del equipo.",
+          "C) Al delegar una tarea de respaldo a un junior, el líder transfiere totalmente su responsabilidad.",
+          "D) Soporte y QA deben migrar de un modelo reactivo ('apagafuegos') a mantenimiento preventivo."
+        ], correct: [0, 1, 3],
+        explanation: "A, B y D son correctas. La C es falsa: se delegan funciones, pero la responsabilidad es intransferible." },
+
+      { id: "mcq-7", unit: "U2", type: "mcq", multi: false, title: "U2·C3 — Modelos de Organización Humana",
+        prompt: "Un equipo desarrolla una app de innovación turística que requiere alta creatividad e intercambio de ideas, pero necesita un líder técnico que tome la decisión final. ¿Qué estructura debe usar?",
+        options: [
+          "A) Estructura Jerárquica militar estricta.",
+          "B) Estructura Democrática Centralizada.",
+          "C) Anarquía sin liderazgo.",
+          "D) Modelo Cascada lineal sin reuniones."
+        ], correct: [1],
+        explanation: "La Estructura Democrática Centralizada fomenta participación de todos en proyectos creativos/innovación, con un líder técnico para evitar estancamientos." },
+
+      { id: "mcq-8", unit: "U2", type: "mcq", multi: false, title: "U2·C4 — Hitos vs Tareas y PERT/Gantt",
+        prompt: "¿Qué caracteriza correctamente a un Hito (Milestone) dentro del cronograma de un proyecto?",
+        options: [
+          "A) Dura 2 semanas y consume presupuesto en horas-hombre.",
+          "B) Es un punto de control estratégico con duración = 0 días asociado a un entregable tangible verificable.",
+          "C) Es sinónimo de tarea atómica individual.",
+          "D) Solo aparece en el diagrama de clases UML."
+        ], correct: [1],
+        explanation: "El hito no consume tiempo ni recursos (duración 0); marca un entregable verificable. Las tareas atómicas sí consumen h-h." },
+
+      { id: "mcq-9", unit: "U3", type: "mcq", multi: false, title: "U3·C1 — Naturaleza del Costo del Software",
+        prompt: "¿Dónde radica el costo real de un proyecto de software a diferencia de la manufactura tradicional?",
+        options: [
+          "A) En la materia prima física (papel, cables, plástico).",
+          "B) En el esfuerzo intelectual y la ingeniería aplicada.",
+          "C) En la cantidad de comentarios escritos en el código.",
+          "D) En el color de la interfaz gráfica."
+        ], correct: [1],
+        explanation: "A diferencia de la manufactura, el software es una creación intelectual: su costo radica en esfuerzo intelectual e ingeniería." },
+
+      { id: "mcq-10", unit: "U3", type: "mcq", multi: true, title: "U3·C1 — Factores del Costo y Complejidad (Selecciona TODAS)",
+        prompt: "¿Cuáles afirmaciones sobre los factores de costo en Unidad III son CORRECTAS?",
+        options: [
+          "A) La experiencia y especialización del programador reducen tiempos y retrabajo.",
+          "B) Los sistemas en tiempo real o de sistemas tienen mayor complejidad (y costo) que aplicaciones simples.",
+          "C) Comprimir un cronograma a la mitad abarata el proyecto y reduce los errores.",
+          "D) Exigir alta confiabilidad y tolerancia a fallos (SLA estricto) incrementa el costo de ingeniería."
+        ], correct: [0, 1, 3],
+        explanation: "C es falsa: comprimir el cronograma dispara exponencialmente el costo y los bugs." },
+
+      { id: "mcq-11", unit: "U3", type: "mcq", multi: false, title: "U3·C1 — Ley de Brooks y Compresión",
+        prompt: "Si un proyecto lleva retraso y la gerencia agrega más programadores apresuradamente a mitad de camino, ¿qué predice la Ley de Brooks?",
+        options: [
+          "A) La velocidad se duplica desde el primer día.",
+          "B) El proyecto tiende a retrasarse más debido al tiempo de inducción y al crecimiento de canales de comunicación n(n-1)/2.",
+          "C) Los defectos desaparecen automáticamente.",
+          "D) Las líneas de código dejan de depender del lenguaje."
+        ], correct: [1],
+        explanation: "Agregar personal a un proyecto retrasado aumenta la sobrecarga de inducción (onboarding) y satura los canales de comunicación." },
+
+      { id: "mcq-12", unit: "U3", type: "mcq", multi: true, title: "U3·C1 — Regla de los 5 Nueves y CASE (Selecciona TODAS)",
+        prompt: "En relación con Confiabilidad (SLA) y Entorno Tecnológico en Unidad III Clase 1:",
+        options: [
+          "A) La 'Regla de los 5 Nueves' equivale a 99.999% de disponibilidad anual (~5.26 minutos de caída al año).",
+          "B) CASE significa Computer-Aided Software Engineering (herramientas automatizadas de análisis, diseño, código y pruebas).",
+          "C) Invertir en herramientas CASE y licencias adecuadas es un gasto inútil que reduce la productividad.",
+          "D) La tecnología debe verse como una inversión estratégica, no como un simple gasto."
+        ], correct: [0, 1, 3],
+        explanation: "A, B y D son dogmas centrales de Clase 1 de Unidad III." },
+
+      { id: "mcq-13", unit: "U3", type: "mcq", multi: false, title: "U3·C2 — Propósito de Medir el Software",
+        prompt: "Según la Clase 2 de Unidad III ('Nadie puede administrar ni presupuestar bien lo que no sabe medir'), ¿para qué tres propósitos clave sirve medir el software?",
+        options: [
+          "A) Decorar, entretener y cobrar sin justificación.",
+          "B) Estimar, controlar y evaluar productividad y calidad.",
+          "C) Reemplazar al analista funcional, al DBA y al QA.",
+          "D) Aumentar artificialmente el conteo de líneas en blanco."
+        ], correct: [1],
+        explanation: "Medir permite: (1) Estimar costos/plazos, (2) Controlar desviaciones y (3) Evaluar productividad y calidad." },
+
+      { id: "mcq-14", unit: "U3", type: "mcq", multi: true, title: "U3·C2 — Limitaciones de LOC / KLOC (Selecciona TODAS)",
+        prompt: "¿Cuáles son desventajas o limitaciones reales de medir el software mediante LOC / KLOC?",
+        options: [
+          "A) Dependencia del lenguaje de programación (lenguajes de bajo nivel producen muchas más líneas que los de alto nivel).",
+          "B) Sesgo contra la reutilización de código (reutilizar librerías parece 'menor producción').",
+          "C) Dificultad para estimar al inicio del proyecto cuando aún no hay código escrito.",
+          "D) Imposibilidad de automatizar el conteo una vez terminado el código fuente."
+        ], correct: [0, 1, 2],
+        explanation: "A, B y C son las 3 limitaciones clave. D es falsa: al terminar el código, contar LOC sí es fácil y automatizable." },
+
+      { id: "mcq-15", unit: "U3", type: "mcq", multi: false, title: "U3·C2 — Regla de Conteo LOC",
+        prompt: "Al auditar el código fuente para calcular las LOC de un módulo según el estándar enseñado en clase, ¿qué líneas deben EXCLUIRSE?",
+        options: [
+          "A) Las declaraciones de variables.",
+          "B) Las sentencias ejecutables.",
+          "C) Las líneas en blanco y los comentarios.",
+          "D) Las funciones de negocio."
+        ], correct: [2],
+        explanation: "LOC solo cuenta sentencias ejecutables y declaraciones; nunca líneas en blanco ni comentarios." },
+
+      { id: "mcq-16", unit: "U3", type: "mcq", multi: true, title: "U3·C3 — Ventajas de Puntos de Función (Selecciona TODAS)",
+        prompt: "¿Qué ventajas fundamentales ofrecen los Puntos de Función (FP) frente a LOC / KLOC?",
+        options: [
+          "A) Son independientes del lenguaje de programación empleado.",
+          "B) Pueden aplicarse de forma temprana desde análisis y diseño (antes de programar).",
+          "C) Miden el software desde la perspectiva funcional externa entregada al usuario.",
+          "D) Garantizan cero errores sin necesidad de hacer pruebas QA."
+        ], correct: [0, 1, 2],
+        explanation: "FP es independiente del lenguaje, aplicable en etapas tempranas y centrado en la funcionalidad al usuario." },
+
+      { id: "mcq-17", unit: "U3", type: "mcq", multi: false, title: "U3·C3 — Clasificación de Componentes FP",
+        prompt: "En un sistema POS, la conexión externa para leer la tasa diaria desde la API del BCV y enviar tramas a la impresora fiscal corresponde en Puntos de Función a:",
+        options: [
+          "A) Archivos Lógicos Internos (ALI / ILF).",
+          "B) Consultas Externas (CE / EQ).",
+          "C) Archivos de Interfaz Externos (AIE / EIF).",
+          "D) Entradas Externas (EE / EI)."
+        ], correct: [2],
+        explanation: "Los datos o sistemas mantenidos externamente con los que el software interactúa (BCV, Biopago, impresora fiscal) son Interfaces Externas (AIE/EIF)." },
+
+      { id: "mcq-18", unit: "U3", type: "mcq", multi: false, title: "U3·C3 — Factores Críticos de Productividad",
+        prompt: "Dos equipos con idéntica habilidad técnica rinden muy distinto. Uno tiene sillas incómodas, cambios semanales de alcance sin control y herramientas piratas sin control de versiones. ¿Qué está fallando?",
+        options: [
+          "A) El compilador de KLOC.",
+          "B) Los factores críticos de productividad (entorno de trabajo, estabilidad de requerimientos y calidad de herramientas).",
+          "C) El cálculo de la tabla de pesos de COCOMO.",
+          "D) La falta de líneas comentadas."
+        ], correct: [1],
+        explanation: "Los 5 frentes de productividad (Clase 3) son: entorno de trabajo, calidad de herramientas, complejidad del dominio, estabilidad de requerimientos y motivación." },
+
+      { id: "mcq-19", unit: "U3", type: "mcq", multi: false, title: "U3·C4 — Top-Down vs Bottom-Up y EDT/WBS",
+        prompt: "¿Cuál es la diferencia esencial entre la estimación Top-Down y Bottom-Up apoyada en la EDT/WBS?",
+        options: [
+          "A) Top-Down suma desde los paquetes de trabajo hacia el total; Bottom-Up adivina el monto global.",
+          "B) Top-Down parte del todo hacia las partes (rápido pero riesgoso); Bottom-Up estima cada paquete de trabajo de la EDT y suma de las partes al todo (mayor precisión).",
+          "C) Bottom-Up ignora las horas-hombre.",
+          "D) EDT significa Estimación Directa Temporal."
+        ], correct: [1],
+        explanation: "Top-Down = Todo → Partes. Bottom-Up = Partes (paquetes EDT) → Todo. EDT = Estructura de Desglose del Trabajo (WBS)." },
+
+      { id: "mcq-20", unit: "U3", type: "mcq", multi: true, title: "U3·C4 & Lecturas — Curvas, Delphi y COCOMO (Selecciona TODAS)",
+        prompt: "Respecto a curvas de esfuerzo y modelos de estimación de las lecturas de Unidad III:",
+        options: [
+          "A) El mayor pico de esfuerzo se concentra en las etapas de Construcción y Pruebas/QA (no al inicio ni plano).",
+          "B) La Técnica DELFI evita el dominio de jefes o voces fuertes mediante rondas anónimas coordinadas.",
+          "C) El Modelo COCOMO tiene 3 niveles (Básico, Intermedio con 15 conductores FM, Detallado) y 3 modos (Orgánico, Semilibre, Rígido).",
+          "D) El Cono de Incertidumbre indica que la estimación es 100% exacta desde la idea inicial."
+        ], correct: [0, 1, 2],
+        explanation: "D es falsa: el Cono de Incertidumbre muestra máxima desviación al inicio (Viabilidad) que se va estrechando hasta el desarrollo." },
+
+      { id: "mcq-21", unit: "U2", type: "mcq", multi: false, title: "U2·Lectura — Modelo en Espiral y Ciclos de Vida",
+        prompt: "Según las lecturas de Unidad II sobre modelos de ciclo de vida, ¿qué modelo propuesto por Barry Boehm combina la naturaleza iterativa de los prototipos con el control sistemático en cascada guiado por análisis de riesgos?",
+        options: [
+          "A) Modelo en Cascada rígido.",
+          "B) Modelo en Espiral.",
+          "C) Modelo Estructurado clásico.",
+          "D) Diagrama PERT."
+        ], correct: [1],
+        explanation: "El Modelo en Espiral (Boehm, 1986) entrega versiones evolutivas en ciclos guiados por análisis continuo de riesgos." },
+
+      { id: "mcq-22", unit: "U2", type: "mcq", multi: true, title: "U2·Lectura — Prototipos, Incremental y RAD (Selecciona TODAS)",
+        prompt: "En relación con los modelos de ciclo de vida estudiados en Unidad II:",
+        options: [
+          "A) El modelo de Prototipos ayuda cuando el cliente tiene objetivos generales pero no delimita los requisitos en detalle.",
+          "B) El modelo Incremental entrega un producto operacional funcional con cada incremento construido.",
+          "C) RAD combina prototipos centrados en el usuario, componentes y herramientas CASE para ciclos muy cortos.",
+          "D) El modelo en Cascada prohíbe documentar antes de entregar a producción."
+        ], correct: [0, 1, 2],
+        explanation: "A, B y C son exactas según la guía de Ciclos de Vida. La D es falsa: Cascada sigue fases secuenciales rigurosas y documentadas." },
+
+      { id: "mcq-23", unit: "U3", type: "mcq", multi: false, title: "U3·Programa — Estático Simple-Variable vs Multivariable Dinámico",
+        prompt: "¿Qué diferencia a un modelo de estimación simple-variable estático de un modelo multivariable dinámico?",
+        options: [
+          "A) El estático calcula el esfuerzo principalmente en función fija del tamaño (ej. KDSI en COCOMO Básico), mientras que el multivariable dinámico (como SLIM / curva de Rayleigh) proyecta esfuerzo y personal en función del tiempo.",
+          "B) El estático cambia solo cada hora y el dinámico usa exclusivamente líneas comentadas.",
+          "C) El dinámico ignora por completo el calendario y el tamaño.",
+          "D) No existe relación matemática entre esfuerzo y tiempo en ninguno de los dos."
+        ], correct: [0],
+        explanation: "Modelos como COCOMO Básico dependen estáticamente del tamaño (KDSI); Putnam/SLIM usa la curva de Rayleigh con esfuerzo y tiempo t_d acoplados dinámicamente." },
+
+      // === VERDADERO O FALSO (18) ===
+      { id: "tf-1", unit: "U2", type: "tf", title: "U2·C1 — Alcance: Lo que NO hará",
+        prompt: "En la definición del alcance, detallar lo que NO hará el sistema es opcional porque se sobreentiende.",
+        answer: false, explanation: "FALSO. Debe quedar explícito en blanco y negro para evitar el Scope Creep." },
+
+      { id: "tf-2", unit: "U2", type: "tf", title: "U2·C1 — Restricciones Externas",
+        prompt: "Las leyes de protección de datos, normativas fiscales y servidores legados del cliente son ejemplos de Restricciones (Constraints).",
+        answer: true, explanation: "VERDADERO. Son imposiciones externas que limitan el diseño." },
+
+      { id: "tf-3", unit: "U2", type: "tf", title: "U2·C2 — La 'P' de Plataforma",
+        prompt: "En las 4 'P' de Clase 2, la Plataforma incluye hardware, servidores en la nube, IDEs, herramientas CASE y licencias.",
+        answer: true, explanation: "VERDADERO. Comprende toda la infraestructura física y herramientas tecnológicas." },
+
+      { id: "tf-4", unit: "U2", type: "tf", title: "U2·C2 — Tamaño vs Competencia del Personal",
+        prompt: "Un equipo muy grande y desorganizado siempre supera en rendimiento a un equipo pequeño y altamente capacitado.",
+        answer: false, explanation: "FALSO. El Personal se mide por habilidades y roles, no por cantidad bruta." },
+
+      { id: "tf-5", unit: "U2", type: "tf", title: "U2·C3 — Delegación y Responsabilidad",
+        prompt: "Cuando un coordinador delega una tarea operativa (como revisar respaldos), también transfiere totalmente su responsabilidad.",
+        answer: false, explanation: "FALSO. Se delegan funciones operativas, pero la responsabilidad es intransferible." },
+
+      { id: "tf-6", unit: "U2", type: "tf", title: "U2·C3 — Estructura Democrática Centralizada",
+        prompt: "En la Estructura Democrática Centralizada todos los miembros involucrados opinan, pero existe un líder técnico que toma la decisión final.",
+        answer: true, explanation: "VERDADERO. Combina debate abierto (proyectos creativos) con liderazgo técnico para no estancarse." },
+
+      { id: "tf-7", unit: "U2", type: "tf", title: "U2·C4 — Duración de los Hitos",
+        prompt: "Un Hito (Milestone) consume horas-hombre propias y dura al menos 1 semana en la gráfica Gantt.",
+        answer: false, explanation: "FALSO. Un hito tiene duración = 0 días y no consume tiempo ni recursos." },
+
+      { id: "tf-8", unit: "U2", type: "tf", title: "U2·C3 — Orden de Diseño del Equipo",
+        prompt: "Primero se debe definir el modelo organizacional del proyecto (democrático o jerárquico) y luego distribuir los roles.",
+        answer: true, explanation: "VERDADERO. Primero el modelo de organización, después los roles (no al revés)." },
+
+      { id: "tf-9", unit: "U3", type: "tf", title: "U3·C1 — Materia Prima vs Esfuerzo Intelectual",
+        prompt: "En la ingeniería de software, al igual que en la manufactura tradicional, el costo principal radica en la materia prima física.",
+        answer: false, explanation: "FALSO. En software el costo radica en el esfuerzo intelectual y la ingeniería aplicada." },
+
+      { id: "tf-10", unit: "U3", type: "tf", title: "U3·C2 — Regla de Conteo LOC",
+        prompt: "Según el estándar de conteo LOC, las líneas en blanco y los comentarios NO se contabilizan en el total.",
+        answer: true, explanation: "VERDADERO. Solo cuentan líneas de código fuente ejecutable y declaraciones." },
+
+      { id: "tf-11", unit: "U3", type: "tf", title: "U3·C2 — Más LOC = Mejor Software",
+        prompt: "Si un equipo escribe 2,000 LOC para hacer lo que otro hace reutilizando librerías en 150 LOC, el primero demostró mayor calidad.",
+        answer: false, explanation: "FALSO. Más líneas NO es mejor software; LOC tiene sesgo contra la reutilización." },
+
+      { id: "tf-12", unit: "U3", type: "tf", title: "U3·C3 — Esfuerzo (PM) vs Calendario",
+        prompt: "Un esfuerzo de 30 Personas-Mes (PM) significa obligatoriamente que el proyecto durará exactamente 30 meses calendario.",
+        answer: false, explanation: "FALSO. PM mide esfuerzo humano, no calendario. Con 6 personas equivale a 5 meses (30÷6)." },
+
+      { id: "tf-13", unit: "U3", type: "tf", title: "U3·C3 — Puntos de Función e Independencia",
+        prompt: "Los Puntos de Función (FP) permiten estimar el tamaño desde análisis y diseño sin depender del lenguaje de programación.",
+        answer: true, explanation: "VERDADERO. Son sus dos ventajas principales frente a LOC." },
+
+      { id: "tf-14", unit: "U3", type: "tf", title: "U3·C4 — Dirección de Bottom-Up",
+        prompt: "El enfoque Bottom-Up parte de estimar el costo global del todo y luego lo reparte hacia las partes.",
+        answer: false, explanation: "FALSO. Eso describe a Top-Down. Bottom-Up estima cada paquete de las partes y suma hacia el todo." },
+
+      { id: "tf-15", unit: "U3", type: "tf", title: "U3·C4 — Curva de Esfuerzo",
+        prompt: "La distribución del esfuerzo en un proyecto crece en diseño y se concentra en las fases de construcción y pruebas/QA.",
+        answer: true, explanation: "VERDADERO. El esfuerzo no es plano; su pico está en construcción y QA." },
+
+      { id: "tf-16", unit: "U3", type: "tf", title: "U3·C1 — Compresión de Cronograma",
+        prompt: "Reducir el tiempo de entrega a la mitad sin cambiar el alcance disminuye los costos y elimina los errores.",
+        answer: false, explanation: "FALSO. Las entregas apresuradas disparan exponencialmente costos y defectos." },
+
+      { id: "tf-17", unit: "U3", type: "tf", title: "U3·Lectura — Técnica DELFI",
+        prompt: "La Técnica DELFI utiliza rondas de estimación anónimas con un coordinador para evitar la presión de autoridad en reuniones.",
+        answer: true, explanation: "VERDADERO. Ese es el objetivo central del método Delphi (Rand, 1948)." },
+
+      { id: "tf-18", unit: "U3", type: "tf", title: "U3·Lectura — Modo Rígido COCOMO",
+        prompt: "En COCOMO, el Modo Rígido aplica a sistemas acoplados a restricciones estrictas de hardware, software y normativas.",
+        answer: true, explanation: "VERDADERO. Es el modo de mayor complejidad y exponente (PM = 3.6 × KDSI^1.20)." },
+
+      { id: "tf-19", unit: "U2", type: "tf", title: "U2·Lectura — Cliente vs Usuario Final",
+        prompt: "En ingeniería de software, el cliente (quien especifica los requisitos) y el usuario final (quien opera el software) son siempre obligatoriamente la misma persona.",
+        answer: false, explanation: "FALSO. El cliente contrata/especifica requisitos y el usuario final opera el producto; pueden coincidir o ser distintos." },
+
+      { id: "tf-20", unit: "U3", type: "tf", title: "U3·Lectura — COCOMO Intermedio y 15 Conductores",
+        prompt: "El modelo COCOMO Intermedio ajusta la estimación del tamaño mediante 15 conductores de costo (RELY, ACAP, PCAP, TOOL, SCED, etc.) y usa a=3.2 en modo Orgánico.",
+        answer: true, explanation: "VERDADERO. En COCOMO Intermedio: Orgánico 3.2·(KDSI)^1.05·FM, Semilibre 3.0 y Rígido 2.8, ajustado por 15 atributos." },
+
+      // === MATCHING / EMPAREJAMIENTO VISUAL (7 tableros × 5 = 35 pares) ===
+      { id: "match-1", unit: "U2", type: "match", title: "U2 · Matching 1: Alcance y Fronteras",
+        prompt: "Conecta cada concepto de planificación (izquierda) con su definición exacta (derecha):",
+        pairs: [
+          { left: "Planificación", right: "Establecer alcance, recursos y tiempo para hacer estimaciones medibles." },
+          { left: "Límites (Boundaries)", right: "Definen qué SÍ hará y qué NO hará el sistema." },
+          { left: "Restricciones (Constraints)", right: "Factores externos (leyes, presupuesto tope, servidores) que limitan." },
+          { left: "Scope Creep", right: "Expansión descontrolada del alcance sin ajustar tiempo ni presupuesto." },
+          { left: "Verificación del Alcance", right: "Aceptación formal de los entregables completados con el cliente." }
+        ], explanation: "Base conceptual completa de la Clase 1 de Unidad II y su lectura PMBOK." },
+
+      { id: "match-2", unit: "U2", type: "match", title: "U2 · Matching 2: Las 4 'P' y Gobierno",
+        prompt: "Empareja cada pilar de las 4 'P' o modelo humano con su significado:",
+        pairs: [
+          { left: "Personal (4 'P')", right: "Recurso más valioso; se mide por habilidades, competencias y roles." },
+          { left: "Producto (4 'P')", right: "Entregable final tangible con objetivos y requerimientos claros." },
+          { left: "Proceso (4 'P')", right: "Marco metodológico elegido (Scrum, Cascada, Híbrido, RUP)." },
+          { left: "Plataforma (4 'P')", right: "Hardware, servidores, estaciones, IDEs, herramientas CASE y licencias." },
+          { left: "Democrática Centralizada", right: "Todos opinan en proyectos creativos, pero un líder técnico decide." }
+        ], explanation: "Repasa bien la distinción entre Proceso (método) y Plataforma (infraestructura + CASE)." },
+
+      { id: "match-3", unit: "U2", type: "match", title: "U2 · Matching 3: Equipos y Cronograma",
+        prompt: "Conecta cada tipo de equipo o elemento del cronograma con su función:",
+        pairs: [
+          { left: "Representantes Funcionales", right: "Expertos del negocio (contador, médico) que validan reglas." },
+          { left: "Equipo Técnico", right: "Analistas, arquitectos, DBA y devs que construyen el código." },
+          { left: "Soporte y QA", right: "Redes, servidores, detección temprana de fallas y mantenimiento preventivo." },
+          { left: "Hito (Milestone)", right: "Checkpoint estratégico con duración = 0 días y entregable tangible." },
+          { left: "Tarea Atómica", right: "Actividad individual con inicio/fin que sí consume h-h y tiempo." }
+        ], explanation: "Clave de Clases 3 y 4 de Unidad II." },
+
+      { id: "match-4", unit: "U3", type: "match", title: "U3 · Matching 4: Acrónimos Fundamentales",
+        prompt: "Empareja cada sigla de Unidad III con lo que representa:",
+        pairs: [
+          { left: "LOC", right: "Líneas de código fuente entregadas (sin blancos ni comentarios)." },
+          { left: "KLOC", right: "Miles de líneas de código (LOC ÷ 1,000)." },
+          { left: "PM", right: "Persona-Mes: unidad de esfuerzo humano (1 persona × 1 mes)." },
+          { left: "h-h", right: "Hombre-Hora: trabajo equivalente a 1 persona durante 1 hora." },
+          { left: "CASE", right: "Herramientas de Ingeniería de Software Asistida por Computadora." }
+        ], explanation: "Acrónimos evaluados directamente en Clase 1, 2 y 4 de Unidad III." },
+
+      { id: "match-5", unit: "U3", type: "match", title: "U3 · Matching 5: Los 5 Componentes de FP",
+        prompt: "Conecta cada componente de Puntos de Función con su ejemplo práctico:",
+        pairs: [
+          { left: "EE / EI (Entradas Externas)", right: "Formulario para registrar un cliente o cargar una venta." },
+          { left: "SE / EO (Salidas Externas)", right: "Reporte Z fiscal o gráfico gerencial con cálculos." },
+          { left: "CE / EQ (Consultas Externas)", right: "Búsqueda rápida de stock disponible sin cálculos ni cambios en BD." },
+          { left: "ALI / ILF (Arch. Lógicos Internos)", right: "Tablas maestras de Productos o Clientes mantenidas en nuestra BD." },
+          { left: "AIE / EIF (Interfaces Externas)", right: "Lectura de tasa oficial BCV o enlace con impresora fiscal externa." }
+        ], explanation: "Los 5 pilares de los Puntos de Función (Clase 3)." },
+
+      { id: "match-6", unit: "U3", type: "match", title: "U3 · Matching 6: Fórmulas e Indicadores",
+        prompt: "Empareja cada métrica con su fórmula matemática exacta:",
+        pairs: [
+          { left: "Conversión a KLOC", right: "LOC ÷ 1,000" },
+          { left: "Productividad en LOC", right: "LOC ÷ PM" },
+          { left: "Densidad de Defectos", right: "Errores ÷ KLOC" },
+          { left: "Esfuerzo desde FP", right: "Tamaño (FP) ÷ Productividad (FP/PM)" },
+          { left: "Canales de Comunicación", right: "n × (n − 1) ÷ 2" }
+        ], explanation: "Fórmulas medulares de Unidad III." },
+
+      { id: "match-7", unit: "U3", type: "match", title: "U3 · Matching 7: Técnicas y Modelos",
+        prompt: "Relaciona cada técnica de estimación o modelo con su característica:",
+        pairs: [
+          { left: "EDT / WBS", right: "División jerárquica por entregables antes de estimar." },
+          { left: "Bottom-Up", right: "Estimar cada paquete EDT por separado y sumar hacia el total." },
+          { left: "Top-Down", right: "Estimar costo global por analogía y repartir entre módulos." },
+          { left: "Técnica DELFI", right: "Rondas anónimas de expertos coordinadas sin discusiones grupales." },
+          { left: "COCOMO", right: "Modelo constructivo con modos Orgánico, Semilibre y Rígido." }
+        ], explanation: "Integra la Clase 4 con las lecturas de Unidad III." },
+
+      { id: "match-8", unit: "U2", type: "match", title: "U2 · Matching 8: Modelos de Ciclo de Vida",
+        prompt: "Empareja cada modelo de desarrollo de software con su enfoque característico:",
+        pairs: [
+          { left: "Cascada (Clásico)", right: "Secuencia lineal rigurosa de etapas desde requisitos hasta mantenimiento." },
+          { left: "Prototipos", right: "Diseño rápido evaluado con el cliente cuando faltan requisitos claros." },
+          { left: "Espiral (Boehm)", right: "Iteraciones evolutivas controladas por análisis continuo de riesgos." },
+          { left: "RAD", right: "Ciclos muy cortos con componentes reutilizables y herramientas CASE." },
+          { left: "RUP (Proceso Unificado)", right: "Marco en dos dimensiones: fases/hitos en el tiempo y disciplinas verticales." }
+        ], explanation: "Síntesis directa de la guía 'Modelos y Ciclos de Vida' de Unidad II." },
+
+      // === ARRASTRAR PALABRAS / DRAG & DROP (10) ===
+      { id: "drag-1", unit: "U2", type: "drag", title: "U2·C1 · Arrastre 1: Planificación y Alcance",
+        prompt: "Completa el enunciado arrastrando (o tocando) cada palabra:",
+        segments: [
+          "La planificación establece el ", { slot: 0 }, ", los recursos y el tiempo. Los ", { slot: 1 },
+          " definen qué hará y qué NO hará el software para evitar el ", { slot: 2 },
+          ", mientras que las ", { slot: 3 }, " son factores externos como leyes o presupuesto tope."
+        ],
+        answers: ["alcance", "límites", "scope creep", "restricciones"], distractors: ["hitos", "comentarios"],
+        explanation: "Planificación = alcance + recursos + tiempo; Límites evitan Scope Creep; Restricciones = entorno externo." },
+
+      { id: "drag-2", unit: "U2", type: "drag", title: "U2·C2 · Arrastre 2: Las 4 'P'",
+        prompt: "Completa la clasificación de recursos bajo el modelo de las 4 'P':",
+        segments: [
+          "El recurso más valioso es el ", { slot: 0 }, ", medido por habilidades y roles. El ", { slot: 1 },
+          " representa el software entregable, el ", { slot: 2 }, " define la metodología de trabajo, y la ",
+          { slot: 3 }, " abarca servidores, IDEs y herramientas CASE."
+        ],
+        answers: ["Personal", "Producto", "Proceso", "Plataforma"], distractors: ["Presupuesto", "Programa"],
+        explanation: "Las 4 'P' de la Clase 2: Personal, Producto, Proceso y Plataforma." },
+
+      { id: "drag-3", unit: "U2", type: "drag", title: "U2·C3 · Arrastre 3: Equipos y Organización",
+        prompt: "Arrastra cada término para completar cómo se organizan los equipos:",
+        segments: [
+          "Primero se define el modelo de organización y luego los roles. Los ", { slot: 0 },
+          " son expertos del negocio (ej. contadores). En soporte se busca mantenimiento ", { slot: 1 },
+          " y recordar que la responsabilidad es ", { slot: 2 }, ". En sistemas bancarios críticos se usa estructura ",
+          { slot: 3 }, "."
+        ],
+        answers: ["representantes funcionales", "preventivo", "intransferible", "jerárquica"], distractors: ["reactivo", "artesanal"],
+        explanation: "Funcionales = expertos negocio; Mantenimiento = preventivo; Responsabilidad = intransferible; Banca = jerárquica." },
+
+      { id: "drag-4", unit: "U2", type: "drag", title: "U2·C4 · Arrastre 4: Cronograma, Hitos y Tareas",
+        prompt: "Completa la diferencia entre hitos y tareas en el cronograma:",
+        segments: [
+          "Todo cronograma responde qué se entrega y ", { slot: 0 }, ". Un ", { slot: 1 },
+          " es un punto de control estratégico con duración de ", { slot: 2 },
+          " días y entregable verificable. Las tareas son unidades ", { slot: 3 }, " que consumen tiempo y h-h."
+        ],
+        answers: ["cuándo", "hito", "cero", "atómicas"], distractors: ["cinco", "restricciones"],
+        explanation: "¿Qué y cuándo? Hito = 0 días; Tareas = unidades atómicas." },
+
+      { id: "drag-5", unit: "U3", type: "drag", title: "U3·C1 · Arrastre 5: Naturaleza del Costo y SLA",
+        prompt: "Arrastra las palabras sobre costos del software y confiabilidad:",
+        segments: [
+          "El costo del software radica en el ", { slot: 0 }, " intelectual. Comprimir el calendario dispara el costo y los ",
+          { slot: 1 }, " (Ley de ", { slot: 2 }, "). Para automatizar fases de desarrollo se usan herramientas ",
+          { slot: 3 }, ", y un SLA del 99.999% equivale a la regla de los 5 nueves."
+        ],
+        answers: ["esfuerzo", "defectos", "Brooks", "CASE"], distractors: ["ladrillos", "KLOC"],
+        explanation: "Esfuerzo intelectual, más defectos al comprimir, Ley de Brooks, herramientas CASE." },
+
+      { id: "drag-6", unit: "U3", type: "drag", title: "U3·C2 · Arrastre 6: Métricas LOC y KLOC",
+        prompt: "Completa los conceptos y sesgos de LOC y KLOC:",
+        segments: [
+          "La métrica ", { slot: 0 }, " mide líneas de código fuente sin contar líneas en blanco ni ", { slot: 1 },
+          ". Dividiéndola entre mil se obtienen ", { slot: 2 }, ". Su mayor desventaja es la dependencia del ",
+          { slot: 3 }, " y el sesgo contra la reutilización."
+        ],
+        answers: ["LOC", "comentarios", "KLOC", "lenguaje"], distractors: ["usuario", "hito"],
+        explanation: "LOC excluye comentarios; LOC÷1000 = KLOC; depende del lenguaje." },
+
+      { id: "drag-7", unit: "U3", type: "drag", title: "U3·C3 · Arrastre 7: Puntos de Función (FP)",
+        prompt: "Completa el funcionamiento de los Puntos de Función:",
+        segments: [
+          "Los ", { slot: 0 }, " miden la funcionalidad al usuario desde el ", { slot: 1 },
+          " sin depender del lenguaje. Contabilizan Entradas, ", { slot: 2 },
+          ", Consultas, Archivos Internos e Interfaces Externas. Dividiendo FP entre la productividad (FP/PM) se obtiene el ",
+          { slot: 3 }, "."
+        ],
+        answers: ["Puntos de Función", "diseño", "Salidas", "esfuerzo"], distractors: ["compilador", "presupuesto"],
+        explanation: "FP se calcula desde análisis/diseño con 5 componentes y se divide por FP/PM para hallar el esfuerzo en PM." },
+
+      { id: "drag-8", unit: "U3", type: "drag", title: "U3·C4 · Arrastre 8: EDT y Top-Down vs Bottom-Up",
+        prompt: "Arrastra el término exacto sobre descomposición de proyectos:",
+        segments: [
+          "La ", { slot: 0 }, " (o WBS) desglosa el proyecto por entregables antes de costear. El método ",
+          { slot: 1 }, " estima del todo hacia las partes, mientras que ", { slot: 2 },
+          " suma cada paquete desde las partes al todo en unidades de ", { slot: 3 }, " o PM."
+        ],
+        answers: ["EDT", "Top-Down", "Bottom-Up", "Hombre-Hora"], distractors: ["Scope Creep", "Gantt"],
+        explanation: "EDT/WBS jerárquica; Top-Down (todo→partes); Bottom-Up (partes→todo en h-h o PM)." },
+
+      { id: "drag-9", unit: "U3", type: "drag", title: "U3·C3-4 · Arrastre 9: Productividad y Curvas",
+        prompt: "Completa sobre productividad del equipo y curva de esfuerzo:",
+        segments: [
+          "La ", { slot: 0 }, " del equipo, la estabilidad de requerimientos y un buen entorno ergonómico evitan el ",
+          { slot: 1 }, ". A lo largo del proyecto, el mayor esfuerzo se concentra en ", { slot: 2 },
+          " y pruebas/QA; y en calendario, el tiempo real depende de dividir el esfuerzo (PM) entre el número de ",
+          { slot: 3 }, "."
+        ],
+        answers: ["motivación", "retrabajo", "construcción", "personas"], distractors: ["comentarios", "licencias"],
+        explanation: "Motivación reduce retrabajo; pico en construcción/QA; Meses = PM ÷ personas." },
+
+      { id: "drag-10", unit: "U3", type: "drag", title: "U3·Lecturas · Arrastre 10: Delphi y COCOMO",
+        prompt: "Completa los conceptos de los modelos clásicos de estimación:",
+        segments: [
+          "La técnica ", { slot: 0 }, " logra consenso de expertos mediante rondas ", { slot: 1 },
+          ". Por su parte, el modelo ", { slot: 2 }, " estima esfuerzo en PM a partir del tamaño en ",
+          { slot: 3 }, " según el modo Orgánico, Semilibre o Rígido."
+        ],
+        answers: ["Delphi", "anónimas", "COCOMO", "KDSI"], distractors: ["Gantt", "Cascada"],
+        explanation: "Delphi = rondas anónimas; COCOMO usa KDSI (miles de instrucciones entregadas)." },
+
+      { id: "drag-11", unit: "U3", type: "drag", title: "U3·Lecturas · Arrastre 11: SLIM, Dinámico y PCU",
+        prompt: "Arrastra las palabras para diferenciar modelos dinámicos y Puntos de Casos de Uso:",
+        segments: [
+          "Un modelo ", { slot: 0 }, " como COCOMO Básico parte del tamaño fijo; en cambio ", { slot: 1 },
+          " usa la curva de ", { slot: 2 }, " para proyectar personal y esfuerzo en el tiempo. En Casos de Uso se suman actores y transacciones (",
+          { slot: 3 }, ") multiplicados por FCT y Factor Ambiental (", { slot: 4 }, ")."
+        ],
+        answers: ["estático", "SLIM", "Rayleigh", "PCUSA", "FA"], distractors: ["Gantt", "Cascada"],
+        explanation: "COCOMO Básico = estático; SLIM = multivariable dinámico (Rayleigh); PCU = PCUSA × FCT × FA." },
+
+      // === CALCULOS, FORMULAS Y CONVERSION LOC <-> KLOC (20) ===
+      { id: "calc-1", unit: "U3", type: "calc", title: "Cálculo 1 · LOC → KLOC (con trampa de comentarios)",
+        prompt: "Un sistema tiene 18,500 LOC ejecutables, 2,500 líneas de comentarios y 1,000 líneas en blanco. ¿Cuál es su tamaño válido en KLOC?",
+        inputLabel: "KLOC", unitLabel: "KLOC", expected: 18.5, tolerance: 0.01,
+        choices: ["18.5 KLOC", "22.0 KLOC", "185 KLOC", "1.85 KLOC"],
+        steps: ["1) Excluir comentarios y blancos: quedan 18,500 LOC.", "2) KLOC = 18,500 ÷ 1,000 = 18.5 KLOC."] },
+
+      { id: "calc-2", unit: "U3", type: "calc", title: "Cálculo 2 · KLOC + LOC → Total LOC",
+        prompt: "Un microservicio mide 3.4 KLOC y un script auxiliar mide 450 LOC. ¿Cuántas LOC suman en total?",
+        inputLabel: "Total LOC", unitLabel: "LOC", expected: 3850, tolerance: 1,
+        choices: ["3,850 LOC", "790 LOC", "34,450 LOC", "453.4 LOC"],
+        steps: ["1) 3.4 KLOC × 1,000 = 3,400 LOC.", "2) 3,400 + 450 = 3,850 LOC."] },
+
+      { id: "calc-3", unit: "U3", type: "calc", title: "Cálculo 3 · LOC pequeño → KLOC",
+        prompt: "Un módulo de autenticación tiene exactamente 750 líneas de código ejecutable (LOC). ¿A cuántos KLOC equivale?",
+        inputLabel: "KLOC", unitLabel: "KLOC", expected: 0.75, tolerance: 0.01,
+        choices: ["0.75 KLOC", "7.5 KLOC", "75 KLOC", "0.075 KLOC"],
+        steps: ["KLOC = 750 ÷ 1,000 = 0.75 KLOC."] },
+
+      { id: "calc-4", unit: "U3", type: "calc", title: "Cálculo 4 · KLOC decimal → LOC",
+        prompt: "Un servicio de reportes pesa 0.85 KLOC. ¿Cuántas líneas de código (LOC) son?",
+        inputLabel: "LOC", unitLabel: "LOC", expected: 850, tolerance: 1,
+        choices: ["850 LOC", "85 LOC", "8,500 LOC", "0.00085 LOC"],
+        steps: ["LOC = 0.85 × 1,000 = 850 LOC."] },
+
+      { id: "calc-5", unit: "U3", type: "calc", title: "Cálculo 5 · Costo por KLOC",
+        prompt: "Un proyecto de 30,000 LOC tuvo un esfuerzo de 6 PM y un costo total de $45,000 USD. ¿Cuál es el Costo por KLOC?",
+        inputLabel: "Costo / KLOC ($)", unitLabel: "$/KLOC", expected: 1500, tolerance: 1,
+        choices: ["$1,500 / KLOC", "$1.50 / KLOC", "$7,500 / KLOC", "$150 / KLOC"],
+        steps: ["1) 30,000 LOC = 30 KLOC.", "2) Costo/KLOC = $45,000 ÷ 30 KLOC = $1,500/KLOC."] },
+
+      { id: "calc-6", unit: "U3", type: "calc", title: "Cálculo 6 · Productividad (LOC/PM)",
+        prompt: "El mismo proyecto de 30,000 LOC requirió 6 Meses-Persona (PM). ¿Cuál fue la productividad promedio del equipo en LOC/PM?",
+        inputLabel: "Productividad", unitLabel: "LOC/PM", expected: 5000, tolerance: 1,
+        choices: ["5,000 LOC/PM", "5 LOC/PM", "180,000 LOC/PM", "3,000 LOC/PM"],
+        steps: ["Productividad = 30,000 LOC ÷ 6 PM = 5,000 LOC/PM (ó 5 KLOC/PM)."] },
+
+      { id: "calc-7", unit: "U3", type: "calc", title: "Cálculo 7 · Costo por LOC",
+        prompt: "Un software de 24,000 LOC costó $36,000 USD en total. ¿Cuál fue el costo por cada línea individual ($/LOC)?",
+        inputLabel: "Costo / LOC ($)", unitLabel: "$/LOC", expected: 1.5, tolerance: 0.02,
+        choices: ["$1.50 / LOC", "$1,500 / LOC", "$0.67 / LOC", "$15.00 / LOC"],
+        steps: ["Costo/LOC = $36,000 ÷ 24,000 LOC = $1.50 / LOC."] },
+
+      { id: "calc-8", unit: "U3", type: "calc", title: "Cálculo 8 · Densidad de Defectos (Errores/KLOC)",
+        prompt: "En las pruebas QA de un sistema de 15,000 LOC se hallaron 45 errores. Calcula los Errores / KLOC.",
+        inputLabel: "Errores/KLOC", unitLabel: "err/KLOC", expected: 3, tolerance: 0.05,
+        choices: ["3.0 errores/KLOC", "0.003 errores/KLOC", "30 errores/KLOC", "0.33 errores/KLOC"],
+        steps: ["1) 15,000 LOC = 15 KLOC.", "2) 45 ÷ 15 = 3.0 errores/KLOC."] },
+
+      { id: "calc-9", unit: "U3", type: "calc", title: "Cálculo 9 · Estimar Errores Totales desde Densidad",
+        prompt: "Un módulo de 12,000 LOC tiene una tasa histórica de 3 errores/KLOC. ¿Cuántos errores totales se esperan detectar?",
+        inputLabel: "Errores esperados", unitLabel: "errores", expected: 36, tolerance: 0.5,
+        choices: ["36 errores", "4 errores", "36,000 errores", "24 errores"],
+        steps: ["1) 12,000 LOC = 12 KLOC.", "2) Errores = 12 KLOC × 3 err/KLOC = 36 errores."] },
+
+      { id: "calc-10", unit: "U3", type: "calc", title: "Cálculo 10 · Cálculo Inverso desde Productividad",
+        prompt: "Un equipo rinde 1,500 LOC/PM, invierte 8 PM de esfuerzo y cobra $1.20 USD/LOC. ¿Cuál es el costo total en USD?",
+        inputLabel: "Costo Total ($)", unitLabel: "USD", expected: 14400, tolerance: 1,
+        choices: ["$14,400 USD", "$1,800 USD", "$12,000 USD", "$9,600 USD"],
+        steps: ["1) LOC = 1,500 × 8 = 12,000 LOC.", "2) Costo = 12,000 × $1.20 = $14,400 USD."] },
+
+      { id: "calc-11", unit: "U3", type: "calc", title: "Cálculo 11 · Esfuerzo (PM) desde LOC y Productividad",
+        prompt: "Se estima que una aplicación tendrá 20,000 LOC (20 KLOC) y el equipo produce 2,500 LOC/PM. ¿Cuántos PM de esfuerzo requiere?",
+        inputLabel: "Esfuerzo (PM)", unitLabel: "PM", expected: 8, tolerance: 0.1,
+        choices: ["8 PM", "80 PM", "12.5 PM", "5 PM"],
+        steps: ["Esfuerzo = 20,000 LOC ÷ 2,500 LOC/PM = 8 PM."] },
+
+      { id: "calc-12", unit: "U3", type: "calc", title: "Cálculo 12 · Puntos de Función Sin Ajustar (PFNA)",
+        prompt: "Calcula PFNA para: 4 EE Medias (×4), 3 SE Altas (×7), 5 CE Bajas (×3), 2 ALI Medios (×10) y 1 AIE Alta (×10).",
+        inputLabel: "PFNA", unitLabel: "FP", expected: 82, tolerance: 0.5,
+        choices: ["82 FP", "74 FP", "90.2 FP", "67 FP"],
+        steps: ["(4×4)+(3×7)+(5×3)+(2×10)+(1×10) = 16+21+15+20+10 = 82 FP."] },
+
+      { id: "calc-13", unit: "U3", type: "calc", title: "Cálculo 13 · Ajuste VAF y PFA",
+        prompt: "Un sistema dio PFNA = 100 FP sin ajustar y la suma de factores de influencia es ∑Fi = 45. Sabiendo que VAF = 0.65 + (0.01 × ∑Fi), calcula los Puntos de Función Ajustados (PFA).",
+        inputLabel: "PFA", unitLabel: "FP", expected: 110, tolerance: 0.5,
+        choices: ["110 FP (VAF = 1.10)", "145 FP (VAF = 1.45)", "65 FP (VAF = 0.65)", "105 FP (VAF = 1.05)"],
+        steps: ["1) VAF = 0.65 + (0.01 × 45) = 0.65 + 0.45 = 1.10.", "2) PFA = 100 × 1.10 = 110 FP."] },
+
+      { id: "calc-14", unit: "U3", type: "calc", title: "Cálculo 14 · Esfuerzo FP → Duración Calendario",
+        prompt: "Un sistema tiene 240 FP y la productividad del equipo es 6 FP/PM. Si trabajan 5 personas en paralelo, ¿cuántos MESES CALENDARIO durará?",
+        inputLabel: "Duración (meses)", unitLabel: "meses", expected: 8, tolerance: 0.1,
+        choices: ["8 meses", "40 meses", "48 meses", "5 meses"],
+        steps: ["1) Esfuerzo = 240 ÷ 6 = 40 PM.", "2) Duración = 40 PM ÷ 5 personas = 8 meses."] },
+
+      { id: "calc-15", unit: "U3", type: "calc", title: "Cálculo 15 · Ejemplo PIGOM (Clase 3)",
+        prompt: "Un sistema multi-negocio arroja 150 FP y el equipo entrega históricamente 5 FP/PM. Con 6 personas dedicadas, ¿cuántos meses calendario tomará?",
+        inputLabel: "Meses calendario", unitLabel: "meses", expected: 5, tolerance: 0.1,
+        choices: ["5 meses (30 PM)", "30 meses (180 PM)", "6 meses (25 PM)", "15 meses (30 PM)"],
+        steps: ["1) Esfuerzo = 150 ÷ 5 = 30 PM.", "2) Duración = 30 ÷ 6 = 5 meses calendario."] },
+
+      { id: "calc-16", unit: "U3", type: "calc", title: "Cálculo 16 · EDT Bottom-Up y Tarifa $/h-h",
+        prompt: "En una EDT Bottom-Up: Gestión=25 h-h, Operativo=45 h-h, Fiscal=30 h-h y QA=20 h-h. A $40 USD/h-h, ¿cuál es el presupuesto total en USD?",
+        inputLabel: "Presupuesto ($)", unitLabel: "USD", expected: 4800, tolerance: 1,
+        choices: ["$4,800 USD", "$4,000 USD", "$3,600 USD", "$5,200 USD"],
+        steps: ["1) Total h-h = 25+45+30+20 = 120 h-h.", "2) Costo = 120 × $40 = $4,800 USD."] },
+
+      { id: "calc-17", unit: "U3", type: "calc", title: "Cálculo 17 · Conversión PM → Hombre-Hora (h-h)",
+        prompt: "Si un mes-persona equivale a 160 h-h (1 PM = 160 h-h), ¿cuántas horas-hombre (h-h) representa un proyecto de 15 PM?",
+        inputLabel: "Total h-h", unitLabel: "h-h", expected: 2400, tolerance: 1,
+        choices: ["2,400 h-h", "1,500 h-h", "3,200 h-h", "160 h-h"],
+        steps: ["15 PM × 160 h-h/PM = 2,400 h-h."] },
+
+      { id: "calc-18", unit: "U3", type: "calc", title: "Cálculo 18 · Canales de Comunicación (Ley de Brooks)",
+        prompt: "Un equipo de desarrollo crece hasta 7 integrantes. Usando C = n(n-1)/2, ¿cuántos canales de comunicación bidireccionales existen?",
+        inputLabel: "Canales", unitLabel: "canales", expected: 21, tolerance: 0.1,
+        choices: ["21 canales", "42 canales", "14 canales", "49 canales"],
+        steps: ["C = 7 × (7 − 1) ÷ 2 = 42 ÷ 2 = 21 canales. (42 es la trampa de olvidar dividir entre 2)."] },
+
+      { id: "calc-19", unit: "U3", type: "calc", title: "Cálculo 19 · Disponibilidad A (Conversión min → h)",
+        prompt: "Un servidor tiene MTTF = 480 horas y MTTR = 30 minutos (0.5 horas). Calcula la Disponibilidad porcentual A = MTTF/(MTTF+MTTR).",
+        inputLabel: "Disponibilidad (%)", unitLabel: "%", expected: 99.9, tolerance: 0.05,
+        choices: ["99.90%", "94.12%", "99.50%", "98.96%"],
+        steps: ["1) 30 min = 0.5 h.", "2) A = 480 ÷ (480 + 0.5) = 0.99896 → 99.90%. (94.12% ocurre si usas 30 sin convertir)."] },
+
+      { id: "calc-20", unit: "U3", type: "calc", title: "Cálculo 20 · COCOMO Básico Orgánico",
+        prompt: "Para un sistema Orgánico de 10,000 DSI (10 KDSI), aplica PM = 2.4 × KDSI^1.05 (dato: 10^1.05 ≈ 11.22). ¿Cuál es el esfuerzo estimado en PM?",
+        inputLabel: "Esfuerzo (PM)", unitLabel: "PM", expected: 26.93, tolerance: 0.2,
+        choices: ["26.93 PM", "24.00 PM", "33.66 PM", "2.69 PM"],
+        steps: ["PM = 2.4 × 11.2202 ≈ 26.93 PM (y TDEV = 2.5 × 26.93^0.38 ≈ 8.74 meses)."] },
+
+      { id: "calc-21", unit: "U3", type: "calc", title: "Cálculo 21 · PCU Sin Ajustar (PASA + PTSA)",
+        prompt: "Calcula PCUSA = PASA + PTSA para un sistema con: 2 Actores Complejos GUI (×3), 1 Actor Simple API (×1), 3 Casos de Uso Simples (×5) y 2 Casos de Uso Promedio (×10).",
+        inputLabel: "PCUSA", unitLabel: "PCUSA", expected: 42, tolerance: 0.5,
+        choices: ["42 PCUSA", "35 PCUSA", "52 PCUSA", "28 PCUSA"],
+        steps: ["1) PASA (actores) = (2×3) + (1×1) = 7.", "2) PTSA (casos de uso) = (3×5) + (2×10) = 35.", "3) PCUSA = 7 + 35 = 42."] },
+
+      { id: "calc-22", unit: "U3", type: "calc", title: "Cálculo 22 · Puntos de Casos de Uso Ajustados (PCU)",
+        prompt: "Un proyecto arrojó PCUSA = 100, Factor de Complejidad Técnica FCT = 0.90 y Factor Ambiental FA = 1.10. Aplicando PCU = PCUSA × FCT × FA, ¿cuál es el resultado?",
+        inputLabel: "PCU", unitLabel: "PCU", expected: 99, tolerance: 0.5,
+        choices: ["99 PCU", "110 PCU", "90 PCU", "121 PCU"],
+        steps: ["PCU = 100 × 0.90 × 1.10 = 99 PCU."] },
+
+      { id: "calc-23", unit: "U3", type: "calc", title: "Cálculo 23 · Modelo Dinámico SLIM (Rayleigh)",
+        prompt: "En SLIM se usa T = C · K^(1/3) · t_d^(4/3). Para un entorno bueno (C = 8,000), esfuerzo K = 8 personas-año (8^(1/3) = 2) y plazo t_d = 1 año, ¿cuál es el tamaño estimado T en LOC?",
+        inputLabel: "Tamaño T (LOC)", unitLabel: "LOC", expected: 16000, tolerance: 10,
+        choices: ["16,000 LOC (16 KLOC)", "8,000 LOC (8 KLOC)", "64,000 LOC (64 KLOC)", "4,000 LOC (4 KLOC)"],
+        steps: ["1) K^(1/3) = 8^(1/3) = 2.", "2) t_d^(4/3) = 1^(4/3) = 1.", "3) T = 8,000 × 2 × 1 = 16,000 LOC (16 KLOC)."] }
+    ];
+
+    // ==========================
+    // 4. FLASHCARDS (26)
+    // ==========================
+    const flashcardsData = [
+      { unit: "U2", q: "¿Qué establece el Alcance del Software?", a: "La delimitación del sistema mediante LÍMITES (qué SÍ y qué NO hará) y RESTRICCIONES (factores externos)." },
+      { unit: "U2", q: "¿Cuál es el objetivo principal de la Planificación?", a: "Dar un marco de trabajo para hacer estimaciones razonables y medibles de recursos, costos y agenda." },
+      { unit: "U2", q: "¿Qué es el Scope Creep y cómo se previene?", a: "Corrupción/expansión descontrolada del alcance. Se evita con límites claros (qué NO hará), Línea Base y CCB." },
+      { unit: "U2", q: "¿Cuáles son las 4 'P' en Clase 2?", a: "Personal (el más valioso), Producto, Proceso y Plataforma (hardware, IDEs, CASE, licencias)." },
+      { unit: "U2", q: "¿Representantes Funcionales vs Equipo Técnico?", a: "Funcionales = expertos del negocio que validan reglas; Técnicos = analistas, arquitectos y devs que programan." },
+      { unit: "U2", q: "Regla de oro sobre delegar en Soporte/QA:", a: "Se delegan funciones operativas, pero la RESPONSABILIDAD es intransferible. Migrar de reactivo a preventivo." },
+      { unit: "U2", q: "¿Democrática Centralizada vs Jerárquica?", a: "Democrática Centralizada (todos opinan + líder técnico decide) → innovación. Jerárquica (vertical rígida) → misión crítica." },
+      { unit: "U2", q: "¿Hito (Milestone) vs Tarea Atómica?", a: "Hito = duración 0 días, sin h-h, entregable tangible. Tarea = atómica, inicio/fin, responsable único y consume h-h." },
+      { unit: "U2", q: "¿Qué dos preguntas responde todo cronograma?", a: "¿QUÉ se entrega? y ¿CUÁNDO se entrega?" },
+      { unit: "U3", q: "¿Dónde radica el costo del software?", a: "En el esfuerzo intelectual y la ingeniería aplicada (no en la materia prima)." },
+      { unit: "U3", q: "5 factores determinantes del costo:", a: "Capacidad del equipo, Complejidad del producto, Tiempo disponible, Confiabilidad (SLA) y Entorno/CASE." },
+      { unit: "U3", q: "¿Qué exige la 'Regla de los 5 Nueves'?", a: "99.999% de disponibilidad anual (~5.26 minutos máximos de caída al año)." },
+      { unit: "U3", q: "¿Qué significa CASE?", a: "Computer-Aided Software Engineering: herramientas que apoyan análisis, diseño, código, pruebas y gestión." },
+      { unit: "U3", q: "¿Conversión LOC ↔ KLOC y qué NO se cuenta?", a: "KLOC = LOC ÷ 1,000; LOC = KLOC × 1,000. NO se cuentan líneas en blanco ni comentarios." },
+      { unit: "U3", q: "Fórmulas clave de LOC/KLOC:", a: "Prod = LOC÷PM | Costo/LOC = Costo÷LOC | Costo/KLOC = Costo÷KLOC | Errores/KLOC = Errores÷KLOC." },
+      { unit: "U3", q: "3 limitaciones de LOC/KLOC:", a: "1) Dependencia del lenguaje, 2) Sesgo contra la reutilización, 3) Difícil estimar en etapas tempranas." },
+      { unit: "U3", q: "Los 5 componentes de Puntos de Función (FP):", a: "EE (Entradas), SE (Salidas), CE (Consultas), ALI (Tablas internas), AIE (Interfaces externas)." },
+      { unit: "U3", q: "2 grandes ventajas de FP sobre LOC:", a: "1) Independencia del lenguaje, 2) Aplicable desde análisis y diseño (antes de escribir código)." },
+      { unit: "U3", q: "Fórmula Esfuerzo desde FP:", a: "Esfuerzo (PM) = Tamaño (FP) ÷ Productividad (FP/PM). Duración = PM ÷ N° Personas." },
+      { unit: "U3", q: "EDT / WBS y Top-Down vs Bottom-Up:", a: "EDT = Estructura de Desglose del Trabajo. Top-Down (todo→partes); Bottom-Up (sumar paquetes→todo)." },
+      { unit: "U3", q: "Comportamiento de la curva de esfuerzo:", a: "Arranca suave en inicio, alcanza pico en Construcción y Pruebas/QA (40-20-40) y desciende en entrega." },
+      { unit: "U3", q: "Ley de Brooks y canales:", a: "Agregar gente tarde retrasa más por inducción y coordinación: C = n(n-1) ÷ 2." },
+      { unit: "U3", q: "¿Qué caracteriza a la Técnica DELFI?", a: "Rondas anónimas de expertos coordinadas por un moderador para evitar presión de autoridad." },
+      { unit: "U3", q: "3 modos de COCOMO Básico:", a: "Orgánico (2.4·KDSI^1.05), Semilibre (3.0·KDSI^1.12), Rígido (3.6·KDSI^1.20)." },
+      { unit: "U2", q: "Ciclos de Vida: Cascada vs Espiral vs Prototipos:", a: "Cascada = lineal riguroso; Prototipos = aclarar requisitos; Espiral (Boehm) = iterativo con análisis de riesgo." },
+      { unit: "U3", q: "Fórmula PCU y SLIM (Modelo Dinámico):", a: "PCU = (PASA+PTSA)×FCT×FA (Actores 1/2/3, CU 5/10/15). SLIM (Rayleigh): T = C·K^(1/3)·t_d^(4/3)." }
+    ];
+
+    // ==========================
+    // 5. STATE
+    // ==========================
+    function shuffleArray(arr) {
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    quizQuestions.forEach(q => {
+      if (q.type === "calc") {
+        const okTxt = q.choices[0];
+        q.choices = shuffleArray(q.choices);
+        q.correctChoiceIdx = q.choices.indexOf(okTxt);
+      }
+    });
+
+    const shuffledCache = {};
+    function getStableShuffled(key, items) {
+      if (!shuffledCache[key]) shuffledCache[key] = shuffleArray(items);
+      return shuffledCache[key];
+    }
+
+    const state = {
+      activeTab: "trivia",
+      streak: 0,
+      xp: 0,
+      totalChecked: 0,
+      totalCorrect: 0,
+      triviaMode: "all",
+      triviaDeck: [],
+      triviaIdx: 0,
+      triviaAnswers: {},
+      unitFilter: "all",
+      typeFilter: "all",
+      listAnswers: {},
+      mockIds: [],
+      mockAnswers: {},
+      mockSubmitted: false,
+      mockTimerSec: 35 * 60,
+      mockInterval: null,
+      fcIndex: 0,
+      fcFlipped: false,
+      fcMastered: new Set(),
+      selectedChip: null,
+      matchActiveLeft: {} // storeKey -> leftIdx
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function updateHud(justAnsweredCorrect = null) {
+      if (justAnsweredCorrect === true) {
+        state.streak++;
+        state.xp += 10 + Math.min(20, state.streak * 2);
+        state.totalChecked++;
+        state.totalCorrect++;
+        playTone(true);
+      } else if (justAnsweredCorrect === false) {
+        state.streak = 0;
+        state.totalChecked++;
+        playTone(false);
+      }
+      document.getElementById("hud-streak").textContent = `🔥 ${state.streak}`;
+      document.getElementById("hud-xp").textContent = `${state.xp} XP`;
+      document.getElementById("hud-accuracy").textContent = `${state.totalCorrect} / ${state.totalChecked}`;
+    }
+
+    // ==========================
+    // 6. QUESTION EVALUATION & RENDERER
+    // ==========================
+    function checkQuestion(q, saved) {
+      if (!saved) return { answered: false, correct: false };
+      if (q.type === "mcq") {
+        const sel = (saved.selected || []).slice().sort((a, b) => a - b);
+        if (!sel.length) return { answered: false, correct: false };
+        const corr = q.correct.slice().sort((a, b) => a - b);
+        return { answered: true, correct: sel.length === corr.length && sel.every((v, i) => v === corr[i]) };
+      }
+      if (q.type === "tf") {
+        if (saved.selected === undefined || saved.selected === null) return { answered: false, correct: false };
+        return { answered: true, correct: saved.selected === q.answer };
+      }
+      if (q.type === "match") {
+        const pairs = saved.pairs || {};
+        if (Object.keys(pairs).filter(k => pairs[k]).length < q.pairs.length) return { answered: false, correct: false };
+        return { answered: true, correct: q.pairs.every((p, i) => pairs[i] === p.right) };
+      }
+      if (q.type === "drag") {
+        const slots = saved.slots || {};
+        if (q.answers.filter((_, i) => slots[i]).length < q.answers.length) return { answered: false, correct: false };
+        return { answered: true, correct: q.answers.every((a, i) => (slots[i] || "").toLowerCase() === a.toLowerCase()) };
+      }
+      if (q.type === "calc") {
+        const raw = (saved.numVal || "").toString().trim().replace(",", ".");
+        const hasNum = raw !== "" && !isNaN(parseFloat(raw));
+        const hasChoice = saved.choiceVal !== undefined && saved.choiceVal !== null;
+        if (!hasNum && !hasChoice) return { answered: false, correct: false };
+        let ok = false;
+        if (hasNum) ok = Math.abs(parseFloat(raw) - q.expected) <= q.tolerance;
+        else ok = saved.choiceVal === q.correctChoiceIdx;
+        return { answered: true, correct: ok };
+      }
+      return { answered: false, correct: false };
+    }
+
+    function renderQuestionCard(q, contextPrefix, answerStore) {
+      const storeKey = `${contextPrefix}:${q.id}`;
+      const saved = answerStore[q.id] || {};
+      const typeLabelMap = {
+        mcq: q.multi ? "Selección Múltiple (Varias)" : "Selección Múltiple (Única)",
+        tf: "Verdadero o Falso",
+        match: "Matching Visual (Clic para unir)",
+        drag: "Arrastrar / Completar",
+        calc: "Cálculo / Fórmula"
+      };
+
+      let borderCls = "border-[var(--border)]";
+      if (saved.checked) borderCls = saved.correct ? "status-ok" : "status-err";
+
+      let bodyHtml = "";
+
+      if (q.type === "mcq") {
+        const inputType = q.multi ? "checkbox" : "radio";
+        const sel = saved.selected || [];
+        bodyHtml = `<div class="space-y-2">${q.options.map((opt, idx) => {
+          const isSel = sel.includes(idx);
+          let cls = "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]";
+          if (saved.checked) {
+            if (q.correct.includes(idx)) cls = "status-ok";
+            else if (isSel) cls = "status-err";
+          } else if (isSel) {
+            cls = "border-[var(--primary)] bg-[var(--secondary)]";
+          }
+          return `<label class="flex items-start gap-2.5 p-3 rounded-lg border ${cls} cursor-pointer text-xs sm:text-sm transition">
+            <input type="${inputType}" name="${storeKey}" value="${idx}" ${isSel ? "checked" : ""} class="mt-0.5 accent-[var(--primary)]" />
+            <span>${opt}</span>
+          </label>`;
+        }).join("")}</div>`;
+      } else if (q.type === "tf") {
+        const sel = saved.selected;
+        bodyHtml = `<div class="grid grid-cols-2 gap-3">${[true, false].map(val => {
+          let cls = "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]";
+          if (saved.checked) {
+            if (q.answer === val) cls = "status-ok";
+            else if (sel === val) cls = "status-err";
+          } else if (sel === val) {
+            cls = "border-[var(--primary)] bg-[var(--secondary)]";
+          }
+          return `<button type="button" class="tf-btn p-4 rounded-xl border-2 ${cls} font-bold text-sm sm:text-base transition" data-val="${val}">
+            ${val ? "✓ VERDADERO" : "✗ FALSO"}
+          </button>`;
+        }).join("")}</div>`;
+      } else if (q.type === "match") {
+        const rightOptions = getStableShuffled(q.id + ":right", q.pairs.map(p => p.right));
+        const userPairs = saved.pairs || {};
+        const activeLeft = state.matchActiveLeft[storeKey];
+        // Build reverse map right -> leftIdx for visual indicator
+        const rightAssigned = {};
+        Object.entries(userPairs).forEach(([lIdx, rTxt]) => { if (rTxt) rightAssigned[rTxt] = parseInt(lIdx, 10); });
+
+        bodyHtml = `
+          <div class="space-y-3">
+            <div class="text-xs text-[var(--muted-foreground)]">
+              Toca un concepto a la <strong>izquierda</strong> y luego su definición a la <strong>derecha</strong> para unirlos (o usa la lista):
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="space-y-2">
+                ${q.pairs.map((p, idx) => {
+                  const chosen = userPairs[idx] || "";
+                  let cls = "border-[var(--border)] bg-[var(--background)]";
+                  if (saved.checked) cls = chosen === p.right ? "status-ok" : "status-err";
+                  else if (activeLeft === idx) cls = "tile-active";
+                  else if (chosen) cls = "border-[var(--primary)] bg-[var(--secondary)]";
+                  return `<button type="button" class="match-left-tile match-tile w-full text-left p-2.5 rounded-lg border ${cls} text-xs sm:text-sm font-semibold flex items-center justify-between gap-2" data-lidx="${idx}">
+                    <span><span class="font-mono text-[var(--primary)] mr-1">${idx + 1}.</span>${p.left}</span>
+                    <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${chosen ? "✓ Unido" : "Elegir"}</span>
+                  </button>`;
+                }).join("")}
+              </div>
+              <div class="space-y-2">
+                ${rightOptions.map((rTxt, rIdx) => {
+                  const linkedLeft = rightAssigned[rTxt];
+                  let cls = "border-[var(--border)] bg-[var(--background)]";
+                  if (saved.checked) {
+                    const correctIdx = q.pairs.findIndex(p => p.right === rTxt);
+                    cls = linkedLeft === correctIdx ? "status-ok" : (linkedLeft !== undefined ? "status-err" : "");
+                  } else if (linkedLeft !== undefined) {
+                    cls = "border-[var(--primary)] bg-[var(--secondary)]";
+                  }
+                  return `<button type="button" class="match-right-tile match-tile w-full text-left p-2.5 rounded-lg border ${cls} text-xs flex items-start justify-between gap-2" data-rtxt="${escapeHtml(rTxt)}">
+                    <span>${rTxt}</span>
+                    ${linkedLeft !== undefined ? `<span class="shrink-0 font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">#${linkedLeft + 1}</span>` : ""}
+                  </button>`;
+                }).join("")}
+              </div>
+            </div>
+            ${saved.checked && !saved.correct ? `<div class="text-xs text-[var(--success)] space-y-0.5 pt-1">${q.pairs.map((p, i) => `<div><strong>${i + 1}. ${p.left}:</strong> ${p.right}</div>`).join("")}</div>` : ""}
+          </div>
+        `;
+      } else if (q.type === "drag") {
+        const allWords = getStableShuffled(q.id + ":words", [...q.answers, ...q.distractors]);
+        const slots = saved.slots || {};
+        const usedWords = new Set(Object.values(slots).filter(Boolean));
+        const selectedChip = state.selectedChip && state.selectedChip.storeKey === storeKey ? state.selectedChip.word : null;
+
+        const sentenceHtml = q.segments.map(seg => {
+          if (typeof seg === "string") return seg;
+          const idx = seg.slot;
+          const val = slots[idx] || "";
+          let slotCls = val ? "filled" : "";
+          if (saved.checked) slotCls += val.toLowerCase() === q.answers[idx].toLowerCase() ? " status-ok" : " status-err";
+          return `<span class="drop-slot ${slotCls} text-xs sm:text-sm" data-slot-idx="${idx}">${val || `[ ${idx + 1} ]`}</span>`;
+        }).join("");
+
+        bodyHtml = `
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm leading-loose">${sentenceHtml}</div>
+            <div class="space-y-1.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Toca una palabra para colocarla en el siguiente espacio libre (o arrástrala al hueco que quieras):</div>
+              <div class="flex flex-wrap gap-2">
+                ${allWords.map(w => {
+                  const isUsed = usedWords.has(w);
+                  const isSel = selectedChip === w;
+                  return `<button type="button" draggable="true" data-word="${escapeHtml(w)}"
+                    class="word-chip px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm font-semibold ${isUsed ? "opacity-40" : ""} ${isSel ? "selected-chip" : ""}">
+                    ${w}
+                  </button>`;
+                }).join("")}
+              </div>
+            </div>
+            ${saved.checked && !saved.correct ? `<div class="text-xs text-[var(--success)] font-medium">Orden correcto: ${q.answers.map((a, i) => `(${i + 1}) ${a}`).join(" · ")}</div>` : ""}
+          </div>
+        `;
+      } else if (q.type === "calc") {
+        const numVal = saved.numVal !== undefined ? saved.numVal : "";
+        const choiceVal = saved.choiceVal !== undefined ? saved.choiceVal : null;
+        bodyHtml = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs font-medium text-[var(--muted-foreground)]">${q.inputLabel}:</label>
+              <input type="number" step="any" value="${escapeHtml(numVal)}" placeholder="Escribe el número..." class="calc-num-input px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm w-44 font-mono" />
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${q.unitLabel}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">O elige la opción correcta:</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.choices.map((ch, idx) => {
+                let cls = "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]";
+                if (saved.checked) {
+                  if (idx === q.correctChoiceIdx) cls = "status-ok";
+                  else if (choiceVal === idx) cls = "status-err";
+                } else if (choiceVal === idx) {
+                  cls = "border-[var(--primary)] bg-[var(--secondary)]";
+                }
+                return `<label class="flex items-center gap-2 p-2.5 rounded-lg border ${cls} cursor-pointer text-xs sm:text-sm font-medium">
+                  <input type="radio" name="${storeKey}:choice" value="${idx}" ${choiceVal === idx ? "checked" : ""} class="calc-choice-input accent-[var(--primary)]" />
+                  <span>${ch}</span>
+                </label>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      const showVerifyBtn = contextPrefix !== "mock";
+      const feedbackHtml = saved.checked ? `
+        <div class="p-3 rounded-lg border ${saved.correct ? "status-ok" : "status-err"} text-xs sm:text-sm space-y-1">
+          <div class="font-bold">${saved.correct ? "🎉 ¡Correcto!" : "❌ Revisa la explicación:"}</div>
+          <div>${q.type === "calc" ? q.steps.join("<br>") : q.explanation}</div>
+        </div>
+      ` : "";
+
+      return `
+        <div class="question-card bg-[var(--card)] border ${borderCls} rounded-xl p-4 sm:p-5 space-y-3" data-qid="${q.id}" data-prefix="${contextPrefix}">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-[var(--primary)]">${q.title}</span>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--secondary)]">${q.unit === "U2" ? "Unidad II" : "Unidad III"}</span>
+              <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">${typeLabelMap[q.type]}</span>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base font-medium leading-relaxed">${q.prompt}</p>
+          ${bodyHtml}
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            ${showVerifyBtn ? `<button type="button" class="check-q-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">✓ Comprobar</button>` : `<span></span>`}
+            ${q.type === "drag" || q.type === "match" ? `<button type="button" class="clear-interactive-btn text-xs text-[var(--muted-foreground)] underline">Limpiar selección</button>` : ""}
+          </div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function attachCardListeners(container, contextPrefix, answerStore, rerenderFn) {
+      container.querySelectorAll(".question-card").forEach(card => {
+        const qid = card.dataset.qid;
+        const q = quizQuestions.find(item => item.id === qid);
+        const storeKey = `${contextPrefix}:${qid}`;
+        if (!answerStore[qid]) answerStore[qid] = {};
+
+        if (q.type === "mcq") {
+          card.querySelectorAll(`input[name="${storeKey}"]`).forEach(inp => {
+            inp.addEventListener("change", () => {
+              answerStore[qid].selected = Array.from(card.querySelectorAll(`input[name="${storeKey}"]:checked`)).map(x => parseInt(x.value, 10));
+              if (contextPrefix === "mock") updateMockBar();
+            });
+          });
+        } else if (q.type === "tf") {
+          card.querySelectorAll(".tf-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              answerStore[qid].selected = btn.dataset.val === "true";
+              if (contextPrefix === "trivia" && !answerStore[qid].checked) {
+                const res = checkQuestion(q, answerStore[qid]);
+                answerStore[qid].checked = true;
+                answerStore[qid].correct = res.correct;
+                updateHud(res.correct);
+              } else if (contextPrefix === "mock") {
+                updateMockBar();
+              }
+              rerenderFn();
+            });
+          });
+        } else if (q.type === "match") {
+          card.querySelectorAll(".match-left-tile").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const lidx = parseInt(btn.dataset.lidx, 10);
+              state.matchActiveLeft[storeKey] = state.matchActiveLeft[storeKey] === lidx ? undefined : lidx;
+              rerenderFn();
+            });
+          });
+          card.querySelectorAll(".match-right-tile").forEach(btn => {
+            btn.addEventListener("click", () => {
+              let lidx = state.matchActiveLeft[storeKey];
+              if (!answerStore[qid].pairs) answerStore[qid].pairs = {};
+              // If no left active, auto-pick first unassigned left slot
+              if (lidx === undefined) {
+                lidx = q.pairs.findIndex((_, i) => !answerStore[qid].pairs[i]);
+                if (lidx === -1) return;
+              }
+              answerStore[qid].pairs[lidx] = btn.dataset.rtxt;
+              delete state.matchActiveLeft[storeKey];
+              if (contextPrefix === "mock") updateMockBar();
+              rerenderFn();
+            });
+          });
+        } else if (q.type === "drag") {
+          card.querySelectorAll(".word-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+              const w = chip.dataset.word;
+              if (!answerStore[qid].slots) answerStore[qid].slots = {};
+              // Quick tap: place into first empty slot immediately if none selected
+              const firstEmpty = q.answers.findIndex((_, i) => !answerStore[qid].slots[i]);
+              if (firstEmpty !== -1) {
+                answerStore[qid].slots[firstEmpty] = w;
+                state.selectedChip = null;
+                if (contextPrefix === "mock") updateMockBar();
+                rerenderFn();
+                return;
+              }
+              state.selectedChip = { storeKey, word: w };
+              rerenderFn();
+            });
+            chip.addEventListener("dragstart", e => {
+              e.dataTransfer.setData("text/plain", JSON.stringify({ storeKey, word: chip.dataset.word }));
+            });
+          });
+          card.querySelectorAll(".drop-slot").forEach(slot => {
+            const slotIdx = parseInt(slot.dataset.slotIdx, 10);
+            slot.addEventListener("dragover", e => { e.preventDefault(); slot.classList.add("drag-over"); });
+            slot.addEventListener("dragleave", () => slot.classList.remove("drag-over"));
+            slot.addEventListener("drop", e => {
+              e.preventDefault();
+              slot.classList.remove("drag-over");
+              try {
+                const payload = JSON.parse(e.dataTransfer.getData("text/plain"));
+                if (payload.storeKey === storeKey) {
+                  if (!answerStore[qid].slots) answerStore[qid].slots = {};
+                  answerStore[qid].slots[slotIdx] = payload.word;
+                  state.selectedChip = null;
+                  if (contextPrefix === "mock") updateMockBar();
+                  rerenderFn();
+                }
+              } catch {}
+            });
+            slot.addEventListener("click", () => {
+              if (!answerStore[qid].slots) answerStore[qid].slots = {};
+              if (state.selectedChip && state.selectedChip.storeKey === storeKey) {
+                answerStore[qid].slots[slotIdx] = state.selectedChip.word;
+                state.selectedChip = null;
+                if (contextPrefix === "mock") updateMockBar();
+                rerenderFn();
+              } else if (answerStore[qid].slots[slotIdx]) {
+                delete answerStore[qid].slots[slotIdx];
+                if (contextPrefix === "mock") updateMockBar();
+                rerenderFn();
+              }
+            });
+          });
+        } else if (q.type === "calc") {
+          const numInp = card.querySelector(".calc-num-input");
+          if (numInp) {
+            numInp.addEventListener("input", () => {
+              answerStore[qid].numVal = numInp.value;
+              if (numInp.value.trim() !== "") {
+                delete answerStore[qid].choiceVal;
+                card.querySelectorAll(".calc-choice-input").forEach(r => { r.checked = false; });
+              }
+              if (contextPrefix === "mock") updateMockBar();
+            });
+          }
+          card.querySelectorAll(".calc-choice-input").forEach(inp => {
+            inp.addEventListener("change", () => {
+              answerStore[qid].choiceVal = parseInt(inp.value, 10);
+              answerStore[qid].numVal = "";
+              if (numInp) numInp.value = "";
+              if (contextPrefix === "mock") updateMockBar();
+            });
+          });
+        }
+
+        const clearBtn = card.querySelector(".clear-interactive-btn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            answerStore[qid].slots = {};
+            answerStore[qid].pairs = {};
+            answerStore[qid].checked = false;
+            delete state.matchActiveLeft[storeKey];
+            state.selectedChip = null;
+            rerenderFn();
+          });
+        }
+
+        const checkBtn = card.querySelector(".check-q-btn");
+        if (checkBtn) {
+          checkBtn.addEventListener("click", () => {
+            const res = checkQuestion(q, answerStore[qid]);
+            if (!res.answered) {
+              alert("Completa o elige una respuesta antes de comprobar.");
+              return;
+            }
+            const firstTime = !answerStore[qid].checked;
+            answerStore[qid].checked = true;
+            answerStore[qid].correct = res.correct;
+            if (firstTime) updateHud(res.correct);
+            rerenderFn();
+          });
+        }
+      });
+    }
+
+    // ==========================
+    // 7. TAB 1: MODO TRIVIA / JUEGO
+    // ==========================
+    function buildTriviaDeck(mode) {
+      let pool = quizQuestions;
+      if (mode === "U2" || mode === "U3") pool = quizQuestions.filter(q => q.unit === mode);
+      else if (["tf", "match", "drag", "calc", "mcq"].includes(mode)) pool = quizQuestions.filter(q => q.type === mode);
+      state.triviaDeck = shuffleArray(pool).map(q => q.id);
+      state.triviaIdx = 0;
+      renderTriviaStage();
+    }
+
+    function renderTriviaStage() {
+      const total = state.triviaDeck.length;
+      if (total === 0) return;
+      if (state.triviaIdx >= total) state.triviaIdx = 0;
+      if (state.triviaIdx < 0) state.triviaIdx = total - 1;
+
+      const q = quizQuestions.find(x => x.id === state.triviaDeck[state.triviaIdx]);
+      document.getElementById("trivia-progress-text").textContent = `Reto ${state.triviaIdx + 1} / ${total}`;
+      const pct = Math.round(((state.triviaIdx + 1) / total) * 100);
+      document.getElementById("trivia-progress-bar").style.width = `${pct}%`;
+
+      const stage = document.getElementById("trivia-stage");
+      stage.innerHTML = renderQuestionCard(q, "trivia", state.triviaAnswers);
+      attachCardListeners(stage, "trivia", state.triviaAnswers, renderTriviaStage);
+    }
+
+    // ==========================
+    // 8. TAB 2: SIMULACRO 20 (PRECARGADO!)
+    // ==========================
+    function startMockExam() {
+      if (state.mockInterval) clearInterval(state.mockInterval);
+      const mcqs = shuffleArray(quizQuestions.filter(q => q.type === "mcq")).slice(0, 5);
+      const tfs = shuffleArray(quizQuestions.filter(q => q.type === "tf")).slice(0, 4);
+      const matches = shuffleArray(quizQuestions.filter(q => q.type === "match")).slice(0, 2);
+      const drags = shuffleArray(quizQuestions.filter(q => q.type === "drag")).slice(0, 3);
+      const calcs = shuffleArray(quizQuestions.filter(q => q.type === "calc")).slice(0, 6);
+      state.mockIds = [...mcqs, ...tfs, ...matches, ...drags, ...calcs].map(q => q.id);
+      state.mockAnswers = {};
+      state.mockSubmitted = false;
+      state.mockTimerSec = 35 * 60;
+
+      document.getElementById("mock-result-banner").classList.add("is-hidden");
+      updateMockTimerDisplay();
+      state.mockInterval = setInterval(() => {
+        if (state.activeTab === "simulacro" && state.mockTimerSec > 0 && !state.mockSubmitted) {
+          state.mockTimerSec--;
+          updateMockTimerDisplay();
+          if (state.mockTimerSec === 0) finishMockExam();
+        }
+      }, 1000);
+
+      renderMockList();
+      updateMockBar();
+    }
+
+    function updateMockTimerDisplay() {
+      const m = String(Math.floor(state.mockTimerSec / 60)).padStart(2, "0");
+      const s = String(state.mockTimerSec % 60).padStart(2, "0");
+      document.getElementById("mock-timer").textContent = `${m}:${s}`;
+    }
+
+    function updateMockBar() {
+      let count = 0;
+      state.mockIds.forEach(id => {
+        const q = quizQuestions.find(x => x.id === id);
+        if (checkQuestion(q, state.mockAnswers[id]).answered) count++;
+      });
+      document.getElementById("mock-answered").textContent = `${count} / ${state.mockIds.length}`;
+    }
+
+    function finishMockExam() {
+      if (state.mockSubmitted) return;
+      state.mockSubmitted = true;
+      if (state.mockInterval) clearInterval(state.mockInterval);
+      const usePenalty = document.getElementById("penalty-toggle").checked;
+      let correct = 0, wrong = 0, blank = 0;
+      const misses = { U2: 0, U3: 0 };
+
+      state.mockIds.forEach(id => {
+        const q = quizQuestions.find(x => x.id === id);
+        if (!state.mockAnswers[id]) state.mockAnswers[id] = {};
+        const res = checkQuestion(q, state.mockAnswers[id]);
+        state.mockAnswers[id].checked = true;
+        state.mockAnswers[id].correct = res.correct;
+        if (!res.answered) blank++;
+        else if (res.correct) correct++;
+        else { wrong++; misses[q.unit]++; }
+      });
+
+      const score = usePenalty ? Math.max(0, correct - wrong) : correct;
+      const pct = Math.round((score / 20) * 100);
+      const passed = score >= 10;
+      playTone(passed);
+
+      const banner = document.getElementById("mock-result-banner");
+      banner.className = `p-4 rounded-xl border space-y-2 ${passed ? "status-ok" : "status-err"}`;
+      banner.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-base font-bold">${passed ? "🎉 ¡Aprobado!" : "⚠️ Refuerza y reintenta"} — Nota: ${score} / 20 (${pct}%)</div>
+          <div class="text-xs font-mono">✓ ${correct} bien · ✗ ${wrong} mal · ○ ${blank} en blanco</div>
+        </div>
+        <div class="text-xs">Fallos: <strong>${misses.U2}</strong> en Unidad II · <strong>${misses.U3}</strong> en Unidad III.</div>
+      `;
+      banner.classList.remove("is-hidden");
+      renderMockList();
+    }
+
+    function renderMockList() {
+      const list = document.getElementById("mock-questions-list");
+      list.innerHTML = state.mockIds.map((id, idx) => {
+        const q = quizQuestions.find(x => x.id === id);
+        return `<div class="space-y-1"><div class="text-xs font-mono text-[var(--muted-foreground)] px-1">Pregunta ${idx + 1} de 20</div>${renderQuestionCard(q, "mock", state.mockAnswers)}</div>`;
+      }).join("");
+      attachCardListeners(list, "mock", state.mockAnswers, renderMockList);
+    }
+
+    // ==========================
+    // 9. TAB 3: LISTA COMPLETA
+    // ==========================
+    function renderQuizList() {
+      const list = document.getElementById("quiz-list");
+      const filtered = quizQuestions.filter(q => {
+        const uOk = state.unitFilter === "all" || q.unit === state.unitFilter;
+        const tOk = state.typeFilter === "all" || q.type === state.typeFilter;
+        return uOk && tOk;
+      });
+      list.innerHTML = filtered.map(q => renderQuestionCard(q, "quiz", state.listAnswers)).join("");
+      attachCardListeners(list, "quiz", state.listAnswers, renderQuizList);
+    }
+
+    // ==========================
+    // 10. TAB 4: ENTRENADOR INFINITO LOC <-> KLOC
+    // ==========================
+    let currentDrill = null;
+    function generateDrill() {
+      const kind = document.getElementById("drill-type").value || "all";
+      const pool = [];
+      const randInt = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+      if (kind === "all" || kind === "loc_kloc") {
+        const locVal = randInt(3, 95) * 250;
+        pool.push({
+          tag: "Conversión LOC → KLOC",
+          prompt: `Un módulo tiene <strong>${locVal.toLocaleString("es-VE")} LOC</strong> ejecutables (sin comentarios). ¿Cuántos <strong>KLOC</strong> son?`,
+          unit: "KLOC", expected: Number((locVal / 1000).toFixed(3)), tol: 0.01,
+          solution: `KLOC = ${locVal.toLocaleString("es-VE")} ÷ 1,000 = <strong>${(locVal / 1000).toFixed(2).replace(/\.00$/, "")} KLOC</strong>.`
+        });
+        const klocVal = Number((randInt(5, 95) / 10).toFixed(1));
+        pool.push({
+          tag: "Conversión KLOC → LOC",
+          prompt: `Un sistema mide <strong>${klocVal} KLOC</strong>. ¿Cuántas líneas de código (<strong>LOC</strong>) representa?`,
+          unit: "LOC", expected: Math.round(klocVal * 1000), tol: 1,
+          solution: `LOC = ${klocVal} × 1,000 = <strong>${Math.round(klocVal * 1000).toLocaleString("es-VE")} LOC</strong>.`
+        });
+      }
+      if (kind === "all" || kind === "indicadores") {
+        const kloc = randInt(4, 30), loc = kloc * 1000, pm = randInt(2, 10), errs = kloc * randInt(2, 5);
+        const cpl = [0.5, 1.0, 1.5, 2.0][randInt(0, 3)], totCost = Math.round(loc * cpl);
+        pool.push({
+          tag: "Productividad (LOC/PM)",
+          prompt: `Se entregaron <strong>${loc.toLocaleString("es-VE")} LOC</strong> con esfuerzo de <strong>${pm} PM</strong>. Calcula <strong>LOC / PM</strong>.`,
+          unit: "LOC/PM", expected: Number((loc / pm).toFixed(2)), tol: 1,
+          solution: `Productividad = ${loc.toLocaleString("es-VE")} ÷ ${pm} = <strong>${(loc / pm).toFixed(2).replace(/\.00$/, "")} LOC/PM</strong>.`
+        });
+        pool.push({
+          tag: "Costo por KLOC",
+          prompt: `Un software de <strong>${loc.toLocaleString("es-VE")} LOC</strong> costó <strong>$${totCost.toLocaleString("es-VE")} USD</strong>. Calcula <strong>Costo / KLOC</strong>.`,
+          unit: "$/KLOC", expected: Math.round(totCost / kloc), tol: 1,
+          solution: `1) ${kloc} KLOC. 2) $${totCost.toLocaleString("es-VE")} ÷ ${kloc} = <strong>$${Math.round(totCost / kloc).toLocaleString("es-VE")}/KLOC</strong>.`
+        });
+        pool.push({
+          tag: "Densidad de Defectos (Errores/KLOC)",
+          prompt: `En <strong>${loc.toLocaleString("es-VE")} LOC</strong> se hallaron <strong>${errs} errores</strong>. Calcula <strong>Errores / KLOC</strong>.`,
+          unit: "errores/KLOC", expected: Number((errs / kloc).toFixed(2)), tol: 0.05,
+          solution: `1) ${kloc} KLOC. 2) ${errs} ÷ ${kloc} = <strong>${(errs / kloc).toFixed(2).replace(/\.00$/, "")} err/KLOC</strong>.`
+        });
+      }
+      if (kind === "all" || kind === "fp_pm") {
+        const prodFP = randInt(4, 10), people = randInt(2, 6), months = randInt(2, 6), pm = people * months, fp = pm * prodFP;
+        const team = randInt(3, 9);
+        pool.push({
+          tag: "Esfuerzo desde FP",
+          prompt: `Un proyecto tiene <strong>${fp} FP</strong> y productividad <strong>${prodFP} FP/PM</strong>. ¿Cuántos <strong>PM</strong> de esfuerzo requiere?`,
+          unit: "PM", expected: pm, tol: 0.1,
+          solution: `PM = ${fp} ÷ ${prodFP} = <strong>${pm} PM</strong>.`
+        });
+        pool.push({
+          tag: "Canales Ley de Brooks",
+          prompt: `Un equipo tiene <strong>${team} personas</strong>. Con <code>C = n(n-1)÷2</code>, ¿cuántos canales de comunicación hay?`,
+          unit: "canales", expected: (team * (team - 1)) / 2, tol: 0.1,
+          solution: `C = ${team} × ${team - 1} ÷ 2 = <strong>${(team * (team - 1)) / 2} canales</strong>.`
+        });
+        const actC = randInt(1, 3), actS = randInt(1, 3), cuS = randInt(2, 5), cuM = randInt(1, 4);
+        const pasa = actC * 3 + actS * 1, ptsa = cuS * 5 + cuM * 10;
+        pool.push({
+          tag: "PCU Sin Ajustar (PASA + PTSA)",
+          prompt: `Calcula <strong>PCUSA</strong> para <strong>${actC}</strong> actor(es) complejo(s) GUI (×3), <strong>${actS}</strong> actor(es) simple(s) API (×1), <strong>${cuS}</strong> CU simples (×5) y <strong>${cuM}</strong> CU promedio (×10).`,
+          unit: "PCUSA", expected: pasa + ptsa, tol: 0.5,
+          solution: `PASA = (${actC}×3)+(${actS}×1) = ${pasa}; PTSA = (${cuS}×5)+(${cuM}×10) = ${ptsa}; <strong>PCUSA = ${pasa + ptsa}</strong>.`
+        });
+      }
+      currentDrill = pool[randInt(0, pool.length - 1)];
+      const box = document.getElementById("drill-container");
+      box.innerHTML = `
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-3">
+          <div class="text-xs font-bold text-[var(--primary)]">${currentDrill.tag}</div>
+          <p class="text-sm leading-relaxed">${currentDrill.prompt}</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="drill-input" type="number" step="any" placeholder="Resultado..." class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-sm w-44 font-mono" />
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">${currentDrill.unit}</span>
+            <button id="check-drill-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Comprobar</button>
+          </div>
+          <div id="drill-feedback" class="is-hidden text-xs p-3 rounded-lg border"></div>
+        </div>
+      `;
+      const checkFn = () => {
+        const raw = document.getElementById("drill-input").value.trim().replace(",", ".");
+        const fb = document.getElementById("drill-feedback");
+        if (!raw) return;
+        const ok = Math.abs(parseFloat(raw) - currentDrill.expected) <= currentDrill.tol;
+        updateHud(ok);
+        fb.className = `text-xs p-3 rounded-lg border ${ok ? "status-ok" : "status-err"}`;
+        fb.innerHTML = `<div class="font-bold mb-1">${ok ? "✓ ¡Correcto!" : `✗ Esperado: ${currentDrill.expected} ${currentDrill.unit}`}</div><div>${currentDrill.solution}</div>`;
+        fb.classList.remove("is-hidden");
+      };
+      document.getElementById("check-drill-btn").addEventListener("click", checkFn);
+      document.getElementById("drill-input").addEventListener("keydown", e => { if (e.key === "Enter") checkFn(); });
+    }
+
+    // ==========================
+    // 11. TAB 5 & 6: FLASHCARDS & RESUMEN
+    // ==========================
+    function getFilteredFlashcards() {
+      const f = document.getElementById("fc-filter").value;
+      return flashcardsData.filter((fc, idx) => {
+        if (f === "U2") return fc.unit === "U2";
+        if (f === "U3") return fc.unit === "U3";
+        if (f === "pending") return !state.fcMastered.has(idx);
+        return true;
+      });
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      const box = document.getElementById("flashcard-box");
+      if (!list.length) {
+        document.getElementById("fc-counter").textContent = "0 / 0";
+        document.getElementById("fc-tag").textContent = "¡Listo!";
+        document.getElementById("fc-content").textContent = "¡Dominaste todas las tarjetas!";
+        return;
+      }
+      if (state.fcIndex >= list.length) state.fcIndex = 0;
+      if (state.fcIndex < 0) state.fcIndex = list.length - 1;
+      const item = list[state.fcIndex];
+      const realIdx = flashcardsData.indexOf(item);
+      document.getElementById("fc-counter").textContent = `${state.fcIndex + 1} / ${list.length}`;
+      document.getElementById("fc-tag").textContent = `${item.unit === "U2" ? "Unidad II" : "Unidad III"}${state.fcMastered.has(realIdx) ? " · ✓ Dominada" : ""}`;
+      document.getElementById("fc-side-label").textContent = state.fcFlipped ? "RESPUESTA" : "PREGUNTA (clic para voltear)";
+      document.getElementById("fc-content").textContent = state.fcFlipped ? item.a : item.q;
+      box.classList.toggle("status-ok", state.fcFlipped);
+    }
+
+    function renderSummaryCards(items, targetId) {
+      document.getElementById(targetId).innerHTML = items.map(c => `
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] font-semibold">${c.tag}</span>
+          <h4 class="text-sm sm:text-base font-bold">${c.title}</h4>
+          <p class="text-xs sm:text-sm font-medium text-[var(--primary)]">${c.core}</p>
+          <ul class="text-xs space-y-1 list-disc pl-4">${c.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+          <div class="text-xs p-2 rounded-lg border status-warn"><strong>⚠️ Trampa:</strong> ${c.trap}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderTables() {
+      document.getElementById("acronyms-tbody").innerHTML = acronymsData.map(r => `
+        <tr><td class="py-2 pr-3 font-mono font-bold text-[var(--primary)] whitespace-nowrap">${r[0]}</td><td class="py-2 pr-3 font-medium">${r[1]}</td><td class="py-2 text-[var(--muted-foreground)]">${r[2]}</td></tr>
+      `).join("");
+      document.getElementById("formulas-tbody").innerHTML = formulasData.map(r => `
+        <tr><td class="py-2 pr-3 font-semibold">${r[0]}</td><td class="py-2 pr-3 font-mono text-xs">${r[1]}</td><td class="py-2 pr-3 text-xs">${r[2]}</td><td class="py-2 text-xs text-[var(--muted-foreground)]">${r[3]}</td></tr>
+      `).join("");
+    }
+
+    // ==========================
+    // 12. EVENT BINDINGS & INIT
+    // ==========================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        state.activeTab = target;
+        document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("is-hidden", p.id !== `tab-${target}`));
+      });
+    });
+
+    document.querySelectorAll(".trivia-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.triviaMode = btn.dataset.mode;
+        document.querySelectorAll(".trivia-mode-btn").forEach(b => {
+          b.classList.toggle("pill-active", b === btn);
+          b.classList.toggle("bg-[var(--secondary)]", b !== btn);
+        });
+        buildTriviaDeck(state.triviaMode);
+      });
+    });
+
+    document.getElementById("trivia-next-btn").addEventListener("click", () => { state.triviaIdx++; renderTriviaStage(); });
+    document.getElementById("trivia-skip-btn").addEventListener("click", () => { state.triviaIdx++; renderTriviaStage(); });
+    document.getElementById("trivia-prev-btn").addEventListener("click", () => { state.triviaIdx--; renderTriviaStage(); });
+    document.getElementById("trivia-restart-btn").addEventListener("click", () => buildTriviaDeck(state.triviaMode));
+
+    document.getElementById("sound-toggle").addEventListener("click", e => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "🔊" : "🔇";
+    });
+
+    document.querySelectorAll(".filter-unit-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.unitFilter = btn.dataset.unit;
+        document.querySelectorAll(".filter-unit-btn").forEach(b => { b.classList.toggle("pill-active", b === btn); b.classList.toggle("bg-[var(--secondary)]", b !== btn); });
+        renderQuizList();
+      });
+    });
+
+    document.querySelectorAll(".filter-type-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.typeFilter = btn.dataset.type;
+        document.querySelectorAll(".filter-type-btn").forEach(b => { b.classList.toggle("pill-active", b === btn); b.classList.toggle("bg-[var(--secondary)]", b !== btn); });
+        renderQuizList();
+      });
+    });
+
+    document.getElementById("reset-quiz-btn").addEventListener("click", () => { state.listAnswers = {}; renderQuizList(); });
+    document.getElementById("new-drill-btn").addEventListener("click", generateDrill);
+    document.getElementById("drill-type").addEventListener("change", generateDrill);
+    document.getElementById("start-mock-btn").addEventListener("click", startMockExam);
+    document.getElementById("finish-mock-btn").addEventListener("click", finishMockExam);
+
+    document.getElementById("flashcard-box").addEventListener("click", () => { state.fcFlipped = !state.fcFlipped; renderFlashcard(); });
+    document.getElementById("fc-prev").addEventListener("click", () => { state.fcIndex--; state.fcFlipped = false; renderFlashcard(); });
+    document.getElementById("fc-next").addEventListener("click", () => { state.fcIndex++; state.fcFlipped = false; renderFlashcard(); });
+    document.getElementById("fc-mastered").addEventListener("click", () => {
+      const list = getFilteredFlashcards();
+      if (list[state.fcIndex]) { state.fcMastered.add(flashcardsData.indexOf(list[state.fcIndex])); state.fcIndex++; state.fcFlipped = false; renderFlashcard(); }
+    });
+    document.getElementById("fc-review").addEventListener("click", () => {
+      const list = getFilteredFlashcards();
+      if (list[state.fcIndex]) { state.fcMastered.delete(flashcardsData.indexOf(list[state.fcIndex])); state.fcIndex++; state.fcFlipped = false; renderFlashcard(); }
+    });
+    document.getElementById("fc-filter").addEventListener("change", () => { state.fcIndex = 0; state.fcFlipped = false; renderFlashcard(); });
+
+    // Boot everything right away!
+    renderSummaryCards(u2Summaries, "u2-summary-grid");
+    renderSummaryCards(u3Summaries, "u3-summary-grid");
+    renderTables();
+    buildTriviaDeck("all");
+    startMockExam();
+    generateDrill();
+    renderQuizList();
+    renderFlashcard();
+
+    // Standalone theme toggle + offline CSS fallback
+    (function setupStandaloneExtras() {
+      const slot = document.getElementById("theme-slot");
+      const savedTheme = (() => { try { return localStorage.getItem("sistemas2_theme"); } catch { return null; } })();
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      let theme = savedTheme || (prefersDark ? "dark" : "light");
+      function applyTheme(t) {
+        theme = t;
+        document.documentElement.setAttribute("data-theme", t);
+        try { localStorage.setItem("sistemas2_theme", t); } catch {}
+        const b = document.getElementById("theme-toggle-btn");
+        if (b) b.textContent = t === "dark" ? "☀️" : "🌙";
+      }
+      if (slot) {
+        slot.innerHTML = `<button id="theme-toggle-btn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold" title="Cambiar tema claro/oscuro">🌙</button>`;
+        document.getElementById("theme-toggle-btn").addEventListener("click", () => applyTheme(theme === "dark" ? "light" : "dark"));
+      }
+      applyTheme(theme);
+
+      window.addEventListener("load", () => {
+        const probe = document.createElement("span");
+        probe.className = "hidden";
+        probe.style.position = "absolute";
+        document.body && document.body.appendChild(probe);
+        const twLoaded = probe && window.getComputedStyle && window.getComputedStyle(probe).display === "none";
+        if (probe && probe.parentNode) probe.parentNode.removeChild(probe);
+        if (!twLoaded) {
+          const st = document.createElement("style");
+          st.textContent = `
+            * { box-sizing: border-box; }
+            .max-w-5xl { max-width: 1024px; margin: 0 auto; padding: 16px; }
+            .space-y-4 > * + * { margin-top: 16px; }
+            .space-y-3 > * + * { margin-top: 12px; }
+            .space-y-2 > * + * { margin-top: 8px; }
+            .space-y-1 > * + * { margin-top: 4px; }
+            .flex { display: flex; }
+            .flex-wrap { flex-wrap: wrap; }
+            .items-center { align-items: center; }
+            .items-start { align-items: flex-start; }
+            .justify-between { justify-content: space-between; }
+            .gap-2 { gap: 8px; }
+            .gap-3 { gap: 12px; }
+            .grid { display: grid; }
+            .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+            .lg\:grid-cols-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+            .rounded-xl { border-radius: 12px; }
+            .rounded-lg { border-radius: 8px; }
+            .rounded-full { border-radius: 9999px; }
+            .p-4, .p-5 { padding: 16px; }
+            .p-3, .p-3\.5 { padding: 12px; }
+            .p-2\.5, .p-2 { padding: 8px 10px; }
+            .px-3 { padding-left: 12px; padding-right: 12px; }
+            .py-1\.5, .py-2 { padding-top: 7px; padding-bottom: 7px; }
+            .px-4, .px-5 { padding-left: 16px; padding-right: 16px; }
+            .border { border: 1px solid var(--border); }
+            .border-2 { border: 2px solid var(--border); }
+            .w-full { width: 100%; }
+            .text-xs { font-size: 12px; }
+            .text-sm { font-size: 14px; }
+            .text-base { font-size: 16px; }
+            .text-lg, .text-xl { font-size: 20px; }
+            .font-bold { font-weight: 700; }
+            .font-semibold { font-weight: 600; }
+            header, .question-card, section > div:first-child { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+            button { cursor: pointer; font-family: inherit; color: var(--foreground); background: var(--secondary); border: 1px solid var(--border); }
+            button.bg-\[var\(--primary\)\] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+            input, select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); }
+            .overflow-x-auto { overflow-x: auto; }
+          `;
+          document.head.appendChild(st);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
